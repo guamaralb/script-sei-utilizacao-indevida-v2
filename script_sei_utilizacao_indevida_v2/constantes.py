@@ -128,11 +128,11 @@ CARGO_SIGNATARIO = 'Assessor da Gerência de Auditoria e Contas da Saúde'
 # GEACS TODAS INFOS).
 # TEMPORÁRIO (férias da gerente, desde 17/11/2026): assina a chefe da DEPROC.
 # Na volta, restaure:
-# NOME_SIGNATARIO_GERENCIA = 'Bruna Miiller Lavarini'
-# CARGO_SIGNATARIO_GERENCIA = 'Gerência de Auditoria e Contas da Saúde'
+NOME_SIGNATARIO_GERENCIA = 'Bruna Miiller Lavarini'
+CARGO_SIGNATARIO_GERENCIA = 'Gerência de Auditoria e Contas da Saúde'
 # O cargo entra no HTML do memo: <br> quebra a linha e <em> põe em itálico
-NOME_SIGNATARIO_GERENCIA = 'Danúbia Lacerda Gomes de Oliveira'
-CARGO_SIGNATARIO_GERENCIA = 'Chefe do Departamento de Processamento de Contas e Coparticipação<br><em>Por Bruna Miiller Lavarini - Gerente de Auditoria e Contas da Saúde</em>'
+# NOME_SIGNATARIO_GERENCIA = 'Danúbia Lacerda Gomes de Oliveira'
+# CARGO_SIGNATARIO_GERENCIA = 'Chefe do Departamento de Processamento de Contas e Coparticipação<br><em>Por Bruna Miiller Lavarini - Gerente de Auditoria e Contas da Saúde</em>'
 # Quem assina o memo DEPROC (fluxo DEPROC): procurado no texto da assinatura
 # eletrônica. O NOME_SIGNATARIO ou, nos memos anteriores, a Bruna (com e sem
 # o "i" a mais)
