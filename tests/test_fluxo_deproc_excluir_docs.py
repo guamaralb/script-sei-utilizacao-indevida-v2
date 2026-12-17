@@ -3,10 +3,12 @@ com a árvore simulada."""
 
 from datetime import datetime
 
+import docs_processo
 import main_deproc_excluir_docs as fluxo
 import pytest
 import tags
 from constantes import UNIDADE_APIS, UNIDADE_DEPROC, UNIDADE_GEACS
+from docs_processo import DocCancelado
 from openpyxl import load_workbook
 from planilha_controle import PlanilhaControleGeral
 from selenium.common.exceptions import InvalidSessionIdException, TimeoutException
@@ -34,6 +36,8 @@ class ArvoreFalsa:
         self.acessos = 0
         self.textos: dict[str, str] = {}
         self.nao_legiveis: set[str] = set()
+        # Cancelados na árvore (não clicáveis)
+        self.cancelados: set[str] = set()
         self.marcadores: list[str] = []
         self.marcadores_lidos = 0
 
@@ -50,7 +54,14 @@ class ArvoreFalsa:
         self.docs.append({'numero_sei': numero, 'nome_arvore': nome or f'Memorando {numero}', 'unidade': unidade})
         self.textos[numero] = texto
 
+    def _selecionar(self, driver, doc):
+        if doc['numero_sei'] in self.cancelados:
+            raise DocCancelado(doc)
+        self.selecionado = doc['numero_sei']
+
     def _ler_texto(self, driver, doc):
+        if doc['numero_sei'] in self.cancelados:
+            return None
         if doc['numero_sei'] in self.nao_legiveis:
             raise TimeoutException()
         return self.textos[doc['numero_sei']]
@@ -75,10 +86,10 @@ class ArvoreFalsa:
         monkeypatch.setattr(fluxo, 'acessar_processo', self._acessar)
         monkeypatch.setattr(fluxo.time, 'sleep', lambda segundos: None)
         monkeypatch.setattr(fluxo, 'tem_incluir_documento', lambda driver: not self.processo_fechado)
-        monkeypatch.setattr(fluxo, 'listar_documentos_arvore', self._listar)
-        monkeypatch.setattr(fluxo, 'selecionar_doc', lambda driver, doc: setattr(self, 'selecionado', doc['numero_sei']))
+        monkeypatch.setattr(docs_processo, 'listar_arvore_sei', self._listar)
+        monkeypatch.setattr(fluxo, 'selecionar_doc', self._selecionar)
         monkeypatch.setattr(fluxo, 'excluir_doc', self._excluir)
-        monkeypatch.setattr(fluxo, 'ler_texto_doc', self._ler_texto)
+        monkeypatch.setattr(fluxo, 'ler_texto_se_existe', self._ler_texto)
         monkeypatch.setattr(fluxo, 'listar_marcadores', self._listar_marcadores)
         monkeypatch.setattr(tags, 'remover_marcador', self._remover_marcador)
         monkeypatch.setattr(fluxo, 'restaurar_navegador', lambda driver: setattr(self, 'recarregamentos', self.recarregamentos + 1))
@@ -111,6 +122,37 @@ def test_exclui_os_documentos_gerados_do_ultimo_para_o_primeiro(arvore):
     assert [d['numero_sei'] for d in arvore._listar(None)] == ['100', '200']
     assert registro.docs_excluidos == ['400', '300']
     assert '2 excluído(s): 400; 300' in registro.to_dict()['deproc_excluir_docs']
+
+
+@pytest.mark.parametrize('cancelado', ['300', '400'])
+def test_documento_cancelado_e_tratado_como_inexistente(arvore, cancelado):
+    # Relatório (pelo nome) ou memo (pelo texto) cancelado na árvore: não
+    # clicável, nem excluído, nem mantido, nem não excluído
+    arvore.marcadores = [TAG_DEPROC_TRATADO, TAG_DEPROC_NO_BLOCO_MEMO_CALCULO_COPA]
+    arvore.cancelados.add(cancelado)
+    registro = _passar()
+
+    outro = '400' if cancelado == '300' else '300'
+    assert registro.erro is None
+    assert arvore.excluidos == [outro]
+    assert registro.docs_excluidos == [outro]
+    assert registro.docs_nao_excluidos == []
+    assert registro.docs_mantidos == []
+    assert registro.docs_gerados == [outro]
+    assert registro.docs_cancelados == [cancelado]
+    assert arvore.marcadores == []
+    assert f'cancelado(s) na árvore, tratado(s) como inexistente(s): {cancelado}' in registro.to_dict()['deproc_excluir_docs']
+
+
+def test_so_documentos_cancelados_como_se_nao_houvesse_documento_da_deproc(arvore):
+    arvore.cancelados.update({'300', '400'})
+    registro = _passar()
+
+    assert registro.erro is None
+    assert arvore.excluidos == []
+    # O memo ao ler o texto; o relatório ao selecionar para excluir
+    assert registro.docs_cancelados == ['400', '300']
+    assert 'nenhum documento da DEPROC' in registro.to_dict()['deproc_excluir_docs']
 
 
 def test_mantem_documentos_da_deproc_nao_gerados_pelo_script(arvore):
@@ -308,3 +350,14 @@ def test_processo_fechado_nao_remove_marcadores(arvore):
     _passar()
 
     assert arvore.marcadores == [TAG_DEPROC_TRATADO]
+
+
+def test_documento_cancelado_na_listagem_e_desconsiderado(arvore):
+    arvore.docs[2]['cancelado'] = True  # relatório 300
+    arvore.docs[3]['cancelado'] = True  # memo 400
+    registro = _passar()
+
+    assert registro.erro is None
+    assert arvore.excluidos == []
+    assert registro.docs_deproc == []
+    assert 'nenhum documento da DEPROC' in registro.to_dict()['deproc_excluir_docs']

@@ -61,12 +61,12 @@ from types import SimpleNamespace
 from typing import NamedTuple
 
 from constantes import PADRAO_ASSINATURA_MEMO_AGUARDA, PREFIXO_UNIDADE_DISA, UNIDADE_DEPROC
-from docs_processo import filtrar_memos_geacs, filtrar_memos_unidade, ler_texto_doc, obter_memos_apis_para_geacs
+from docs_processo import filtrar_memos_geacs, filtrar_memos_unidade, ler_texto_doc, listar_documentos_arvore, obter_memos_apis_para_geacs
 from marcadores_disponiveis import garantir_marcadores_no_sei
 from processo_fechado import ProcessoFechadoNoSetor, reabrir_processo_fechado, tem_incluir_documento
 from rede_propria import ErroAvaliacao
 from Registro import PREFIXO_VERIFICAR_MARCADORES, PROX_ACAO_POR_AGUARDA, PROX_ACAO_POR_CONCLUSAO, PROX_ACAO_POR_NO_BLOCO, PROX_ACOES_A_VERIFICAR, ProxAcao, RegistroVerificarMarcadores
-from sei_automacao.processo import acessar_processo, concluir_processo, listar_documentos_arvore
+from sei_automacao.processo import acessar_processo, concluir_processo
 from selenium import webdriver
 from tags import (
     AGUARDA_POR_NO_BLOCO,

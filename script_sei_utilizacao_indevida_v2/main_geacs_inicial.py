@@ -15,7 +15,7 @@ from constantes import (
     DIR_UTILIZACOES_MANTIS_PDF,
     UNIDADE_GEACS,
 )
-from docs_processo import encontrar_memos_velho, obter_memos_apis_para_geacs
+from docs_processo import encontrar_memos_velho, listar_documentos_arvore, obter_memos_apis_para_geacs
 from extrator_dados_ui import FormatoMemorandoInvalido
 from log_config import (
     configurar_logging,
@@ -33,7 +33,7 @@ from processos_a_processar import ler_processos_a_processar
 from rede_propria import BasesUso, ErroAvaliacao, carregar_bases
 from Registro import PROX_ACAO_POR_CONCLUSAO, PROX_ACAO_POR_NO_BLOCO, ProxAcao, RegistroMain, registrar_erro, registrar_sem_acesso
 from sei_automacao.exceptions import UnidadeSemAcessoException
-from sei_automacao.processo import acessar_processo, listar_documentos_arvore, listar_marcadores
+from sei_automacao.processo import acessar_processo, listar_marcadores
 from selenium import webdriver
 from sessao_sei import abrir_sei, restaurar_navegador, sessao_encerrada
 from tags import (

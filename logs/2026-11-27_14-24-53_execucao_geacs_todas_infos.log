@@ -1,0 +1,188 @@
+2026-11-27 14:24:53 | INFO    | -                         | __main__              | ================= INÍCIO DA EXECUÇÃO (TODAS INFOS - RETORNO FINAL À APIS) =================
+2026-11-27 14:24:53 | INFO    | -                         | __main__              | Log: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\logs\2026-11-27_14-24-53_execucao_geacs_todas_infos.log
+2026-11-27 14:24:53 | INFO    | -                         | processos_a_processar | 4 processo(s) lido(s) de processos_a_processar.xlsx, aba geacs_todas_infos
+2026-11-27 14:24:53 | INFO    | -                         | rede_propria          | Carregando planilha de uso da rede própria: beneficiarios_atendidos_rede_propria-2026_09_23.xlsx
+2026-11-27 14:24:53 | INFO    | -                         | rede_propria          | Aba "UI 2025 EX-TITULARES" carregada | 4876 linha(s) | 4876 matrícula(s) única(s) | SIM: 1228 | NÃO: 3648 | resposta inválida: 0
+2026-11-27 14:24:54 | INFO    | -                         | rede_propria          | Aba "UI 2025 EX-DEPENDENTES" carregada | 4366 linha(s) | 4366 matrícula(s) única(s) | SIM: 1124 | NÃO: 3242 | resposta inválida: 0
+2026-11-27 14:24:54 | INFO    | -                         | rede_propria          | Carregando base APIS de beneficiários: planilha_da_galantini_com_listagem_de_todos_beneficiarios.xlsx
+2026-11-27 14:24:54 | INFO    | -                         | rede_propria          | Base APIS, aba "UI 2025 EX-TITULARES" carregada | 4876 linha(s) | 4876 matrícula(s) única(s)
+2026-11-27 14:24:54 | INFO    | -                         | rede_propria          | Base APIS, aba "UI 2025 EX-DEPENDENTES" carregada | 4366 linha(s) | 4366 matrícula(s) única(s)
+2026-11-27 14:24:54 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede própria): utilizacao_MANTIS-rede_propria.xlsx
+2026-11-27 14:24:56 | INFO    | -                         | mantis                | MANTIS, aba "TITULARES" carregada | 17354 linha(s) | 1372 matrícula(s) única(s)
+2026-11-27 14:24:57 | INFO    | -                         | mantis                | MANTIS, aba "DEPENDENTES" carregada | 11204 linha(s) | 1118 matrícula(s) única(s)
+2026-11-27 14:24:57 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede própria) dos dependentes não encontrados na base APIS: utilizacao_MANTIS-rede_propria-dependentes_nao_encontrados.xlsx
+2026-11-27 14:24:58 | INFO    | -                         | mantis                | MANTIS (dependentes não encontrados), aba "DEPENDENTES" carregada | 10497 linha(s) | 1315 matrícula(s) única(s)
+2026-11-27 14:24:58 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede credenciada): utilizacao_MANTIS-rede_credenciada.xlsx
+2026-11-27 14:25:48 | INFO    | -                         | mantis                | MANTIS, aba "TITULARES" carregada | 542357 linha(s) | 4864 matrícula(s) única(s)
+2026-11-27 14:26:20 | INFO    | -                         | mantis                | MANTIS, aba "DEPENDENTES" carregada | 318264 linha(s) | 4308 matrícula(s) única(s)
+2026-11-27 14:26:20 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede credenciada) dos dependentes não encontrados na base APIS: utilizacao_MANTIS-rede_credenciada-dependentes_nao_encontrados.xlsx
+2026-11-27 14:26:52 | INFO    | -                         | mantis                | MANTIS (dependentes não encontrados), aba "DEPENDENTES" carregada | 322450 linha(s) | 5923 matrícula(s) única(s)
+2026-11-27 14:26:53 | INFO    | -                         | sessao_sei            | Iniciando navegador e login no SEI
+2026-11-27 14:26:53 | INFO    | -                         | sei_automacao.navegador | Iniciando Google Chrome...
+2026-11-27 14:26:55 | INFO    | -                         | sei_automacao.navegador | Navegador iniciado. Downloads em: C:\Users\guama\Downloads\SEI
+2026-11-27 14:27:02 | INFO    | -                         | sessao_sei            | Login no SEI efetuado
+2026-11-27 14:27:02 | INFO    | -                         | sessao_sei            | Trocando para a unidade IPSEMG/GEACS - Utilização
+2026-11-27 14:27:04 | INFO    | -                         | sessao_sei            | Unidade do SEI: IPSEMG/GEACS - Utilização
+2026-11-27 14:27:04 | INFO    | 2010.01.0059047/2025-96   | __main__              | INÍCIO [1/4]
+2026-11-27 14:27:05 | INFO    | 2010.01.0059047/2025-96   | __main__              | Marcadores: ['v2: 01.02.1 - Mat. N Encontradas Base APIS', 'v2: 01 - Tratado pelo Script', 'v2: 01.10.B.1 - Aguarda DEPROC: Coparticipação']
+2026-11-27 14:27:36 | INFO    | 2010.01.0059047/2025-96   | coparticipacao_deproc | Base DEPROC carregada: 35658 linha(s), 380 processo(s) (copa-MANTIS11281-base_2020-16_11_2026.xlsx, aba Resultado)
+2026-11-27 14:27:36 | INFO    | 2010.01.0059047/2025-96   | __main__              | Base DEPROC: 2020 (gerada em 16/11/2026: copa-MANTIS11281-base_2020-16_11_2026.xlsx)
+2026-11-27 14:27:39 | INFO    | 2010.01.0059047/2025-96   | marcadores_disponiveis | Marcadores cadastrados na unidade: 33
+2026-11-27 14:27:41 | INFO    | 2010.01.0059047/2025-96   | __main__              | Árvore: 14 documento(s)
+2026-11-27 14:27:41 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Lendo documento Memorando 499 (SEI 116988270)
+2026-11-27 14:27:42 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Documento 116988270 lido (1367 caracteres)
+2026-11-27 14:27:42 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 499 (SEI 116988270)
+2026-11-27 14:27:42 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Lendo documento Memorando 2810 (SEI 152875067)
+2026-11-27 14:27:43 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Documento 152875067 lido (2884 caracteres)
+2026-11-27 14:27:43 | INFO    | 2010.01.0059047/2025-96   | docs_processo         | 2 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2810 (SEI 152875067)']
+2026-11-27 14:27:43 | INFO    | 2010.01.0059047/2025-96   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 2288016-0. | Período titular: 01/02/2020 a 12/06/2024. | Dependentes: 3469369 | Período variável p/ dependentes: não
+2026-11-27 14:27:43 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Procurando memo de resultado da DEPROC em 1 memorando(s) da unidade IPSEMG/DEPROC-Utilização
+2026-11-27 14:27:43 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Lendo documento Memorando 506 (SEI 154690303)
+2026-11-27 14:27:44 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Documento 154690303 lido (3056 caracteres)
+2026-11-27 14:27:44 | INFO    | 2010.01.0059047/2025-96   | docs_processo         | Memo de resultado da DEPROC encontrado: Memorando 506 (SEI 154690303)
+2026-11-27 14:27:44 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Lendo documento Memorando 3141 (SEI 154687521)
+2026-11-27 14:27:46 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Documento 154687521 lido (2606 caracteres)
+2026-11-27 14:27:46 | INFO    | 2010.01.0059047/2025-96   | todas_infos           | Caminho: direto à DEPROC (nenhum memo da GEACS à DISA na rodada)
+2026-11-27 14:27:46 | INFO    | 2010.01.0059047/2025-96   | coparticipacao_deproc | Base DEPROC: 24 linha(s) do processo, 1 com VALOR_BASE_COPA 0 (ignoradas), 0 fora do período | 23 atendimento(s) | Coparticipação R$ 48.25 | Descontado R$ 48.25 | Em aberto R$ 0.00
+2026-11-27 14:27:46 | WARNING | 2010.01.0059047/2025-96   | rede_propria          | Não encontrado(s) na base APIS | dependente(s) 3469369
+2026-11-27 14:27:46 | INFO    | 2010.01.0059047/2025-96   | mantis                | MANTIS rede própria | Titular 22880160: NÃO USOU (R$ 0.00) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 14:27:46 | INFO    | 2010.01.0059047/2025-96   | mantis                | MANTIS rede credenciada | Titular 22880160: USOU (R$ 607.63) | Dependentes que usaram: ['3469369'] (R$ 50.40)
+2026-11-27 14:27:46 | INFO    | 2010.01.0059047/2025-96   | rede_propria          | Fora da base DISA (contam como não uso): ['3469369']
+2026-11-27 14:27:46 | INFO    | 2010.01.0059047/2025-96   | rede_propria          | Uso da rede própria (base DISA) | Titular 22880160: NÃO USOU | Dependentes que usaram: - | Dependentes que não usaram: ['3469369']
+2026-11-27 14:27:47 | INFO    | 2010.01.0059047/2025-96   | todas_infos           | PDF baixado: PDF Utilização Tit. RC - 22880160 - 20261116_174005 (SEI 153829093, 58616 bytes)
+2026-11-27 14:27:47 | INFO    | 2010.01.0059047/2025-96   | todas_infos           | Rede Credenciada (titular): PDF 153829093 TOTAL R$ 607,63, recálculo R$ 607,63
+2026-11-27 14:27:48 | INFO    | 2010.01.0059047/2025-96   | todas_infos           | PDF baixado: PDF Utilização Dep. RC - 22880160 - 20261127_105008 (SEI 154687538, 55888 bytes)
+2026-11-27 14:27:48 | INFO    | 2010.01.0059047/2025-96   | todas_infos           | Rede Credenciada (dependentes): PDF 154687538 TOTAL R$ 50,40, recálculo R$ 50,40
+2026-11-27 14:27:48 | INFO    | 2010.01.0059047/2025-96   | todas_infos           | Valores conferidos | RC R$ 658,03 | RP R$ 0,00 | Coparticipação em aberto R$ 0,00 (apurada R$ 48,25)
+2026-11-27 14:27:48 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Procurando memo à APIS (todas as informações) em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 14:27:48 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Lendo documento Memorando 3141 (SEI 154687521)
+2026-11-27 14:27:49 | DEBUG   | 2010.01.0059047/2025-96   | docs_processo         | Documento 154687521 lido (2606 caracteres)
+2026-11-27 14:27:49 | INFO    | 2010.01.0059047/2025-96   | docs_processo         | Memo à APIS (todas as informações) não encontrado na árvore
+2026-11-27 14:28:06 | INFO    | 2010.01.0059047/2025-96   | memos_sei             | Memo à APIS (todas as informações) criado
+2026-11-27 14:28:09 | INFO    | 2010.01.0059047/2025-96   | memos_sei             | Memo à APIS (todas as informações) inserido no bloco 7768786
+2026-11-27 14:28:13 | INFO    | 2010.01.0059047/2025-96   | tags                  | Marcador adicionado: "v2: 01.12 - No Bloco APIS: Todas as Infos"
+2026-11-27 14:28:16 | INFO    | 2010.01.0059047/2025-96   | tags                  | Marcador removido: "v2: 01.10.B.1 - Aguarda DEPROC: Coparticipação"
+2026-11-27 14:28:18 | INFO    | 2010.01.0059047/2025-96   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 3147 (SEI 154722822)']
+2026-11-27 14:28:18 | INFO    | 2010.01.0059047/2025-96   | planilha_controle     | Backup da planilha de controle: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\backup\controle_geral_de_processos_2026-11-27_14-24-53.xlsx
+2026-11-27 14:28:22 | DEBUG   | 2010.01.0059047/2025-96   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (1 passagem(ns) nesta execução)
+2026-11-27 14:28:22 | INFO    | 2010.01.0059047/2025-96   | __main__              | FIM (0h01m18s) | Próxima ação: Assinar memo à APIS (todas as informações) e encaminhar
+2026-11-27 14:28:22 | INFO    | 2010.01.0058188/2025-09   | __main__              | INÍCIO [2/4]
+2026-11-27 14:28:23 | INFO    | 2010.01.0058188/2025-09   | __main__              | Marcadores: ['v2: 01 - Tratado pelo Script', 'v2: 01.10.B.1 - Aguarda DEPROC: Coparticipação']
+2026-11-27 14:28:23 | INFO    | 2010.01.0058188/2025-09   | __main__              | Base DEPROC: 2020 (gerada em 16/11/2026: copa-MANTIS11281-base_2020-16_11_2026.xlsx)
+2026-11-27 14:28:25 | INFO    | 2010.01.0058188/2025-09   | __main__              | Árvore: 12 documento(s)
+2026-11-27 14:28:25 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Lendo documento Memorando 285 (SEI 116186988)
+2026-11-27 14:28:26 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Documento 116186988 lido (1314 caracteres)
+2026-11-27 14:28:26 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 285 (SEI 116186988)
+2026-11-27 14:28:26 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Lendo documento Memorando 2608 (SEI 151993832)
+2026-11-27 14:28:27 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Documento 151993832 lido (2971 caracteres)
+2026-11-27 14:28:27 | INFO    | 2010.01.0058188/2025-09   | docs_processo         | 2 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2608 (SEI 151993832)']
+2026-11-27 14:28:27 | INFO    | 2010.01.0058188/2025-09   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3923603-0 | Período titular: 01/02/2020 a 12/06/2024 | Dependentes: - | Período variável p/ dependentes: não
+2026-11-27 14:28:27 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Procurando memo de resultado da DEPROC em 1 memorando(s) da unidade IPSEMG/DEPROC-Utilização
+2026-11-27 14:28:27 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Lendo documento Memorando 505 (SEI 154690105)
+2026-11-27 14:28:28 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Documento 154690105 lido (3054 caracteres)
+2026-11-27 14:28:28 | INFO    | 2010.01.0058188/2025-09   | docs_processo         | Memo de resultado da DEPROC encontrado: Memorando 505 (SEI 154690105)
+2026-11-27 14:28:28 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Lendo documento Memorando 3139 (SEI 154687108)
+2026-11-27 14:28:29 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Documento 154687108 lido (2490 caracteres)
+2026-11-27 14:28:29 | INFO    | 2010.01.0058188/2025-09   | todas_infos           | Caminho: direto à DEPROC (nenhum memo da GEACS à DISA na rodada)
+2026-11-27 14:28:29 | INFO    | 2010.01.0058188/2025-09   | coparticipacao_deproc | Base DEPROC: 34 linha(s) do processo, 0 com VALOR_BASE_COPA 0 (ignoradas), 0 fora do período | 34 atendimento(s) | Coparticipação R$ 53.54 | Descontado R$ 0.00 | Em aberto R$ 53.54
+2026-11-27 14:28:29 | INFO    | 2010.01.0058188/2025-09   | mantis                | MANTIS rede própria | Titular 39236030: NÃO USOU (R$ 0.00) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 14:28:29 | INFO    | 2010.01.0058188/2025-09   | mantis                | MANTIS rede credenciada | Titular 39236030: USOU (R$ 666.50) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 14:28:29 | INFO    | 2010.01.0058188/2025-09   | rede_propria          | Uso da rede própria (base DISA) | Titular 39236030: NÃO USOU | Dependentes que usaram: - | Dependentes que não usaram: -
+2026-11-27 14:28:31 | INFO    | 2010.01.0058188/2025-09   | todas_infos           | PDF baixado: PDF Utilização Tit. RC - 39236030 - 20261127_104812 (SEI 154687048, 58728 bytes)
+2026-11-27 14:28:31 | INFO    | 2010.01.0058188/2025-09   | todas_infos           | Rede Credenciada (titular): PDF 154687048 TOTAL R$ 666,50, recálculo R$ 666,50
+2026-11-27 14:28:31 | INFO    | 2010.01.0058188/2025-09   | todas_infos           | Valores conferidos | RC R$ 666,50 | RP R$ 0,00 | Coparticipação em aberto R$ 53,54 (apurada R$ 53,54)
+2026-11-27 14:28:31 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Procurando memo à APIS (todas as informações) em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 14:28:31 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Lendo documento Memorando 3139 (SEI 154687108)
+2026-11-27 14:28:32 | DEBUG   | 2010.01.0058188/2025-09   | docs_processo         | Documento 154687108 lido (2490 caracteres)
+2026-11-27 14:28:32 | INFO    | 2010.01.0058188/2025-09   | docs_processo         | Memo à APIS (todas as informações) não encontrado na árvore
+2026-11-27 14:28:44 | INFO    | 2010.01.0058188/2025-09   | memos_sei             | Memo à APIS (todas as informações) criado
+2026-11-27 14:28:47 | INFO    | 2010.01.0058188/2025-09   | memos_sei             | Memo à APIS (todas as informações) inserido no bloco 7768786
+2026-11-27 14:28:51 | INFO    | 2010.01.0058188/2025-09   | tags                  | Marcador adicionado: "v2: 01.12 - No Bloco APIS: Todas as Infos"
+2026-11-27 14:28:54 | INFO    | 2010.01.0058188/2025-09   | tags                  | Marcador removido: "v2: 01.10.B.1 - Aguarda DEPROC: Coparticipação"
+2026-11-27 14:28:55 | INFO    | 2010.01.0058188/2025-09   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 3148 (SEI 154722995)']
+2026-11-27 14:28:59 | DEBUG   | 2010.01.0058188/2025-09   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (2 passagem(ns) nesta execução)
+2026-11-27 14:28:59 | INFO    | 2010.01.0058188/2025-09   | __main__              | FIM (37.2s) | Próxima ação: Assinar memo à APIS (todas as informações) e encaminhar
+2026-11-27 14:28:59 | INFO    | 2010.01.0104669/2024-11   | __main__              | INÍCIO [3/4]
+2026-11-27 14:29:00 | INFO    | 2010.01.0104669/2024-11   | __main__              | Marcadores: ['v2: 01 - Tratado pelo Script', 'v2: 01.10.B.1 - Aguarda DEPROC: Coparticipação']
+2026-11-27 14:29:00 | INFO    | 2010.01.0104669/2024-11   | __main__              | Base DEPROC: 2020 (gerada em 16/11/2026: copa-MANTIS11281-base_2020-16_11_2026.xlsx)
+2026-11-27 14:29:02 | INFO    | 2010.01.0104669/2024-11   | __main__              | Árvore: 12 documento(s)
+2026-11-27 14:29:02 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Lendo documento Memorando 95 (SEI 104701498)
+2026-11-27 14:29:03 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Documento 104701498 lido (1239 caracteres)
+2026-11-27 14:29:03 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 95 (SEI 104701498)
+2026-11-27 14:29:03 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Lendo documento Memorando 2619 (SEI 152021352)
+2026-11-27 14:29:04 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Documento 152021352 lido (2980 caracteres)
+2026-11-27 14:29:04 | INFO    | 2010.01.0104669/2024-11   | docs_processo         | 2 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2619 (SEI 152021352)']
+2026-11-27 14:29:04 | INFO    | 2010.01.0104669/2024-11   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 2317827 / 2 | Período titular: 01/02/2020 a 12/06/2024 | Dependentes: - | Período variável p/ dependentes: não
+2026-11-27 14:29:04 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Procurando memo de resultado da DEPROC em 1 memorando(s) da unidade IPSEMG/DEPROC-Utilização
+2026-11-27 14:29:04 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Lendo documento Memorando 504 (SEI 154689957)
+2026-11-27 14:29:05 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Documento 154689957 lido (3058 caracteres)
+2026-11-27 14:29:05 | INFO    | 2010.01.0104669/2024-11   | docs_processo         | Memo de resultado da DEPROC encontrado: Memorando 504 (SEI 154689957)
+2026-11-27 14:29:05 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Lendo documento Memorando 3138 (SEI 154686886)
+2026-11-27 14:29:07 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Documento 154686886 lido (2492 caracteres)
+2026-11-27 14:29:07 | INFO    | 2010.01.0104669/2024-11   | todas_infos           | Caminho: direto à DEPROC (nenhum memo da GEACS à DISA na rodada)
+2026-11-27 14:29:07 | INFO    | 2010.01.0104669/2024-11   | coparticipacao_deproc | Base DEPROC: 113 linha(s) do processo, 0 com VALOR_BASE_COPA 0 (ignoradas), 0 fora do período | 113 atendimento(s) | Coparticipação R$ 684.49 | Descontado R$ 0.00 | Em aberto R$ 684.49
+2026-11-27 14:29:07 | INFO    | 2010.01.0104669/2024-11   | mantis                | MANTIS rede própria | Titular 23178272: NÃO USOU (R$ 0.00) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 14:29:07 | INFO    | 2010.01.0104669/2024-11   | mantis                | MANTIS rede credenciada | Titular 23178272: USOU (R$ 2562.27) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 14:29:07 | INFO    | 2010.01.0104669/2024-11   | rede_propria          | Uso da rede própria (base DISA) | Titular 23178272: NÃO USOU | Dependentes que usaram: - | Dependentes que não usaram: -
+2026-11-27 14:29:08 | INFO    | 2010.01.0104669/2024-11   | todas_infos           | PDF baixado: PDF Utilização Tit. RC - 23178272 - 20261127_104712 (SEI 154686824, 67619 bytes)
+2026-11-27 14:29:08 | INFO    | 2010.01.0104669/2024-11   | todas_infos           | Rede Credenciada (titular): PDF 154686824 TOTAL R$ 2.562,27, recálculo R$ 2.562,27
+2026-11-27 14:29:08 | INFO    | 2010.01.0104669/2024-11   | todas_infos           | Valores conferidos | RC R$ 2.562,27 | RP R$ 0,00 | Coparticipação em aberto R$ 684,49 (apurada R$ 684,49)
+2026-11-27 14:29:08 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Procurando memo à APIS (todas as informações) em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 14:29:08 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Lendo documento Memorando 3138 (SEI 154686886)
+2026-11-27 14:29:09 | DEBUG   | 2010.01.0104669/2024-11   | docs_processo         | Documento 154686886 lido (2492 caracteres)
+2026-11-27 14:29:09 | INFO    | 2010.01.0104669/2024-11   | docs_processo         | Memo à APIS (todas as informações) não encontrado na árvore
+2026-11-27 14:29:21 | INFO    | 2010.01.0104669/2024-11   | memos_sei             | Memo à APIS (todas as informações) criado
+2026-11-27 14:29:24 | INFO    | 2010.01.0104669/2024-11   | memos_sei             | Memo à APIS (todas as informações) inserido no bloco 7768786
+2026-11-27 14:29:28 | INFO    | 2010.01.0104669/2024-11   | tags                  | Marcador adicionado: "v2: 01.12 - No Bloco APIS: Todas as Infos"
+2026-11-27 14:29:31 | INFO    | 2010.01.0104669/2024-11   | tags                  | Marcador removido: "v2: 01.10.B.1 - Aguarda DEPROC: Coparticipação"
+2026-11-27 14:29:33 | INFO    | 2010.01.0104669/2024-11   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 3149 (SEI 154723112)']
+2026-11-27 14:29:37 | DEBUG   | 2010.01.0104669/2024-11   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (3 passagem(ns) nesta execução)
+2026-11-27 14:29:37 | INFO    | 2010.01.0104669/2024-11   | __main__              | FIM (37.8s) | Próxima ação: Assinar memo à APIS (todas as informações) e encaminhar
+2026-11-27 14:29:37 | INFO    | 2010.01.0080733/2024-69   | __main__              | INÍCIO [4/4]
+2026-11-27 14:29:38 | INFO    | 2010.01.0080733/2024-69   | __main__              | Marcadores: ['v2: 01.02.1 - Mat. N Encontradas Base APIS', 'v2: 01 - Tratado pelo Script', 'v2: 01.10.B.1 - Aguarda DEPROC: Coparticipação']
+2026-11-27 14:29:47 | INFO    | 2010.01.0080733/2024-69   | coparticipacao_deproc | Base DEPROC carregada: 20498 linha(s), 195 processo(s) (copa-MANTIS11281-base_2019-06_11_2026.xlsx, aba Resultado)
+2026-11-27 14:29:47 | INFO    | 2010.01.0080733/2024-69   | __main__              | Base DEPROC: 2019 (gerada em 06/11/2026: copa-MANTIS11281-base_2019-06_11_2026.xlsx)
+2026-11-27 14:29:50 | INFO    | 2010.01.0080733/2024-69   | __main__              | Árvore: 21 documento(s)
+2026-11-27 14:29:50 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Lendo documento Memorando 752 (SEI 143893815)
+2026-11-27 14:29:51 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Documento 143893815 lido (3011 caracteres)
+2026-11-27 14:29:51 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Lendo documento Memorando 1215 (SEI 145566122)
+2026-11-27 14:29:52 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Documento 145566122 lido (2087 caracteres)
+2026-11-27 14:29:52 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Lendo documento Memorando 3323 (SEI 154447283)
+2026-11-27 14:29:53 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Documento 154447283 lido (3033 caracteres)
+2026-11-27 14:29:53 | INFO    | 2010.01.0080733/2024-69   | docs_processo         | 3 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 752 (SEI 143893815)', 'Memorando 1215 (SEI 145566122)', 'Memorando 3323 (SEI 154447283)']
+2026-11-27 14:29:53 | INFO    | 2010.01.0080733/2024-69   | processar_novo        | 3 memorandos da APIS destinados à GEACS: usado o último (154447283)
+2026-11-27 14:29:53 | INFO    | 2010.01.0080733/2024-69   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3107862-1 | Período titular: 01/05/2019 a 12/06/2024 | Dependentes: 3107865; 3107869; 3107872; 3107873 | Período variável p/ dependentes: não
+2026-11-27 14:29:53 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Procurando memo de resultado da DEPROC em 1 memorando(s) da unidade IPSEMG/DEPROC-Utilização
+2026-11-27 14:29:53 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Lendo documento Memorando 503 (SEI 154689819)
+2026-11-27 14:29:54 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Documento 154689819 lido (3132 caracteres)
+2026-11-27 14:29:54 | INFO    | 2010.01.0080733/2024-69   | docs_processo         | Memo de resultado da DEPROC encontrado: Memorando 503 (SEI 154689819)
+2026-11-27 14:29:54 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Lendo documento Memorando 3137 (SEI 154686353)
+2026-11-27 14:29:56 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Documento 154686353 lido (2610 caracteres)
+2026-11-27 14:29:56 | INFO    | 2010.01.0080733/2024-69   | todas_infos           | Caminho: direto à DEPROC (nenhum memo da GEACS à DISA na rodada)
+2026-11-27 14:29:56 | INFO    | 2010.01.0080733/2024-69   | coparticipacao_deproc | Base DEPROC: 124 linha(s) do processo, 4 com VALOR_BASE_COPA 0 (ignoradas), 0 fora do período | 120 atendimento(s) | Coparticipação R$ 222.71 | Descontado R$ 0.00 | Em aberto R$ 222.71
+2026-11-27 14:29:56 | WARNING | 2010.01.0080733/2024-69   | rede_propria          | Não encontrado(s) na base APIS | dependente(s) 3107869, 3107873
+2026-11-27 14:29:56 | WARNING | 2010.01.0080733/2024-69   | todas_infos           | Dependente(s) fora da base APIS e do MANTIS dos dependentes não encontrados: 3107869, 3107873. Ignorado(s), como no geacs_inicial
+2026-11-27 14:29:56 | INFO    | 2010.01.0080733/2024-69   | mantis                | MANTIS rede própria | Titular 31078621: NÃO USOU (R$ 0.00) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 14:29:56 | INFO    | 2010.01.0080733/2024-69   | mantis                | MANTIS rede credenciada | Titular 31078621: USOU (R$ 18956.10) | Dependentes que usaram: ['3107865', '3107872'] (R$ 1733.14)
+2026-11-27 14:29:56 | INFO    | 2010.01.0080733/2024-69   | rede_propria          | Uso da rede própria (base DISA) | Titular 31078621: NÃO USOU | Dependentes que usaram: - | Dependentes que não usaram: ['3107865', '3107872']
+2026-11-27 14:29:57 | INFO    | 2010.01.0080733/2024-69   | todas_infos           | PDF baixado: PDF Utilização Tit. RC - 31078621 - 20261127_104450 (SEI 154686299, 64243 bytes)
+2026-11-27 14:29:57 | INFO    | 2010.01.0080733/2024-69   | todas_infos           | Rede Credenciada (titular): PDF 154686299 TOTAL R$ 18.956,10, recálculo R$ 18.956,10
+2026-11-27 14:29:58 | INFO    | 2010.01.0080733/2024-69   | todas_infos           | PDF baixado: PDF Utilização Dep. RC - 31078621 - 20261127_104505 (SEI 154686320, 61698 bytes)
+2026-11-27 14:29:58 | INFO    | 2010.01.0080733/2024-69   | todas_infos           | Rede Credenciada (dependentes): PDF 154686320 TOTAL R$ 1.733,14, recálculo R$ 1.733,14
+2026-11-27 14:29:58 | INFO    | 2010.01.0080733/2024-69   | todas_infos           | Valores conferidos | RC R$ 20.689,24 | RP R$ 0,00 | Coparticipação em aberto R$ 222,71 (apurada R$ 222,71)
+2026-11-27 14:29:58 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Procurando memo à APIS (todas as informações) em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 14:29:58 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Lendo documento Memorando 3137 (SEI 154686353)
+2026-11-27 14:29:59 | DEBUG   | 2010.01.0080733/2024-69   | docs_processo         | Documento 154686353 lido (2610 caracteres)
+2026-11-27 14:29:59 | INFO    | 2010.01.0080733/2024-69   | docs_processo         | Memo à APIS (todas as informações) não encontrado na árvore
+2026-11-27 14:30:11 | INFO    | 2010.01.0080733/2024-69   | memos_sei             | Memo à APIS (todas as informações) criado
+2026-11-27 14:30:15 | INFO    | 2010.01.0080733/2024-69   | memos_sei             | Memo à APIS (todas as informações) inserido no bloco 7768786
+2026-11-27 14:30:19 | INFO    | 2010.01.0080733/2024-69   | tags                  | Marcador adicionado: "v2: 01.12 - No Bloco APIS: Todas as Infos"
+2026-11-27 14:30:22 | INFO    | 2010.01.0080733/2024-69   | tags                  | Marcador removido: "v2: 01.10.B.1 - Aguarda DEPROC: Coparticipação"
+2026-11-27 14:30:25 | INFO    | 2010.01.0080733/2024-69   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 3150 (SEI 154723314)']
+2026-11-27 14:30:29 | DEBUG   | 2010.01.0080733/2024-69   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (4 passagem(ns) nesta execução)
+2026-11-27 14:30:29 | INFO    | 2010.01.0080733/2024-69   | __main__              | FIM (52.4s) | Próxima ação: Assinar memo à APIS (todas as informações) e encaminhar
+2026-11-27 14:30:32 | INFO    | -                         | __main__              | ------------------------ RESUMO ------------------------
+2026-11-27 14:30:32 | INFO    | -                         | __main__              | Processos: 4 | Sem erro: 4 | Com erro: 0
+2026-11-27 14:30:32 | INFO    | -                         | __main__              |     4 | Assinar memo à APIS (todas as informações) e encaminhar
+2026-11-27 14:30:32 | INFO    | -                         | __main__              | Duração total da execução: 0h05m38s
+2026-11-27 14:30:32 | INFO    | -                         | __main__              | ================== FIM DA EXECUÇÃO ==================

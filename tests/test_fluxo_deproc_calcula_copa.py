@@ -245,7 +245,6 @@ class SEIDeproc(SEIFalso):
         monkeypatch.setattr(main_deproc_calcula_copa, 'listar_marcadores', lambda driver: list(self.tags))
         monkeypatch.setattr(main_deproc_calcula_copa, 'garantir_marcadores_no_sei', self._garantir)
         monkeypatch.setattr(main_deproc_calcula_copa, 'tem_incluir_documento', lambda driver: not self.processo_fechado)
-        monkeypatch.setattr(main_deproc_calcula_copa, 'listar_documentos_arvore', lambda driver: [dict(doc) for doc in self.docs])
         monkeypatch.setattr(main_deproc_calcula_copa, 'BLOCO_MEMO_GEACS_CALCULO_COPA', 1)
         monkeypatch.setattr(main_deproc_calcula_copa, 'NOME_SIGNATARIO_DEPROC', 'Signatário DEPROC')
         monkeypatch.setattr(MemoGeacsCalculoCopa, 'TEXTO_DEFINIDO', True)

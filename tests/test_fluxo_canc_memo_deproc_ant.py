@@ -8,6 +8,7 @@ import planilha_controle
 import pytest
 import tags
 from constantes import UNIDADE_APIS, UNIDADE_GEACS
+from docs_processo import DocCancelado
 from openpyxl import load_workbook
 from planilha_controle import PlanilhaControleGeral
 from selenium.common.exceptions import TimeoutException
@@ -27,6 +28,13 @@ class SEICancelamento(SEIFalso):
         self.selecionados: list[str] = []
         self.cancelados: list[tuple[str, str]] = []
         self.sem_opcao: set[str] = set()
+        # Cancelados na árvore (não clicáveis)
+        self.cancelados_na_arvore: set[str] = set()
+
+    def _selecionar(self, driver, doc):
+        if doc['numero_sei'] in self.cancelados_na_arvore:
+            raise DocCancelado(doc)
+        self.selecionados.append(doc['numero_sei'])
 
     def _cancelar(self, driver, motivo):
         if self.selecionados[-1] in self.sem_opcao:
@@ -40,9 +48,8 @@ class SEICancelamento(SEIFalso):
         super().instalar(monkeypatch)
         monkeypatch.setattr(fluxo, 'acessar_processo', lambda driver, num: None)
         monkeypatch.setattr(fluxo, 'tem_incluir_documento', lambda driver: not self.processo_fechado)
-        monkeypatch.setattr(fluxo, 'listar_documentos_arvore', lambda driver: [dict(doc) for doc in self.docs])
         monkeypatch.setattr(fluxo, 'ler_texto_doc', lambda driver, doc: self.textos[doc['numero_sei']])
-        monkeypatch.setattr(fluxo, 'selecionar_doc', lambda driver, doc: self.selecionados.append(doc['numero_sei']))
+        monkeypatch.setattr(fluxo, 'selecionar_doc', self._selecionar)
         monkeypatch.setattr(fluxo, 'cancelar_doc', self._cancelar)
 
 
@@ -195,3 +202,25 @@ def test_erro_vai_para_colunas_proprias(sei):
     assert 'erro' not in dados
     assert 'prox_acao' not in dados
     assert 'sem data legível' in dados['canc_memo_deproc_ant_erro']
+
+
+def test_memo_cancelado_na_arvore_e_tratado_como_inexistente(sei):
+    # Cancelado depois de lido (não clicável): nem cancelado de novo, nem erro
+    primeiro = sei.memo_antigo()
+    segundo = sei.memo_antigo()
+    sei.cancelados_na_arvore.add(primeiro)
+    registro = _passar()
+
+    assert registro.erro is None
+    assert _cancelados(sei) == [segundo]
+    assert registro.canc_memo_deproc_ant_sei == [segundo]
+    assert registro.canc_memo_deproc_ant_nao_cancelados == []
+
+
+def test_memo_cancelado_na_listagem_nao_e_lido(sei):
+    sei.cancelar(sei.memo_antigo())
+    registro = _passar()
+
+    assert registro.erro is None
+    assert sei.cancelados == []
+    assert not registro.canc_memo_deproc_ant_cancelado

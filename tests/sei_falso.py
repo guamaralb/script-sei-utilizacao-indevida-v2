@@ -164,6 +164,10 @@ class SEIFalso:
     def texto_ultimo_memo_geacs(self) -> str:
         return self.textos[self._memos_geacs()[-1]['numero_sei']]
 
+    def cancelar(self, numero: str) -> None:
+        """Documento cancelado na árvore (``cancelado`` na listagem)."""
+        next(doc for doc in self.docs if doc['numero_sei'] == numero)['cancelado'] = True
+
     def numero_sei(self, inicio_nome: str) -> str:
         """Número SEI do último documento com esse início de nome."""
         return next(doc['numero_sei'] for doc in reversed(self.docs) if doc['nome_arvore'].startswith(inicio_nome))
@@ -219,8 +223,9 @@ class SEIFalso:
         monkeypatch.setattr(main_geacs_inicial, 'tem_incluir_documento', lambda driver: not self.processo_fechado)
         monkeypatch.setattr(processo_fechado, 'reabrir_processo', self._reabrir_processo)
         monkeypatch.setattr(processo_fechado, '_ESPERA_REABERTURA', 0)
-        monkeypatch.setattr(main_geacs_inicial, 'listar_documentos_arvore', arvore)
-        monkeypatch.setattr(docs_processo, 'listar_documentos_arvore', arvore)
+        # A árvore da sei_automacao (com os cancelados), filtrada por
+        # docs_processo.listar_documentos_arvore
+        monkeypatch.setattr(docs_processo, 'listar_arvore_sei', arvore)
         monkeypatch.setattr(main_geacs_inicial, 'listar_marcadores', lambda driver: list(self.tags))
         monkeypatch.setattr(memos_sei, 'incluir_doc_sei_memo', self._incluir_memo)
         monkeypatch.setattr(memos_sei, 'inserir_bloco_ass', lambda driver, bloco: None)

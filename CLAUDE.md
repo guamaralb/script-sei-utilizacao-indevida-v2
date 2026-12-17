@@ -62,7 +62,7 @@ desenhado em [`docs/fluxo.drawio`](docs/fluxo.drawio) (uma aba por fluxo:
 | `processo_fechado.py` | `tem_incluir_documento()` e `reabrir_processo_fechado()` (fluxo normal e ADC PDF ANT AUT): processo fechado no setor (`ProcessoFechadoNoSetor`) |
 | `rede_propria.py` | Carga da base DISA e da base APIS, normalização de matrícula, `verificar_base_apis()` (existência), `avaliar_uso_rede_propria_disa()` (uso), `ErroAvaliacao` |
 | `mantis.py` | Carga das bases do MANTIS (rede própria e credenciada, com os atendimentos, e os arquivos dos dependentes não encontrados na base APIS), interpretação do período de apuração, `avaliar_uso_rede_propria_mantis()` e `usos_mantis_alem_disa()` |
-| `docs_processo.py` | Filtros da árvore, memos da APIS destinados à GEACS, busca de memos da GEACS pelo assunto e de documentos pelo nome, `encontrar_memos_velho()` (memos DISA → DEPROC antigos) |
+| `docs_processo.py` | Filtros da árvore, memos da APIS destinados à GEACS, busca de memos da GEACS pelo assunto e de documentos pelo nome, `encontrar_memos_velho()` (memos DISA → DEPROC antigos); `listar_documentos_arvore()` (a árvore **sem os cancelados**; todos os fluxos a usam, não a da `sei_automacao`), `selecionar_doc()` (`DocCancelado`: documento cancelado, não clicável), `ler_texto_doc()` / `ler_texto_se_existe()` e `descartar_doc()` |
 | `extrator_dados_ui.py` | Extrai as instruções do texto do memo da APIS: o modelo com período por dependente (procurado primeiro, pela linha do período do dependente; duplas matrícula + período) e o "novo_novo"; os outros são formato inválido |
 | `matriculas_nao_encontradas.py` | Memo à APIS de matrículas não encontradas na base APIS (`incluir_memo_apis_mat_nao_encontradas`) |
 | `tags.py` | Todos os marcadores e grupos de estado, `registrar_tags()`, `adicionar_tag()` (troca o estado), `adicionar_tag_se_ausente()`, `remover_tag()`, `tem_tag()`, `estado_atual()`, `eh_velho_pelos_marcadores()` e `conferir_marcadores()`; `descrever_estado()` (colunas `estado_atual` e `estado_atual_deproc`) e `eh_coluna_tag()` (colunas de cada marcador da planilha de controle até 27/11/2026, que saem na leitura) |
@@ -130,6 +130,31 @@ a API dela.
   `driver.quit()` continuam.
 - Todo motivo de falha no processamento é registrado como erro
   (`registrar_erro`: colunas `tipo_erro` e `erro`), sem coluna própria.
+- **Documento cancelado na árvore** (`title` "Documento Cancelado: <motivo>"
+  no link, que não é clicável): em **todos** os fluxos, é tratado como se
+  **não existisse**. Duas camadas:
+  1. **Na listagem** (desde 27/11/2026): a `listar_documentos_arvore` da
+     `sei_automacao` devolve `cancelado` (`True` / `False`) em cada documento,
+     e `docs_processo.listar_documentos_arvore` tira os cancelados. **Todos os
+     módulos importam a listagem de `docs_processo`**, nunca direto da
+     `sei_automacao` (não importe a da biblioteca em código novo). Assim, a
+     rodada, as buscas pelo assunto e **pelo nome** (retomada dos relatórios
+     do MANTIS e da DEPROC, PDFs do ADC, relatórios do CORRIGE ENVIO DISA e do
+     TODAS INFOS), a identificação do VELHO, o memo da APIS e as conferências
+     do verificar marcadores já não veem o cancelado. Nos testes, o
+     `SEIFalso` (e as árvores falsas) substituem `docs_processo.listar_arvore_sei`
+     (a da biblioteca), para passar pelo filtro; `SEIFalso.cancelar(numero)`
+     marca um documento como cancelado.
+  2. **No clique** (documento cancelado depois da listagem): o
+     `selecionar_doc_arvore` levanta `DocumentoCancelado` antes de clicar.
+     `docs_processo.selecionar_doc` o converte
+  em `DocCancelado` (com o item da árvore, `doc`; subclasse do
+  `DocumentoCancelado`, sem nova tentativa); `ler_texto_doc` devolve texto
+  vazio (não casa com nenhum assunto ou trecho) e `ler_texto_se_existe`,
+  `None`; `descartar_doc` o tira da árvore do registro. Cada fluxo que
+  seleciona um documento para agir nele trata o `DocCancelado` (ver as seções
+  do DEPROC EXCLUIR DOCS, CANC MEMO DEPROC ANT, CORRIGE ENVIO DISA, ADC PDF ANT
+  AUT e TODAS INFOS).
 - Unidade sem acesso ao processo (`UnidadeSemAcessoException` da
   `sei_automacao`, levantada por `acessar_processo`): em **todos** os fluxos,
   o `_processar_linha` captura e chama `Registro.registrar_sem_acesso`
@@ -828,7 +853,12 @@ Para cada processo:
    - abre o documento, o que inicia o download, para
      `dados/geacs_adc_pdf_ant_aut/planilhas_baixadas/<nº SEI>_<nome original>`. Passou de
      `TIMEOUT_DOWNLOAD` (60s): `ErroAvaliacao`, sem marcador, e a execução
-     segue para o próximo processo. O temporário (`.crdownload`, `.tmp`) é
+     segue para o próximo processo. Planilha **cancelada** na árvore: fica
+     fora já na listagem (e também os PDFs cancelados, que não contam na
+     retomada); cancelada depois dela (`DocCancelado`, no clique): tratada como inexistente, sem esperar o
+     download e sem PDF (sai de `planilhas_sei`); todas canceladas: como
+     processo sem planilha (`prox_acao` = ADC PDF ANT AUT: nenhuma planilha no
+     processo, sem marcador). O temporário (`.crdownload`, `.tmp`) é
      descartado, para não ser confundido com a próxima planilha. Antes de baixar, espera sumir um temporário que ainda exista
      (no máximo o mesmo prazo; depois, descarta);
    - lê a planilha, que precisa ter **uma aba só**, contando as ocultas: já
@@ -964,7 +994,9 @@ Para cada processo:
 3. Cancela **cada um** com `cancelar_doc` da `sei_automacao` (depois de
    `selecionar_doc`), motivo "Documento será ou já foi substituído por uma
    nova versão". Sem a opção "Cancelar Documento" (já cancelado, assinado ou
-   sem permissão): esse não é cancelado e os outros seguem.
+   sem permissão): esse não é cancelado e os outros seguem. O memo cancelado fica
+   fora já na listagem; cancelado no meio da passagem (`DocCancelado`, no
+   clique): tratado como inexistente, sem erro.
 4. Algum memo antigo não cancelado (sem a opção ou sem data): `ErroAvaliacao`,
    com os cancelados registrados.
 
@@ -1037,7 +1069,10 @@ Para cada processo:
    utilização na Rede Própria - isto é, não estão contidos na Planilha
    BENEFICIÁRIOS ATENDIDOS NA REDE PRÓPRIA (149768791) - não deverão passar pela
    DISA". O cancelado continua na árvore e o fluxo segue, sem lê-lo de novo
-   (sai da rodada antes da busca do memo DEPROC). Algum **nem excluído
+   (sai da rodada antes da busca do memo DEPROC). Memos e relatórios cancelados ficam fora
+   já na listagem (relatório RP / RC cancelado conta como faltando); memo
+   cancelado depois dela (`DocCancelado`, no clique): tratado como
+   inexistente, nem excluído nem cancelado de novo. Algum **nem excluído
    nem cancelado**: `MemoDisaNaoExcluido`, **nada é criado**, e `prox_acao` =
    Verificar o que fazer: memo à DISA (não consta) não excluído (colunas
    `memos_disa_excluidos_sei`, `memos_disa_cancelados_sei` e
@@ -1401,7 +1436,11 @@ Para cada processo:
      `ifrArvoreHtml`, dentro de `ifrVisualizacao`, inserida pelo JavaScript do
      SEI; buscada na sessão do navegador, pois o Chrome não baixa PDF; espera a
      URL mudar em relação ao PDF anterior) e lido com **pypdf** (`total_do_pdf`).
-     Atendimento sem PDF, ou PDF sem atendimento: divergência;
+     PDF **cancelado** na árvore: fora já na listagem (vale o anterior com o
+     mesmo nome); cancelado depois dela (`DocCancelado`, no clique): sai da rodada e os PDFs são procurados de novo
+     (`_relatorios_conferidos`: vale o anterior com o mesmo nome; sem ele,
+     atendimento sem PDF). Atendimento sem PDF, ou PDF sem atendimento:
+     divergência;
    - no caminho direto, uso na **base DISA** é divergência (o processo
      deveria ter ido à DISA). Uso da rede própria só no MANTIS é o caminho
      normal (o processo foi direto à DEPROC): os valores RP vêm dos PDFs RP do
@@ -1710,6 +1749,12 @@ Para cada processo:
    - os outros vão para os mantidos (não são tocados). Memorando que não pôde
      ser lido não é excluído (vai para os não excluídos). Nenhum gerado: nada
      a excluir.
+   - documento **cancelado** na árvore: fora já na listagem (não entra em
+     `docs_deproc`); cancelado depois dela (`DocCancelado`, no clique; o memo ao
+     ler o texto, o PDF ao selecionar para excluir): tratado como inexistente,
+     nem excluído, nem mantido, nem não excluído (sai de `docs_deproc` e
+     `docs_gerados`; na coluna, `cancelado(s) na árvore, tratado(s) como
+     inexistente(s): <nºs SEI>`). Não impede a remoção dos marcadores.
 4. Do **último para o primeiro** (um documento posterior pode citar o
    anterior), seleciona cada documento gerado (`selecionar_doc`) e o exclui
    (`excluir_doc` da `sei_automacao.documento`). Documento que não pode ser
@@ -2048,8 +2093,12 @@ perca os processos já tratados.
   com erro mesmo na nova tentativa: "not clickable at point (179, -74)", o link acima da área
   visível do frame da árvore). Por isso a `sei_automacao` passou a clicar via
   JavaScript (abaixo); confirmar no SEI real que o aviso e o erro sumiram.
-  Documento sem conteúdo (`DocumentoSemConteudo` da `sei_automacao`, ex.:
-  cancelado) é lido como texto vazio, sem nova tentativa.
+  Documento sem conteúdo (`DocumentoSemConteudo` da `sei_automacao`) é lido
+  como texto vazio, sem nova tentativa. Desde 27/11/2026, a `sei_automacao`
+  reconhece o documento cancelado antes do clique (`DocumentoCancelado`, pelo
+  `title` do link) e na listagem (`cancelado`, pelo `title` do `<a>` pai do
+  `<span>` do documento); confirmar no SEI real que o `title` do cancelado
+  começa com "Documento Cancelado" e que está no `<a>` do item da árvore.
 - `sei_automacao` (alterada em 18/11/2026, a pedido, nesta sessão): o
   `selecionar_doc_arvore` espera a página do documento clicado substituir a
   anterior; `cancelar_doc` e `excluir_doc` esperam o SEI terminar (árvore

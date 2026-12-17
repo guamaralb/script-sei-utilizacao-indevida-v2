@@ -30,7 +30,7 @@ from dataclasses import dataclass
 import pandas as pd
 from constantes import PREFIXO_UNIDADE_DISA, UNIDADE_DEPROC
 from coparticipacao_deproc import DEPENDENTE, TITULAR, ResultadoDeproc, apurar_coparticipacao, formatar_matricula_com_dv, mesma_matricula
-from docs_processo import encontrar_doc_por_nome, encontrar_memo_por_assunto, filtrar_memos_geacs, ler_texto_doc, selecionar_doc
+from docs_processo import DocCancelado, descartar_doc, encontrar_doc_por_nome, encontrar_memo_por_assunto, filtrar_memos_geacs, ler_texto_doc, selecionar_doc
 from mantis import AvaliacaoMantis, BasesMantis, UsoMantis, avaliar_uso_rede_propria_mantis
 from processar_novo import sem_dependentes
 from pypdf import PdfReader
@@ -305,7 +305,8 @@ def baixar_pdf(driver: webdriver.Remote, doc: dict) -> bytes:
     pela URL do anexo (acao=documento_download_anexo). Ela está no iframe
     ifrArvoreHtml, dentro de ifrVisualizacao, dentro de
     ifrConteudoVisualizacao, e é inserida pelo JavaScript do SEI (não está no
-    HTML da URL de ifrVisualizacao; conferido no SEI real em 13/11/2026)."""
+    HTML da URL de ifrVisualizacao; conferido no SEI real em 13/11/2026).
+    PDF cancelado na árvore (não clicável): DocCancelado."""
     global _ultimo_anexo  # noqa: PLW0603
     selecionar_doc(driver, doc)
     try:
@@ -424,6 +425,27 @@ def montar_beneficiarios(
     return tuple(beneficiarios)
 
 
+def _relatorios_conferidos(driver: webdriver.Remote, registro, avaliacao: AvaliacaoMantis, titular: str, *, conferir: bool) -> tuple[RelatoriosRede, RelatoriosRede, list[str]]:
+    """PDFs RC e RP da rodada e as divergências (existência e, com conferir,
+    TOTAL de cada PDF). PDF cancelado na árvore (não clicável) é tratado como
+    inexistente: sai da rodada e os PDFs são procurados de novo (vale o
+    anterior com o mesmo nome ou, sem ele, nenhum)."""
+    while True:
+        rc, faltando_rc = relatorios_da_rede(registro, avaliacao.rede_credenciada, REDE_CREDENCIADA, titular)
+        rp, faltando_rp = relatorios_da_rede(registro, avaliacao.rede_propria, REDE_PROPRIA, titular)
+        divergencias = faltando_rc + faltando_rp
+        registro.relatorios_rc_sei, registro.relatorios_rp_sei = rc.numeros, rp.numeros
+        if divergencias or not conferir:
+            return rc, rp, divergencias
+        try:
+            divergencias += conferir_pdfs(driver, registro, rc, avaliacao.rede_credenciada, REDE_CREDENCIADA)
+            divergencias += conferir_pdfs(driver, registro, rp, avaliacao.rede_propria, REDE_PROPRIA)
+        except DocCancelado as e:
+            descartar_doc(registro, e.doc)
+            continue
+        return rc, rp, divergencias
+
+
 def apurar_todas_infos(
     driver: webdriver.Remote,
     registro,
@@ -445,13 +467,8 @@ def apurar_todas_infos(
     if avaliar_uso_rede_propria_disa(matriculas, bases).alguem_usou:
         # Com uso na base DISA, o processo deveria ter ido à DISA
         divergencias.append('uso da rede própria na base DISA sem passagem pela DISA')
-    rc, faltando_rc = relatorios_da_rede(registro, avaliacao.rede_credenciada, REDE_CREDENCIADA, matriculas.titular)
-    rp, faltando_rp = relatorios_da_rede(registro, avaliacao.rede_propria, REDE_PROPRIA, matriculas.titular)
-    divergencias += faltando_rc + faltando_rp
-    registro.relatorios_rc_sei, registro.relatorios_rp_sei = rc.numeros, rp.numeros
-    if not divergencias:
-        divergencias += conferir_pdfs(driver, registro, rc, avaliacao.rede_credenciada, REDE_CREDENCIADA)
-        divergencias += conferir_pdfs(driver, registro, rp, avaliacao.rede_propria, REDE_PROPRIA)
+    rc, rp, divergencias_pdfs = _relatorios_conferidos(driver, registro, avaliacao, matriculas.titular, conferir=not divergencias)
+    divergencias += divergencias_pdfs
 
     beneficiarios = montar_beneficiarios(dados_memo, matriculas, avaliacao, resultado, rc, rp)
     registro.valores_todas_infos = [

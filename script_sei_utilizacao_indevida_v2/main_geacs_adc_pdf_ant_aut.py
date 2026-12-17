@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 from constantes import DIR_ADC_PDF_ANT_AUT_PDF, DIR_ADC_PDF_ANT_AUT_PLANILHAS, DIR_CONTROLE, DIR_INPUTS, DIR_LOG, UNIDADE_GEACS
+from docs_processo import listar_documentos_arvore
 from log_config import (
     configurar_logging,
     contexto_processo,
@@ -22,7 +23,7 @@ from processos_a_processar import ler_processos_a_processar
 from rede_propria import ErroAvaliacao
 from Registro import RegistroAdcPdfAnt, registrar_erro, registrar_sem_acesso
 from sei_automacao.exceptions import UnidadeSemAcessoException
-from sei_automacao.processo import acessar_processo, listar_documentos_arvore, listar_marcadores
+from sei_automacao.processo import acessar_processo, listar_marcadores
 from selenium import webdriver
 from sessao_sei import abrir_sei, sessao_encerrada
 from tags import TAG_AGUARDA_FLUXO_NORMAL, TAG_PROCESSO_NOVO, registrar_tags

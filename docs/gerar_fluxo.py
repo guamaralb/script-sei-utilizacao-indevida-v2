@@ -262,7 +262,7 @@ col_main = Coluna(
             chama='acessar_processo, registrar_tags',
         ),
         F('tem_incluir_documento()', 'Sem o botão Incluir Documento = processo fechado no setor. Só registra: quem decide reabrir é _tratar() (coluna 2)'),
-        F('registrar_arvore()', 'Lê a árvore do processo'),
+        F('registrar_arvore()', 'Lê a árvore do processo, sem os documentos cancelados (cancelado = True na listagem da sei_automacao: como se não existissem)'),
         IR('_tratar() — coluna 2'),
         F('conferir_marcadores()', 'De novo, no fim da passagem (se não houve erro)'),
         E(
@@ -755,7 +755,7 @@ col_adc_aut = col_inserir_pdfs(
     '2 · inserir_pdfs_das_planilhas()',
     'Baixa as planilhas antigas do SEI e insere o PDF de cada uma. Retomada pelo nº SEI da planilha no nome do PDF (toda a árvore)',
     [
-        F('registrar_tags() · garantir_marcadores_no_sei()', 'Confere se o 01 e o 01.00 existem no SEI (faltando, nada é inserido) e lista a árvore'),
+        F('registrar_tags() · garantir_marcadores_no_sei()', 'Confere se o 01 e o 01.00 existem no SEI (faltando, nada é inserido) e lista a árvore (sem os cancelados)'),
         F(
             'encontrar planilhas',
             'Três primeiras palavras do nome: Planilha Utilização Titular, Planilha Utilização Dependentes, Anexo RELAÇÃO ATENDIMENTO (sem acento, maiúsculas e preposições; Tit./Dep.; similaridade de 80%)',
@@ -769,6 +769,11 @@ col_adc_aut = col_inserir_pdfs(
         ),
         S('<b>Para cada planilha sem PDF na árvore</b>'),
         F('baixar planilha', 'Abre o documento (inicia o download) para dados/geacs_adc_pdf_ant_aut/planilhas_baixadas/. Mais de 60 s (TIMEOUT_DOWNLOAD): erro; o temporário é descartado'),
+        P(
+            'Planilha cancelada na árvore?<br>(não clicável)',
+            [S('Tratada como inexistente: sem download e sem PDF (sai de planilhas_sei). Todas canceladas: como "Nenhuma planilha", sem marcador')],
+            rotulo='Sim (próxima planilha)',
+        ),
         F(
             'ler_planilha()',
             'Uma aba só (contando as ocultas); Anexo com até 20 beneficiários; linha TOTAL removida; DAT_ATENDIMENTO válida. Senão: ErroAvaliacao, sem PDF',
@@ -791,7 +796,7 @@ col_adc_man = col_inserir_pdfs(
     '2 · inserir_pdfs_da_pasta()',
     'O ADC PDF ANT AUT sem o download: planilhas colocadas à mão em dados/geacs_adc_pdf_ant_man/planilhas',
     [
-        F('registrar_tags() · garantir_marcadores_no_sei()', 'Confere se o 01 e o 01.00 existem no SEI e lista a árvore'),
+        F('registrar_tags() · garantir_marcadores_no_sei()', 'Confere se o 01 e o 01.00 existem no SEI e lista a árvore (sem os cancelados)'),
         F('arquivos do processo na pasta', 'Nome: &lt;nº do processo com _ no lugar da barra&gt;-&lt;nome do documento na árvore&gt;.xlsx'),
         P('Nenhum arquivo<br>do processo?', [T('prox_acao = ADC PDF ANT MAN: nenhuma planilha na pasta (verificar), sem marcador')]),
         P(
@@ -819,7 +824,7 @@ col_canc = Coluna(
     'Cancela todos os memos DEPROC antigos da GEACS, que serão ou já foram substituídos por uma nova versão. Não lê nem adiciona marcadores',
     [
         P('Sem Incluir Documento<br>(fechado no setor)?', [E('<b>ProcessoFechadoNoSetor</b>: não reabre, nada é cancelado')]),
-        F('listar_documentos_arvore()', 'Todos os memorandos da GEACS - Utilização (toda a árvore, não só a rodada)'),
+        F('listar_documentos_arvore()', 'Todos os memorandos da GEACS - Utilização (toda a árvore, não só a rodada; sem os cancelados)'),
         S('<b>Para cada memorando da GEACS</b>: lê o texto (encontrar_memos_deproc_antigos)'),
         P(
             'Falta algum dos três trechos?<br>"Para: IPSEMG/DEPROC"<br>"Assunto: Levantamento de coparticipação - utilização indevida da assistência à saúde"<br>"levantamento dos valores de coparticipação referentes aos atendimentos efetivamente realizados"',
@@ -829,7 +834,7 @@ col_canc = Coluna(
         ),
         P('Sem data legível<br>("Belo Horizonte, 18 de<br>setembro de 2026.")?', [S('Não cancela: vai para canc_memo_deproc_ant_nao_cancelados (erro no fim)')], rotulo='Sim (próximo memo)'),
         P('Datado a partir de<br>15/10/2026?', [S('Não é antigo: ignorado')], rotulo='Sim (próximo memo)'),
-        F('selecionar_doc() · cancelar_doc()', 'Motivo: "Documento será ou já foi substituído por uma nova versão"'),
+        F('selecionar_doc() · cancelar_doc()', 'Motivo: "Documento será ou já foi substituído por uma nova versão". Já cancelado na árvore (não clicável): tratado como inexistente, sem erro'),
         P(
             'Sem a opção<br>Cancelar Documento?',
             [S('Já cancelado, assinado ou sem permissão: vai para canc_memo_deproc_ant_nao_cancelados e segue para os outros')],
@@ -875,7 +880,7 @@ col_corrige = Coluna(
         F('recalcular_mantis() · avaliar_uso_rede_propria_disa() · relatorios_da_rede()', 'Caso base DISA × MANTIS, como no geacs_inicial, e os relatórios RP / RC da rodada'),
         P('DISA sim, nenhum uso no MANTIS<br>ou relatório faltando?', [E('<b>CasoNaoCorrigivel</b>: sem ação')]),
         F('montar_memo_deproc()', 'MemoDeproc montado <b>antes de qualquer ação no SEI</b> (cita os RP e RC)'),
-        F('excluir_memos_disa()', 'selecionar_doc() · excluir_doc(), do último para o primeiro; relê a árvore até sumirem'),
+        F('excluir_memos_disa()', 'selecionar_doc() · excluir_doc(), do último para o primeiro; relê a árvore até sumirem. Já cancelado na árvore (não clicável): tratado como inexistente (nem excluído nem cancelado)'),
         P(
             'Algum memo à DISA<br>não excluído?<br>(ex.: assinado)',
             [
@@ -982,7 +987,7 @@ col_copa = Coluna(
         P('Base do processo<br>fora da pasta?', [E('<b>ErroAvaliacao</b>: sem ação no SEI')]),
         P('Sem Incluir Documento?', [E('<b>ProcessoFechadoNoSetor</b>: não está aberto na DEPROC (não reabre)')]),
         F('garantir_marcadores_no_sei()', 'Os três que o script adiciona (TAGS_DEPROC): 01, 01.01 e 01.02'),
-        F('listar_documentos_arvore() · obter_dados_ui()', 'Último memo da APIS destinado à GEACS (define a rodada). Sem memo ou formato inválido: erro'),
+        F('listar_documentos_arvore() · obter_dados_ui()', 'Último memo da APIS destinado à GEACS (define a rodada; sem os documentos cancelados). Sem memo ou formato inválido: erro'),
         F('_memo_deproc_assinado()', 'Memo DEPROC da GEACS na rodada (PADRAO_ASSUNTO_MEMO_DEPROC), assinado por Gustavo Amaral Bernardino (ou, nos anteriores, Bruna Miiller Lavarini). Sem o memo ou sem a assinatura: erro'),
         F(
             'apurar_coparticipacao()',
@@ -1023,15 +1028,15 @@ col_excluir = Coluna(
     'Exclui só os documentos da IPSEMG/DEPROC-Utilização gerados pelo deproc_calcula_copa (relatório de coparticipação e memo de resultado). Os outros documentos da DEPROC são mantidos. Depois, remove os marcadores da DEPROC. Não adiciona marcadores',
     [
         P('Sem Incluir Documento<br>(fechado no setor)?', [E('<b>ProcessoFechadoNoSetor</b>: não reabre, nada é excluído')]),
-        F('listar_documentos_arvore() · filtrar_docs_deproc()', 'Documentos da DEPROC (todos os tipos, não só memorandos)'),
+        F('listar_documentos_arvore() · filtrar_docs_deproc()', 'Documentos da DEPROC (todos os tipos, não só memorandos; sem os cancelados)'),
         P('Nenhum documento<br>da DEPROC?', [T('deproc_excluir_docs = "nenhum documento da DEPROC"')]),
         F(
             '_separar_docs_gerados()',
-            'PDF: nome "PDF Coparticipação - &lt;matrícula&gt; - &lt;AAAAMMDD_HHMMSS&gt;". Memorando: texto (ler_texto_doc) com o assunto do MemoGeacsCalculoCopa ("Retorno do levantamento de coparticipação – ..." ou o anterior, "Coparticipação apurada – ..."). Os outros: mantidos. Memo que não pôde ser lido: não excluído',
+            'PDF: nome "PDF Coparticipação - &lt;matrícula&gt; - &lt;AAAAMMDD_HHMMSS&gt;". Memorando: texto (ler_texto_doc) com o assunto do MemoGeacsCalculoCopa ("Retorno do levantamento de coparticipação – ..." ou o anterior, "Coparticipação apurada – ..."). Os outros: mantidos. Memo que não pôde ser lido: não excluído. Cancelado na árvore (não clicável): tratado como inexistente',
         ),
         P('Nenhum gerado<br>pelo script?', [T('deproc_excluir_docs = "nenhum documento gerado pelo deproc_calcula_copa"')]),
         S('<b>Para cada documento gerado, do último para o primeiro</b> (um documento posterior pode citar o anterior)'),
-        F('selecionar_doc() · excluir_doc()', 'sei_automacao.documento'),
+        F('selecionar_doc() · excluir_doc()', 'sei_automacao.documento. Cancelado na árvore (não clicável): tratado como inexistente (coluna: "cancelado(s) na árvore")'),
         P(
             'Falhou?<br>(ex.: assinado)',
             [S('Anota como não excluído, recarrega a página e segue para o próximo. Navegador fechado: para o processo')],
@@ -1096,7 +1101,7 @@ col_todas = Coluna(
         ),
         F(
             'apurar_todas_infos()',
-            'Coparticipação: tabela do memo da DEPROC (por matrícula, total e Valor total em aberto; sem essa linha, em aberto = total apurado) x base DEPROC do ano (apurar_coparticipacao). RC/RP: TOTAL de cada PDF do MANTIS da rodada (baixado e lido com pypdf) x bases do MANTIS no período. Uso da RP sem DISA, PDF faltando ou sobrando: divergência',
+            'Coparticipação: tabela do memo da DEPROC (por matrícula, total e Valor total em aberto; sem essa linha, em aberto = total apurado) x base DEPROC do ano (apurar_coparticipacao). RC/RP: TOTAL de cada PDF do MANTIS da rodada (baixado e lido com pypdf) x bases do MANTIS no período; PDF cancelado na árvore (não clicável): tratado como inexistente (vale o anterior com o mesmo nome). Uso da RP sem DISA, PDF faltando ou sobrando: divergência',
             'ler_coparticipacao_do_memo() · recalcular_mantis() · baixar_pdf() · total_do_pdf()',
         ),
         P('Algum valor diverge?', [E('<b>ValoresDivergentes</b>: coluna divergencias_todas_infos, nada é criado')]),

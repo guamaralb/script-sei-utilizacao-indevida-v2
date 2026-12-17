@@ -50,7 +50,7 @@ from constantes import (
     DIR_LOG,
     UNIDADE_GEACS,
 )
-from docs_processo import filtrar_memos_geacs, ler_texto_doc, selecionar_doc
+from docs_processo import DocCancelado, filtrar_memos_geacs, ler_texto_doc, listar_documentos_arvore, selecionar_doc
 from extrator_dados_ui import FormatoMemorandoInvalido
 from log_config import (
     configurar_logging,
@@ -71,7 +71,7 @@ from Registro import PROX_ACAO_POR_NO_BLOCO, ProxAcao, RegistroCorrigeEnvioDisa,
 from relatorios_mantis import REDE_CREDENCIADA, REDE_PROPRIA
 from sei_automacao.documento import cancelar_doc, excluir_doc
 from sei_automacao.exceptions import UnidadeSemAcessoException
-from sei_automacao.processo import acessar_processo, listar_documentos_arvore, listar_marcadores
+from sei_automacao.processo import acessar_processo, listar_marcadores
 from selenium import webdriver
 from selenium.common.exceptions import InvalidSessionIdException, NoSuchWindowException
 from sessao_sei import abrir_sei, restaurar_navegador, sessao_encerrada
@@ -197,6 +197,9 @@ def _cancelar_memo_disa(driver: webdriver.Remote, registro: RegistroCorrigeEnvio
         cancelar_doc(driver, MOTIVO_CANCELAMENTO)
     except _SESSAO_ENCERRADA:
         raise
+    except DocCancelado:
+        # Já cancelado na árvore (não clicável): como se não existisse
+        return
     except Exception:
         logger.warning(f'Memo à DISA não cancelado: {_descrever(memo)} (já cancelado ou sem permissão?)', exc_info=True)
         registro.memos_disa_nao_excluidos_sei.append(memo['numero_sei'])
@@ -218,6 +221,9 @@ def excluir_memos_disa(driver: webdriver.Remote, registro: RegistroCorrigeEnvioD
             excluir_doc(driver)
         except _SESSAO_ENCERRADA:
             raise
+        except DocCancelado:
+            # Já cancelado na árvore (não clicável): como se não existisse
+            continue
         except Exception:
             logger.warning(f'Memo à DISA não excluído: {_descrever(memo)} (assinado, já enviado ou sem permissão?); será cancelado', exc_info=True)
             restaurar_navegador(driver)

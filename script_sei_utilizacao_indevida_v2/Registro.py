@@ -621,12 +621,14 @@ class RegistroDeprocExcluirDocs(RegistroBase):
 
     # Documentos da DEPROC na árvore, gerados pelo deproc_calcula_copa
     # (relatório de coparticipação e memo de resultado), mantidos (os outros),
-    # excluídos e não excluídos (número SEI)
+    # excluídos e não excluídos (número SEI). Os cancelados na árvore (não
+    # clicáveis) são tratados como inexistentes: saem das outras listas
     docs_deproc: list[str] = field(default_factory=list)
     docs_gerados: list[str] = field(default_factory=list)
     docs_mantidos: list[str] = field(default_factory=list)
     docs_excluidos: list[str] = field(default_factory=list)
     docs_nao_excluidos: list[str] = field(default_factory=list)
+    docs_cancelados: list[str] = field(default_factory=list)
     # Marcadores da DEPROC lidos (só depois de excluir todos os gerados): as
     # colunas deles são gravadas (interno)
     marcadores_lidos: bool = False
@@ -643,6 +645,8 @@ class RegistroDeprocExcluirDocs(RegistroBase):
             partes.append(f'não excluído(s): {_juntar(self.docs_nao_excluidos)}')
         if self.docs_mantidos:
             partes.append(f'mantido(s), não gerado(s) pelo script: {_juntar(self.docs_mantidos)}')
+        if self.docs_cancelados:
+            partes.append(f'cancelado(s) na árvore, tratado(s) como inexistente(s): {_juntar(self.docs_cancelados)}')
         if self.marcadores_removidos:
             partes.append(f'marcador(es) removido(s): {_juntar(self.marcadores_removidos)}')
         if self.erro is not None:

@@ -45,10 +45,8 @@ def pasta(sei, monkeypatch, tmp_path):
     monkeypatch.setattr(planilhas_adc_pdf_ant_man, 'DIR_ADC_PDF_ANT_MAN_PLANILHAS', tmp_path)
     monkeypatch.setattr(planilhas_adc_pdf_ant_man, 'DIR_ADC_PDF_ANT_MAN_PDF', tmp_path / 'pdf')
     monkeypatch.setattr(planilhas_adc_pdf_ant_aut, 'tem_incluir_documento', lambda driver: True)
-    monkeypatch.setattr(planilhas_adc_pdf_ant_aut, 'listar_documentos_arvore', lambda driver: [dict(doc) for doc in sei.docs])
     monkeypatch.setattr(planilhas_adc_pdf_ant_aut, 'transformar_xls_em_pdf', falsa.transformar)
     monkeypatch.setattr(main_geacs_adc_pdf_ant_aut, 'acessar_processo', lambda driver, num: None)
-    monkeypatch.setattr(main_geacs_adc_pdf_ant_aut, 'listar_documentos_arvore', lambda driver: [dict(doc) for doc in sei.docs])
     monkeypatch.setattr(main_geacs_adc_pdf_ant_aut, 'listar_marcadores', lambda driver: list(sei.tags))
     monkeypatch.setattr(main_geacs_adc_pdf_ant_aut, 'garantir_marcadores_no_sei', lambda driver, lista: None)
     return falsa

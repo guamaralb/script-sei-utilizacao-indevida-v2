@@ -6,6 +6,7 @@ import re
 import main_geacs_corrige_envio_disa as fluxo
 import pytest
 from constantes import UNIDADE_GEACS
+from docs_processo import DocCancelado
 from Registro import ProxAcao
 from tags import (
     TAG_AGUARDA_DISA_VALIDAR_NAO_CONSTA,
@@ -47,6 +48,13 @@ class SEICorrige(SEIFalso):
         self.excluidos: list[str] = []
         self.nao_cancelaveis: set[str] = set()
         self.cancelados: list[tuple[str, str]] = []
+        # Cancelados na árvore (não clicáveis)
+        self.cancelados_na_arvore: set[str] = set()
+
+    def _selecionar(self, driver, doc):
+        if doc['numero_sei'] in self.cancelados_na_arvore:
+            raise DocCancelado(doc)
+        self.selecionado = doc['numero_sei']
 
     def _excluir(self, driver):
         if self.selecionado in self.nao_excluiveis:
@@ -76,10 +84,9 @@ class SEICorrige(SEIFalso):
         monkeypatch.setattr(fluxo, 'acessar_processo', lambda driver, num: None)
         monkeypatch.setattr(fluxo, 'listar_marcadores', lambda driver: list(self.tags))
         monkeypatch.setattr(fluxo, 'tem_incluir_documento', lambda driver: not self.processo_fechado)
-        monkeypatch.setattr(fluxo, 'listar_documentos_arvore', lambda driver: [dict(doc) for doc in self.docs])
         monkeypatch.setattr(fluxo, 'garantir_marcadores_no_sei', lambda driver, lista: None)
         monkeypatch.setattr(fluxo, 'ler_texto_doc', lambda driver, doc: self.textos[doc['numero_sei']])
-        monkeypatch.setattr(fluxo, 'selecionar_doc', lambda driver, doc: setattr(self, 'selecionado', doc['numero_sei']))
+        monkeypatch.setattr(fluxo, 'selecionar_doc', self._selecionar)
         monkeypatch.setattr(fluxo, 'excluir_doc', self._excluir)
         monkeypatch.setattr(fluxo, 'cancelar_doc', self._cancelar)
         monkeypatch.setattr(fluxo, 'restaurar_navegador', lambda driver: None)
@@ -288,3 +295,27 @@ def test_trecho_casa_com_o_memo_a_disa_n_consta_real():
 
     assert fluxo.eh_memo_disa_n_consta(texto(MemoDisaValidarNaoConsta, False))
     assert not fluxo.eh_memo_disa_n_consta(texto(MemoDisaValidarConsta, True))
+
+
+def test_memo_a_disa_cancelado_na_arvore_e_tratado_como_inexistente(sei):
+    # Cancelado depois de lido (não clicável): nem excluído nem cancelado de
+    # novo, e o memo DEPROC é criado
+    memo_disa = sei.processo_n_consta()
+    sei.cancelados_na_arvore.add(memo_disa)
+    registro = _passar(sei)
+
+    assert registro.erro is None
+    assert sei.excluidos == []
+    assert sei.cancelados == []
+    assert registro.memos_disa_nao_excluidos_sei == []
+    assert sei.tags == [TAG_PROCESSO_NOVO, TAG_MEMO_DEPROC_COPARTICIPACAO]
+    assert len(_memos_deproc(sei)) == 1
+
+
+def test_relatorio_cancelado_na_listagem_e_relatorio_faltando(sei):
+    sei.processo_n_consta()
+    sei.cancelar(sei.numero_sei(PDF_DEP_RP))
+    registro = _passar(sei)
+
+    assert registro.tipo_erro == 'CasoNaoCorrigivel'
+    assert sei.excluidos == []

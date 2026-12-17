@@ -15,7 +15,7 @@ import re
 from datetime import datetime
 
 from constantes import DATA_CORTE_MEMO_DEPROC_ANTIGO, DIR_CONTROLE, DIR_INPUTS, DIR_LOG, UNIDADE_GEACS
-from docs_processo import data_memo, filtrar_memos_geacs, ler_texto_doc, selecionar_doc
+from docs_processo import DocCancelado, data_memo, filtrar_memos_geacs, ler_texto_doc, listar_documentos_arvore, selecionar_doc
 from log_config import (
     configurar_logging,
     contexto_processo,
@@ -30,7 +30,7 @@ from rede_propria import ErroAvaliacao
 from Registro import RegistroCancMemoDeprocAnt, registrar_erro, registrar_sem_acesso
 from sei_automacao.documento import cancelar_doc
 from sei_automacao.exceptions import AcaoIndisponivel, UnidadeSemAcessoException
-from sei_automacao.processo import acessar_processo, listar_documentos_arvore
+from sei_automacao.processo import acessar_processo
 from selenium import webdriver
 from selenium.common.exceptions import TimeoutException
 from sessao_sei import abrir_sei, restaurar_navegador, sessao_encerrada
@@ -96,7 +96,11 @@ def cancelar_memos_deproc_antigos(driver: webdriver.Remote, registro: RegistroCa
     registro.canc_memo_deproc_ant_nao_cancelados = [memo['numero_sei'] for memo in sem_data]
     sem_opcao = []
     for memo in a_cancelar:
-        selecionar_doc(driver, memo)
+        try:
+            selecionar_doc(driver, memo)
+        except DocCancelado:
+            # Já cancelado na árvore (não clicável): como se não existisse
+            continue
         try:
             cancelar_doc(driver, MOTIVO_CANCELAMENTO)
         except (AcaoIndisponivel, TimeoutException):

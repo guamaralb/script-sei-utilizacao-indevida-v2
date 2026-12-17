@@ -1,0 +1,182 @@
+2026-11-27 15:23:03 | INFO    | -                         | __main__              | ================= INÍCIO DA EXECUÇÃO (DEPROC - COPARTICIPAÇÃO) =================
+2026-11-27 15:23:03 | INFO    | -                         | __main__              | Log: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\logs\2026-11-27_15-23-03_execucao_deproc_calcula_copa.log
+2026-11-27 15:23:03 | INFO    | -                         | __main__              | Bases DEPROC na pasta: copa-MANTIS11281-base_2021-23_11_2026.xlsx, copa-MANTIS11281-base_2020-24_11_2026.xlsx, copa-MANTIS11281-base_2020-16_11_2026.xlsx, copa-MANTIS11281-base_2019-24_11_2026.xlsx, copa-MANTIS11281-base_2019-06_11_2026.xlsx
+2026-11-27 15:23:03 | INFO    | -                         | processos_a_processar | 5 processo(s) lido(s) de processos_a_processar.xlsx, aba deproc_calcula_copa
+2026-11-27 15:23:04 | INFO    | -                         | sessao_sei            | Iniciando navegador e login no SEI
+2026-11-27 15:23:04 | INFO    | -                         | sei_automacao.navegador | Iniciando Google Chrome...
+2026-11-27 15:23:06 | INFO    | -                         | sei_automacao.navegador | Navegador iniciado. Downloads em: C:\Users\guama\Downloads\SEI
+2026-11-27 15:23:12 | INFO    | -                         | sessao_sei            | Login no SEI efetuado
+2026-11-27 15:23:12 | INFO    | -                         | sessao_sei            | Trocando para a unidade IPSEMG/DEPROC-Utilização
+2026-11-27 15:23:12 | INFO    | -                         | sessao_sei            | Unidade do SEI: IPSEMG/DEPROC-Utilização
+2026-11-27 15:23:12 | INFO    | 2010.01.0083647/2024-58   | __main__              | INÍCIO [1/5]
+2026-11-27 15:23:16 | INFO    | 2010.01.0083647/2024-58   | coparticipacao_deproc | Base DEPROC carregada: 10231 linha(s), 142 processo(s) (copa-MANTIS11281-base_2021-23_11_2026.xlsx, aba Resultado)
+2026-11-27 15:23:18 | INFO    | 2010.01.0083647/2024-58   | coparticipacao_deproc | Base DEPROC carregada: 4395 linha(s), 28 processo(s) (copa-MANTIS11281-base_2020-24_11_2026.xlsx, aba Resultado)
+2026-11-27 15:23:43 | INFO    | 2010.01.0083647/2024-58   | coparticipacao_deproc | Base DEPROC carregada: 35658 linha(s), 380 processo(s) (copa-MANTIS11281-base_2020-16_11_2026.xlsx, aba Resultado)
+2026-11-27 15:23:43 | INFO    | 2010.01.0083647/2024-58   | coparticipacao_deproc | Base DEPROC carregada: 311 linha(s), 5 processo(s) (copa-MANTIS11281-base_2019-24_11_2026.xlsx, aba Resultado)
+2026-11-27 15:23:51 | INFO    | 2010.01.0083647/2024-58   | coparticipacao_deproc | Base DEPROC carregada: 20498 linha(s), 195 processo(s) (copa-MANTIS11281-base_2019-06_11_2026.xlsx, aba Resultado)
+2026-11-27 15:23:51 | INFO    | 2010.01.0083647/2024-58   | __main__              | Base DEPROC encontrada pela pesquisa nas bases da pasta: 2019 (gerada em 06/11/2026: copa-MANTIS11281-base_2019-06_11_2026.xlsx)
+2026-11-27 15:23:52 | INFO    | 2010.01.0083647/2024-58   | __main__              | Marcadores: nenhum
+2026-11-27 15:23:55 | INFO    | 2010.01.0083647/2024-58   | marcadores_disponiveis | Marcadores cadastrados na unidade: 6
+2026-11-27 15:23:58 | INFO    | 2010.01.0083647/2024-58   | __main__              | Árvore: 21 documento(s)
+2026-11-27 15:23:58 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Lendo documento Memorando 2476 (SEI 151432432)
+2026-11-27 15:23:59 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Documento 151432432 lido (2778 caracteres)
+2026-11-27 15:23:59 | INFO    | 2010.01.0083647/2024-58   | docs_processo         | 1 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2476 (SEI 151432432)']
+2026-11-27 15:23:59 | INFO    | 2010.01.0083647/2024-58   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3999733-2 | Período titular: 01/07/2019 a 12/06/2024. | Dependentes: - | Período variável p/ dependentes: não
+2026-11-27 15:23:59 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Procurando memo DEPROC (da GEACS) em 2 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:23:59 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Lendo documento Memorando 3151 (SEI 154731736)
+2026-11-27 15:24:00 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Documento 154731736 lido (2584 caracteres)
+2026-11-27 15:24:00 | INFO    | 2010.01.0083647/2024-58   | docs_processo         | Memo DEPROC (da GEACS) encontrado: Memorando 3151 (SEI 154731736)
+2026-11-27 15:24:00 | INFO    | 2010.01.0083647/2024-58   | __main__              | Memo DEPROC da GEACS assinado: 154731736
+2026-11-27 15:24:00 | ERROR   | 2010.01.0083647/2024-58   | __main__              | Erro inesperado durante o processamento
+Traceback (most recent call last):
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'MATRICULA_BENEFICIARIO'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\main_deproc_calcula_copa.py", line 274, in _processar_linha
+    processar_deproc(driver, registro, base, base_deproc)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\main_deproc_calcula_copa.py", line 221, in processar_deproc
+    resultado = apurar_coparticipacao(base, registro.num_processo, dados)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\coparticipacao_deproc.py", line 333, in apurar_coparticipacao
+    atendimentos = montar_atendimentos(no_periodo)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\coparticipacao_deproc.py", line 231, in montar_atendimentos
+    COL_MATRICULA: linhas['MATRICULA_BENEFICIARIO'].to_numpy(),
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\pandas\core\frame.py", line 4113, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\pandas\core\indexes\base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: 'MATRICULA_BENEFICIARIO'
+2026-11-27 15:24:01 | INFO    | 2010.01.0083647/2024-58   | planilha_controle     | Backup da planilha de controle: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\backup\controle_geral_de_processos_2026-11-27_15-23-03.xlsx
+2026-11-27 15:24:05 | DEBUG   | 2010.01.0083647/2024-58   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (1 passagem(ns) nesta execução)
+2026-11-27 15:24:05 | WARNING | 2010.01.0083647/2024-58   | __main__              | FIM COM ERRO (52.5s) | KeyError: 'MATRICULA_BENEFICIARIO'
+2026-11-27 15:24:05 | INFO    | 2010.01.0051891/2025-84   | __main__              | INÍCIO [2/5]
+2026-11-27 15:24:05 | INFO    | 2010.01.0051891/2025-84   | __main__              | Base DEPROC encontrada pela pesquisa nas bases da pasta: 2019 (gerada em 06/11/2026: copa-MANTIS11281-base_2019-06_11_2026.xlsx)
+2026-11-27 15:24:06 | INFO    | 2010.01.0051891/2025-84   | __main__              | Marcadores: nenhum
+2026-11-27 15:24:08 | INFO    | 2010.01.0051891/2025-84   | __main__              | Árvore: 17 documento(s)
+2026-11-27 15:24:08 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Lendo documento Memorando 113 (SEI 115060168)
+2026-11-27 15:24:09 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Documento 115060168 lido (1707 caracteres)
+2026-11-27 15:24:09 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 113 (SEI 115060168)
+2026-11-27 15:24:09 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Lendo documento Memorando 2694 (SEI 152566887)
+2026-11-27 15:24:10 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Documento 152566887 lido (2540 caracteres)
+2026-11-27 15:24:10 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 2694 (SEI 152566887)
+2026-11-27 15:24:10 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Lendo documento Memorando 3226 (SEI 153850615)
+2026-11-27 15:24:12 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Documento 153850615 lido (3010 caracteres)
+2026-11-27 15:24:12 | INFO    | 2010.01.0051891/2025-84   | docs_processo         | 3 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 3226 (SEI 153850615)']
+2026-11-27 15:24:12 | INFO    | 2010.01.0051891/2025-84   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3765995 / 2 | Período titular: 01/04/2019 a 30/06/2019; 01/08/2019 a 12/06/2024 | Dependentes: 3903304 | Período variável p/ dependentes: não
+2026-11-27 15:24:12 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Procurando memo DEPROC (da GEACS) em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:24:12 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Lendo documento Memorando 3152 (SEI 154732002)
+2026-11-27 15:24:13 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Documento 154732002 lido (2653 caracteres)
+2026-11-27 15:24:13 | INFO    | 2010.01.0051891/2025-84   | docs_processo         | Memo DEPROC (da GEACS) encontrado: Memorando 3152 (SEI 154732002)
+2026-11-27 15:24:13 | INFO    | 2010.01.0051891/2025-84   | __main__              | Memo DEPROC da GEACS assinado: 154732002
+2026-11-27 15:24:13 | INFO    | 2010.01.0051891/2025-84   | coparticipacao_deproc | Base DEPROC: 93 linha(s) do processo, 0 com VALOR_BASE_COPA 0 (ignoradas), 0 fora do período | 93 atendimento(s) | Coparticipação R$ 188.51 | Descontado R$ 0.00 | Em aberto R$ 188.51
+2026-11-27 15:24:17 | INFO    | 2010.01.0051891/2025-84   | tags                  | Marcador adicionado: "v2: 01 - Tratado pelo Script"
+2026-11-27 15:24:21 | DEBUG   | 2010.01.0051891/2025-84   | sei_automacao._internal.telas.documentos | Elemento ficou stale ao escolher o tipo de documento; tentando novamente
+2026-11-27 15:24:34 | INFO    | 2010.01.0051891/2025-84   | relatorio_deproc      | Relatório de coparticipação anexado ao processo: Coparticipação - 37659952 - 20261127_152417 (154734772)
+2026-11-27 15:24:38 | INFO    | 2010.01.0051891/2025-84   | tags                  | Marcador adicionado: "v2: 01.01 - Relatório Copart. Anexado"
+2026-11-27 15:24:51 | INFO    | 2010.01.0051891/2025-84   | memos_sei             | Memo de resultado da DEPROC criado
+2026-11-27 15:24:55 | INFO    | 2010.01.0051891/2025-84   | memos_sei             | Memo de resultado da DEPROC inserido no bloco 7765003
+2026-11-27 15:24:59 | INFO    | 2010.01.0051891/2025-84   | tags                  | Marcador adicionado: "v2: 01.02 - No Bloco GEACS: Memo Cálculo COPA"
+2026-11-27 15:25:02 | INFO    | 2010.01.0051891/2025-84   | tags                  | Marcador removido: "v2: 01.01 - Relatório Copart. Anexado"
+2026-11-27 15:25:04 | INFO    | 2010.01.0051891/2025-84   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 507 (SEI 154734848)']
+2026-11-27 15:25:08 | DEBUG   | 2010.01.0051891/2025-84   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (2 passagem(ns) nesta execução)
+2026-11-27 15:25:08 | INFO    | 2010.01.0051891/2025-84   | __main__              | FIM (0h01m02s) | Próxima ação: DEPROC: assinar memo de resultado da coparticipação e encaminhar à GEACS
+2026-11-27 15:25:08 | INFO    | 2010.01.0058540/2025-11   | __main__              | INÍCIO [3/5]
+2026-11-27 15:25:08 | INFO    | 2010.01.0058540/2025-11   | __main__              | Base DEPROC encontrada pela pesquisa nas bases da pasta: 2020 (gerada em 16/11/2026: copa-MANTIS11281-base_2020-16_11_2026.xlsx)
+2026-11-27 15:25:09 | INFO    | 2010.01.0058540/2025-11   | __main__              | Marcadores: nenhum
+2026-11-27 15:25:12 | INFO    | 2010.01.0058540/2025-11   | __main__              | Árvore: 22 documento(s)
+2026-11-27 15:25:12 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 307 (SEI 116236791)
+2026-11-27 15:25:14 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 116236791 lido (1432 caracteres)
+2026-11-27 15:25:14 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 307 (SEI 116236791)
+2026-11-27 15:25:14 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 2057 (SEI 149357500)
+2026-11-27 15:25:15 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 149357500 lido (2735 caracteres)
+2026-11-27 15:25:15 | INFO    | 2010.01.0058540/2025-11   | docs_processo         | 2 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2057 (SEI 149357500)']
+2026-11-27 15:25:15 | INFO    | 2010.01.0058540/2025-11   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3692973-5 | Período titular: 01/02/2020 a 12/06/2024 | Dependentes: 4028459; 4028461; 4028465 | Período variável p/ dependentes: não
+2026-11-27 15:25:15 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Procurando memo DEPROC (da GEACS) em 2 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:25:15 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 3154 (SEI 154732540)
+2026-11-27 15:25:16 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 154732540 lido (2698 caracteres)
+2026-11-27 15:25:16 | INFO    | 2010.01.0058540/2025-11   | docs_processo         | Memo DEPROC (da GEACS) encontrado: Memorando 3154 (SEI 154732540)
+2026-11-27 15:25:16 | INFO    | 2010.01.0058540/2025-11   | __main__              | Memo DEPROC da GEACS assinado: 154732540
+2026-11-27 15:25:16 | INFO    | 2010.01.0058540/2025-11   | coparticipacao_deproc | Base DEPROC: 3 linha(s) do processo, 0 com VALOR_BASE_COPA 0 (ignoradas), 0 fora do período | 3 atendimento(s) | Coparticipação R$ 9.75 | Descontado R$ 0.00 | Em aberto R$ 9.75
+2026-11-27 15:25:23 | INFO    | 2010.01.0058540/2025-11   | tags                  | Marcador adicionado: "v2: 01 - Tratado pelo Script"
+2026-11-27 15:25:39 | INFO    | 2010.01.0058540/2025-11   | relatorio_deproc      | Relatório de coparticipação anexado ao processo: Coparticipação - 36929735 - 20261127_152523 (154734962)
+2026-11-27 15:25:42 | INFO    | 2010.01.0058540/2025-11   | tags                  | Marcador adicionado: "v2: 01.01 - Relatório Copart. Anexado"
+2026-11-27 15:25:55 | INFO    | 2010.01.0058540/2025-11   | memos_sei             | Memo de resultado da DEPROC criado
+2026-11-27 15:25:59 | INFO    | 2010.01.0058540/2025-11   | memos_sei             | Memo de resultado da DEPROC inserido no bloco 7765003
+2026-11-27 15:26:05 | INFO    | 2010.01.0058540/2025-11   | tags                  | Marcador adicionado: "v2: 01.02 - No Bloco GEACS: Memo Cálculo COPA"
+2026-11-27 15:26:07 | INFO    | 2010.01.0058540/2025-11   | tags                  | Marcador removido: "v2: 01.01 - Relatório Copart. Anexado"
+2026-11-27 15:26:11 | INFO    | 2010.01.0058540/2025-11   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 508 (SEI 154735024)']
+2026-11-27 15:26:14 | DEBUG   | 2010.01.0058540/2025-11   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (3 passagem(ns) nesta execução)
+2026-11-27 15:26:14 | INFO    | 2010.01.0058540/2025-11   | __main__              | FIM (0h01m06s) | Próxima ação: DEPROC: assinar memo de resultado da coparticipação e encaminhar à GEACS
+2026-11-27 15:26:14 | INFO    | 2010.01.0072514/2024-46   | __main__              | INÍCIO [4/5]
+2026-11-27 15:26:14 | INFO    | 2010.01.0072514/2024-46   | __main__              | Base DEPROC encontrada pela pesquisa nas bases da pasta: 2019 (gerada em 06/11/2026: copa-MANTIS11281-base_2019-06_11_2026.xlsx)
+2026-11-27 15:26:15 | INFO    | 2010.01.0072514/2024-46   | __main__              | Marcadores: nenhum
+2026-11-27 15:26:17 | INFO    | 2010.01.0072514/2024-46   | __main__              | Árvore: 17 documento(s)
+2026-11-27 15:26:17 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Lendo documento Memorando 35 (SEI 114731220)
+2026-11-27 15:26:19 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Documento 114731220 lido (1693 caracteres)
+2026-11-27 15:26:19 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 35 (SEI 114731220)
+2026-11-27 15:26:19 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Lendo documento Memorando 2526 (SEI 151841707)
+2026-11-27 15:26:20 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Documento 151841707 lido (2526 caracteres)
+2026-11-27 15:26:20 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 2526 (SEI 151841707)
+2026-11-27 15:26:20 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Lendo documento Memorando 2708 (SEI 152713691)
+2026-11-27 15:26:21 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Documento 152713691 lido (2975 caracteres)
+2026-11-27 15:26:21 | INFO    | 2010.01.0072514/2024-46   | docs_processo         | 3 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2708 (SEI 152713691)']
+2026-11-27 15:26:21 | INFO    | 2010.01.0072514/2024-46   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 2376163 / 6 | Período titular: 01/04/2019 a 07/10/2024 | Dependentes: - | Período variável p/ dependentes: não
+2026-11-27 15:26:21 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Procurando memo DEPROC (da GEACS) em 2 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:26:21 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Lendo documento Memorando 3156 (SEI 154732989)
+2026-11-27 15:26:22 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Documento 154732989 lido (2700 caracteres)
+2026-11-27 15:26:22 | INFO    | 2010.01.0072514/2024-46   | docs_processo         | Memo DEPROC (da GEACS) encontrado: Memorando 3156 (SEI 154732989)
+2026-11-27 15:26:22 | INFO    | 2010.01.0072514/2024-46   | __main__              | Memo DEPROC da GEACS assinado: 154732989
+2026-11-27 15:26:22 | INFO    | 2010.01.0072514/2024-46   | coparticipacao_deproc | Base DEPROC: 647 linha(s) do processo, 433 com VALOR_BASE_COPA 0 (ignoradas), 0 fora do período | 214 atendimento(s) | Coparticipação R$ 484.85 | Descontado R$ 0.00 | Em aberto R$ 484.85
+2026-11-27 15:26:26 | INFO    | 2010.01.0072514/2024-46   | tags                  | Marcador adicionado: "v2: 01 - Tratado pelo Script"
+2026-11-27 15:26:40 | INFO    | 2010.01.0072514/2024-46   | relatorio_deproc      | Relatório de coparticipação anexado ao processo: Coparticipação - 23761636 - 20261127_152626 (154735213)
+2026-11-27 15:26:45 | INFO    | 2010.01.0072514/2024-46   | tags                  | Marcador adicionado: "v2: 01.01 - Relatório Copart. Anexado"
+2026-11-27 15:26:56 | INFO    | 2010.01.0072514/2024-46   | memos_sei             | Memo de resultado da DEPROC criado
+2026-11-27 15:27:00 | INFO    | 2010.01.0072514/2024-46   | memos_sei             | Memo de resultado da DEPROC inserido no bloco 7765003
+2026-11-27 15:27:04 | INFO    | 2010.01.0072514/2024-46   | tags                  | Marcador adicionado: "v2: 01.02 - No Bloco GEACS: Memo Cálculo COPA"
+2026-11-27 15:27:07 | INFO    | 2010.01.0072514/2024-46   | tags                  | Marcador removido: "v2: 01.01 - Relatório Copart. Anexado"
+2026-11-27 15:27:09 | INFO    | 2010.01.0072514/2024-46   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 509 (SEI 154735167)']
+2026-11-27 15:27:13 | DEBUG   | 2010.01.0072514/2024-46   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (4 passagem(ns) nesta execução)
+2026-11-27 15:27:13 | INFO    | 2010.01.0072514/2024-46   | __main__              | FIM (58.9s) | Próxima ação: DEPROC: assinar memo de resultado da coparticipação e encaminhar à GEACS
+2026-11-27 15:27:13 | INFO    | 2010.01.0049460/2025-52   | __main__              | INÍCIO [5/5]
+2026-11-27 15:27:13 | INFO    | 2010.01.0049460/2025-52   | __main__              | Base DEPROC encontrada pela pesquisa nas bases da pasta: 2019 (gerada em 06/11/2026: copa-MANTIS11281-base_2019-06_11_2026.xlsx)
+2026-11-27 15:27:14 | INFO    | 2010.01.0049460/2025-52   | __main__              | Marcadores: nenhum
+2026-11-27 15:27:16 | INFO    | 2010.01.0049460/2025-52   | __main__              | Árvore: 14 documento(s)
+2026-11-27 15:27:16 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Lendo documento Memorando 17 (SEI 114670295)
+2026-11-27 15:27:17 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Documento 114670295 lido (1510 caracteres)
+2026-11-27 15:27:17 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 17 (SEI 114670295)
+2026-11-27 15:27:17 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Lendo documento Memorando 2529 (SEI 151843851)
+2026-11-27 15:27:19 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Documento 151843851 lido (2715 caracteres)
+2026-11-27 15:27:19 | INFO    | 2010.01.0049460/2025-52   | docs_processo         | 2 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2529 (SEI 151843851)']
+2026-11-27 15:27:19 | INFO    | 2010.01.0049460/2025-52   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3155795-3 | Período titular: 01/05/2019 a 12/06/2024 | Dependentes: 3155797; 3155799 | Período variável p/ dependentes: não
+2026-11-27 15:27:19 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Procurando memo DEPROC (da GEACS) em 2 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:27:19 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Lendo documento Memorando 3157 (SEI 154733204)
+2026-11-27 15:27:20 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Documento 154733204 lido (2820 caracteres)
+2026-11-27 15:27:20 | INFO    | 2010.01.0049460/2025-52   | docs_processo         | Memo DEPROC (da GEACS) encontrado: Memorando 3157 (SEI 154733204)
+2026-11-27 15:27:20 | INFO    | 2010.01.0049460/2025-52   | __main__              | Memo DEPROC da GEACS assinado: 154733204
+2026-11-27 15:27:20 | INFO    | 2010.01.0049460/2025-52   | coparticipacao_deproc | Base DEPROC: 239 linha(s) do processo, 11 com VALOR_BASE_COPA 0 (ignoradas), 0 fora do período | 228 atendimento(s) | Coparticipação R$ 1178.86 | Descontado R$ 0.00 | Em aberto R$ 1178.86
+2026-11-27 15:27:23 | INFO    | 2010.01.0049460/2025-52   | tags                  | Marcador adicionado: "v2: 01 - Tratado pelo Script"
+2026-11-27 15:27:39 | INFO    | 2010.01.0049460/2025-52   | relatorio_deproc      | Relatório de coparticipação anexado ao processo: Coparticipação - 31557953 - 20261127_152723 (154735350)
+2026-11-27 15:27:43 | INFO    | 2010.01.0049460/2025-52   | tags                  | Marcador adicionado: "v2: 01.01 - Relatório Copart. Anexado"
+2026-11-27 15:27:55 | INFO    | 2010.01.0049460/2025-52   | memos_sei             | Memo de resultado da DEPROC criado
+2026-11-27 15:27:59 | INFO    | 2010.01.0049460/2025-52   | memos_sei             | Memo de resultado da DEPROC inserido no bloco 7765003
+2026-11-27 15:28:03 | INFO    | 2010.01.0049460/2025-52   | tags                  | Marcador adicionado: "v2: 01.02 - No Bloco GEACS: Memo Cálculo COPA"
+2026-11-27 15:28:05 | INFO    | 2010.01.0049460/2025-52   | tags                  | Marcador removido: "v2: 01.01 - Relatório Copart. Anexado"
+2026-11-27 15:28:07 | INFO    | 2010.01.0049460/2025-52   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 510 (SEI 154735362)']
+2026-11-27 15:28:11 | DEBUG   | 2010.01.0049460/2025-52   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (5 passagem(ns) nesta execução)
+2026-11-27 15:28:11 | INFO    | 2010.01.0049460/2025-52   | __main__              | FIM (57.9s) | Próxima ação: DEPROC: assinar memo de resultado da coparticipação e encaminhar à GEACS
+2026-11-27 15:28:14 | INFO    | -                         | __main__              | ------------------------ RESUMO ------------------------
+2026-11-27 15:28:14 | INFO    | -                         | __main__              | Processos: 5 | Sem erro: 4 | Com erro: 1
+2026-11-27 15:28:14 | INFO    | -                         | __main__              |     4 | DEPROC: assinar memo de resultado da coparticipação e encaminhar à GEACS
+2026-11-27 15:28:14 | INFO    | -                         | __main__              | ERRO  | 2010.01.0083647/2024-58 | KeyError: 'MATRICULA_BENEFICIARIO'
+2026-11-27 15:28:14 | INFO    | -                         | __main__              | Duração total da execução: 0h05m10s
+2026-11-27 15:28:14 | INFO    | -                         | __main__              | ================== FIM DA EXECUÇÃO ==================

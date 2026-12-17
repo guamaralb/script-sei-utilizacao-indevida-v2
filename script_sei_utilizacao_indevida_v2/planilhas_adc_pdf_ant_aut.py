@@ -27,12 +27,13 @@ from pathlib import Path
 
 import pandas as pd
 from constantes import DIR_ADC_PDF_ANT_AUT_PDF, DIR_ADC_PDF_ANT_AUT_PLANILHAS
-from docs_processo import numero_sei_por_nome
+from docs_processo import DocCancelado, descartar_doc, listar_documentos_arvore, numero_sei_por_nome
 from processo_fechado import reabrir_processo_fechado, tem_incluir_documento
 from rede_propria import ErroAvaliacao
 from Registro import ProxAcao
 from relatorios_mantis import TIPO_DOC, anexar_pdf
-from sei_automacao.processo import listar_documentos_arvore, selecionar_doc_arvore
+from sei_automacao.exceptions import DocumentoCancelado
+from sei_automacao.processo import selecionar_doc_arvore
 from selenium import webdriver
 from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 from tags import (
@@ -322,11 +323,17 @@ def _esperar_download(antes: set[Path], numero_sei: str) -> Path:
 def baixar_planilha(driver: webdriver.Remote, doc: dict) -> Path:
     """Abrir a planilha na árvore já inicia o download. O arquivo é salvo
     com o número SEI no início do nome, pois o nome original não identifica
-    o documento e pode se repetir."""
+    o documento e pode se repetir. Planilha cancelada na árvore (não
+    clicável): DocCancelado, sem esperar o download."""
     _esperar_downloads_anteriores()
     antes = _arquivos_baixados()
     try:
         selecionar_doc_arvore(driver, numero_sei=doc['numero_sei'])
+    except DocumentoCancelado as e:
+        # Antes do ValueError (DocumentoCancelado também é um): não há download
+        driver.switch_to.default_content()
+        logger.info(f'Planilha cancelada na árvore (não clicável): {doc["nome_arvore"]} (SEI {doc["numero_sei"]}); tratada como inexistente')
+        raise DocCancelado(doc, e.motivo) from e
     except ValueError:
         # A planilha não tem visualização: o que importa é o download
         logger.debug(f'Planilha {doc["numero_sei"]} aberta sem o iframe de visualização')
@@ -428,10 +435,30 @@ def _pdfs_de_todos_os_anexos(tds_docs: list[dict]) -> list[dict] | None:
     return pdfs
 
 
-def _inserir_pdfs_dos_anexos(driver: webdriver.Remote, registro, anexos: list[dict], obter_arquivo: Callable[[dict], Path], dir_pdf: Path) -> None:
+def _planilha_inexistente(registro, doc: dict) -> None:
+    """Planilha cancelada na árvore: sai da árvore do registro e de
+    planilhas_sei, como se não existisse."""
+    descartar_doc(registro, doc)
+    if doc['numero_sei'] in registro.planilhas_sei:
+        registro.planilhas_sei.remove(doc['numero_sei'])
+
+
+def _arquivo_se_existe(registro, doc: dict, obter_arquivo: Callable[[dict], Path]) -> Path | None:
+    """O arquivo da planilha; None se ela está cancelada na árvore."""
+    try:
+        return obter_arquivo(doc)
+    except DocCancelado:
+        _planilha_inexistente(registro, doc)
+        return None
+
+
+def _inserir_pdfs_dos_anexos(driver: webdriver.Remote, registro, anexos: list[dict], obter_arquivo: Callable[[dict], Path], dir_pdf: Path) -> list[dict]:
     """O nome do PDF do Anexo não identifica a planilha: dois com o mesmo nome
-    não dão para distinguir, e o processo para antes de inserir qualquer um."""
-    relatorios = {doc['numero_sei']: ler_planilha(obter_arquivo(doc), ANEXO) for doc in anexos}
+    não dão para distinguir, e o processo para antes de inserir qualquer um.
+    Devolve os Anexos que existem (sem os cancelados na árvore)."""
+    arquivos = {doc['numero_sei']: _arquivo_se_existe(registro, doc, obter_arquivo) for doc in anexos}
+    anexos = [doc for doc in anexos if arquivos[doc['numero_sei']] is not None]
+    relatorios = {doc['numero_sei']: ler_planilha(arquivos[doc['numero_sei']], ANEXO) for doc in anexos}
     nomes = {numero: nome_pdf(ANEXO, relatorio.matricula_titular, numero) for numero, relatorio in relatorios.items()}
     repetidos = sorted({nome for nome in nomes.values() if list(nomes.values()).count(nome) > 1})
     if repetidos:
@@ -445,6 +472,7 @@ def _inserir_pdfs_dos_anexos(driver: webdriver.Remote, registro, anexos: list[di
             logger.warning(f'Retomada: PDF do Anexo {numero} já está na árvore ({existente["numero_sei"]}); não será anexado de novo')
         else:
             _inserir_pdf(driver, registro, ANEXO, relatorios[numero], numero, dir_pdf)
+    return anexos
 
 
 def _tratar_anexos(driver: webdriver.Remote, registro, anexos: list[dict], obter_arquivo: Callable[[dict], Path], dir_pdf: Path) -> None:
@@ -453,7 +481,7 @@ def _tratar_anexos(driver: webdriver.Remote, registro, anexos: list[dict], obter
 
     existentes = _pdfs_de_todos_os_anexos(registro.tds_docs)
     if existentes is None:
-        _inserir_pdfs_dos_anexos(driver, registro, anexos, obter_arquivo, dir_pdf)
+        anexos = _inserir_pdfs_dos_anexos(driver, registro, anexos, obter_arquivo, dir_pdf)
     else:
         registro.pdfs_na_arvore += [doc['numero_sei'] for doc in existentes]
         logger.warning(f'Retomada: PDF dos {len(anexos)} Anexo(s) já está na árvore; a planilha não será baixada')
@@ -496,7 +524,9 @@ def inserir_pdfs(driver: webdriver.Remote, registro, planilhas: list[dict], obte
             logger.warning(f'Retomada: PDF da planilha {doc["numero_sei"]} já está na árvore ({existente["numero_sei"]}); não será anexado de novo')
             continue
         tipo = tipo_da_planilha(doc)
-        _inserir_pdf(driver, registro, tipo, ler_planilha(obter_arquivo(doc), tipo), doc['numero_sei'], dir_pdf)
+        arquivo = _arquivo_se_existe(registro, doc, obter_arquivo)
+        if arquivo is not None:
+            _inserir_pdf(driver, registro, tipo, ler_planilha(arquivo, tipo), doc['numero_sei'], dir_pdf)
 
     _tratar_anexos(driver, registro, [doc for doc in planilhas if tipo_da_planilha(doc) is ANEXO], obter_arquivo, dir_pdf)
 
@@ -523,4 +553,9 @@ def inserir_pdfs_das_planilhas(driver: webdriver.Remote, registro) -> None:
 
     logger.info(f'{len(planilhas)} planilha(s) na árvore: {[doc["nome_arvore"] for doc in planilhas]}')
     inserir_pdfs(driver, registro, planilhas, lambda doc: baixar_planilha(driver, doc), DIR_ADC_PDF_ANT_AUT_PDF)
+    if not registro.planilhas_sei:
+        # Todas canceladas na árvore: como se o processo não tivesse planilha
+        logger.warning('Todas as planilhas de utilização estão canceladas na árvore: nenhuma planilha no processo')
+        registro.prox_acao = ProxAcao.ADC_PDF_ANT_AUT_SEM_PLANILHAS
+        return
     registro.prox_acao = ProxAcao.ADC_PDF_ANT_AUT_AGUARDA_FLUXO_NORMAL if deixar_aguardando_fluxo_normal(driver, registro) else ProxAcao.ADC_PDF_ANT_AUT_ESTADO_MANTIDO

@@ -9,6 +9,7 @@ import pytest
 import todas_infos
 from constantes import UNIDADE_DEPROC, UNIDADE_GEACS
 from coparticipacao_deproc import apurar_coparticipacao
+from docs_processo import DocCancelado
 from Registro import ProxAcao
 from tags import (
     TAG_AGUARDA_DEPROC_COPARTICIPACAO,
@@ -73,7 +74,6 @@ class SEITodasInfos(SEIFalso):
         monkeypatch.setattr(fluxo, 'acessar_processo', lambda driver, num: None)
         monkeypatch.setattr(fluxo, 'listar_marcadores', lambda driver: list(self.tags))
         monkeypatch.setattr(fluxo, 'tem_incluir_documento', lambda driver: not self.processo_fechado)
-        monkeypatch.setattr(fluxo, 'listar_documentos_arvore', lambda driver: [dict(doc) for doc in self.docs])
         monkeypatch.setattr(fluxo, 'garantir_marcadores_no_sei', lambda driver, lista: None)
         monkeypatch.setattr(todas_infos, 'ler_texto_doc', lambda driver, doc: self.textos[doc['numero_sei']])
         monkeypatch.setattr(todas_infos, 'baixar_pdf', lambda driver, doc: doc['numero_sei'].encode())
@@ -284,6 +284,45 @@ def test_total_do_pdf_diferente_do_recalculo(sei, tmp_path):
     assert _memos_apis(sei) == []
 
 
+def _cancelar_pdfs(sei, monkeypatch, cancelados: set[str]) -> None:
+    """PDFs cancelados na árvore: o link não é clicável."""
+
+    def baixar(driver, doc):
+        if doc['numero_sei'] in cancelados:
+            raise DocCancelado(doc)
+        return doc['numero_sei'].encode()
+
+    monkeypatch.setattr(todas_infos, 'baixar_pdf', baixar)
+
+
+def test_pdf_cancelado_e_tratado_como_inexistente_e_vale_o_anterior(sei, tmp_path, monkeypatch):
+    base = _base(tmp_path)
+    sei.processo_pronto(base)
+    anterior = sei.numero_sei('PDF Utilização Tit. RC')
+    # Mais recente, mas cancelado (o TOTAL dele divergiria)
+    cancelado = sei.novo_doc('PDF Utilização Tit. RC - 12345678 - 20261111_101010', UNIDADE_GEACS, '')
+    sei.totais_pdf[cancelado] = 99.0
+    _cancelar_pdfs(sei, monkeypatch, {cancelado})
+    registro = _passar(sei, base)
+
+    assert registro.erro is None
+    assert registro.relatorios_rc_sei == [anterior]
+    (texto,) = _memos_apis(sei)
+    assert f'Documento {anterior}' in texto
+    assert f'Documento {cancelado}' not in texto
+
+
+def test_unico_pdf_cancelado_e_atendimento_sem_pdf(sei, tmp_path, monkeypatch):
+    base = _base(tmp_path)
+    sei.processo_pronto(base)
+    _cancelar_pdfs(sei, monkeypatch, {sei.numero_sei('PDF Utilização Tit. RC')})
+    registro = _passar(sei, base)
+
+    assert registro.tipo_erro == 'ValoresDivergentes'
+    assert 'sem PDF na rodada' in registro.erro
+    assert _memos_apis(sei) == []
+
+
 def test_atendimento_sem_pdf_na_rodada(sei, tmp_path):
     base = _base(tmp_path)
     sei.tags = [TAG_PROCESSO_NOVO, TAG_AGUARDA_DEPROC_COPARTICIPACAO]
@@ -424,3 +463,16 @@ def test_le_o_total_do_pdf_do_mantis(tmp_path):
     caminho = transformar_xls_em_pdf(tit_matricula='12345678', tit_nome='FULANO', tipo='Titular', df=df, path_destino=tmp_path, rede='Rede Credenciada')
 
     assert todas_infos.total_do_pdf(Path(caminho).read_bytes()) == 1244.75
+
+
+def test_pdf_cancelado_na_listagem_vale_o_anterior(sei, tmp_path):
+    base = _base(tmp_path)
+    sei.processo_pronto(base)
+    anterior = sei.numero_sei('PDF Utilização Tit. RC')
+    cancelado = sei.novo_doc('PDF Utilização Tit. RC - 12345678 - 20261111_101010', UNIDADE_GEACS, '')
+    sei.totais_pdf[cancelado] = 99.0
+    sei.cancelar(cancelado)
+    registro = _passar(sei, base)
+
+    assert registro.erro is None
+    assert registro.relatorios_rc_sei == [anterior]

@@ -45,6 +45,7 @@ from constantes import (
     BaseDeproc,
 )
 from coparticipacao_deproc import BasesDeprocPorAno
+from docs_processo import listar_documentos_arvore
 from extrator_dados_ui import FormatoMemorandoInvalido
 from log_config import (
     configurar_logging,
@@ -63,7 +64,7 @@ from processos_a_processar import ler_processos_a_processar
 from rede_propria import BasesUso, ErroAvaliacao, carregar_bases
 from Registro import COLUNAS_BASE_PROCESSO, PROX_ACAO_POR_CONCLUSAO, PROX_ACAO_POR_NO_BLOCO, ProxAcao, RegistroTodasInfos, registrar_erro, registrar_sem_acesso
 from sei_automacao.exceptions import UnidadeSemAcessoException
-from sei_automacao.processo import acessar_processo, listar_documentos_arvore, listar_marcadores
+from sei_automacao.processo import acessar_processo, listar_marcadores
 from selenium import webdriver
 from sessao_sei import abrir_sei, restaurar_navegador, sessao_encerrada
 from tags import (

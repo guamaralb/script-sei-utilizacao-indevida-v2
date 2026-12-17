@@ -1008,3 +1008,44 @@ def test_erro_inesperado_recarrega_a_pagina(sei, monkeypatch):
 
     assert registro.tipo_erro == 'RuntimeError'
     assert driver.recargas == 1
+
+
+# --- Documentos cancelados na árvore ---------------------------------------------
+
+
+def test_relatorio_cancelado_nao_conta_na_retomada(sei):
+    # O PDF da passagem anterior foi cancelado: como se não existisse, é
+    # anexado de novo e o memo cita o novo
+    sei.novo_processo()
+    sei.falhar_memo_n = 1
+    sei.passar(bases(tit_usou=True), MANTIS_DEPENDENTE_USOU)
+    cancelado = sei.numero_sei(PDF_DEP_RP)
+    sei.cancelar(cancelado)
+
+    sei.falhar_memo_n = None
+    registro = sei.passar(bases(tit_usou=True), MANTIS_DEPENDENTE_USOU)
+
+    assert registro.erro is None
+    assert registro.relatorios_na_arvore == []
+    novo = sei.numero_sei(PDF_DEP_RP)
+    assert novo != cancelado
+    assert f'no documento {novo}' in sei.texto_ultimo_memo_geacs
+
+
+def test_memo_cancelado_nao_identifica_o_velho(sei):
+    disa, deproc = _memos_disa_deproc(sei)
+    sei.cancelar(disa)
+    sei.cancelar(deproc)
+    registro = sei.passar(bases(tit_usou=False), SO_RC)
+
+    assert not registro.velho
+    assert VELHO not in sei.tags_curtas
+
+
+def test_memo_da_apis_cancelado_e_desconsiderado(sei):
+    # Sem outro memo da APIS destinado à GEACS: memo à APIS (sem memorando)
+    sei.novo_processo()
+    sei.cancelar(sei.numero_sei('Memorando 7'))
+    sei.passar(bases())
+
+    assert sei.tags_curtas == [NOVO, '01.05.B - No Bloco APIS: Sem Memo p/ GEACS']

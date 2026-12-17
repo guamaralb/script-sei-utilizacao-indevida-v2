@@ -1,0 +1,297 @@
+2026-11-27 15:06:34 | INFO    | -                         | __main__              | ================= INÍCIO DA EXECUÇÃO =================
+2026-11-27 15:06:34 | INFO    | -                         | __main__              | Log: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\logs\2026-11-27_15-06-34_execucao_geacs_inicial.log
+2026-11-27 15:06:34 | INFO    | -                         | processos_a_processar | 8 processo(s) lido(s) de processos_a_processar.xlsx, aba geacs_inicial
+2026-11-27 15:06:34 | INFO    | -                         | rede_propria          | Carregando planilha de uso da rede própria: beneficiarios_atendidos_rede_propria-2026_09_23.xlsx
+2026-11-27 15:06:34 | INFO    | -                         | rede_propria          | Aba "UI 2025 EX-TITULARES" carregada | 4876 linha(s) | 4876 matrícula(s) única(s) | SIM: 1228 | NÃO: 3648 | resposta inválida: 0
+2026-11-27 15:06:34 | INFO    | -                         | rede_propria          | Aba "UI 2025 EX-DEPENDENTES" carregada | 4366 linha(s) | 4366 matrícula(s) única(s) | SIM: 1124 | NÃO: 3242 | resposta inválida: 0
+2026-11-27 15:06:34 | INFO    | -                         | rede_propria          | Carregando base APIS de beneficiários: planilha_da_galantini_com_listagem_de_todos_beneficiarios.xlsx
+2026-11-27 15:06:34 | INFO    | -                         | rede_propria          | Base APIS, aba "UI 2025 EX-TITULARES" carregada | 4876 linha(s) | 4876 matrícula(s) única(s)
+2026-11-27 15:06:34 | INFO    | -                         | rede_propria          | Base APIS, aba "UI 2025 EX-DEPENDENTES" carregada | 4366 linha(s) | 4366 matrícula(s) única(s)
+2026-11-27 15:06:34 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede própria): utilizacao_MANTIS-rede_propria.xlsx
+2026-11-27 15:06:36 | INFO    | -                         | mantis                | MANTIS, aba "TITULARES" carregada | 17354 linha(s) | 1372 matrícula(s) única(s)
+2026-11-27 15:06:37 | INFO    | -                         | mantis                | MANTIS, aba "DEPENDENTES" carregada | 11204 linha(s) | 1118 matrícula(s) única(s)
+2026-11-27 15:06:37 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede própria) dos dependentes não encontrados na base APIS: utilizacao_MANTIS-rede_propria-dependentes_nao_encontrados.xlsx
+2026-11-27 15:06:38 | INFO    | -                         | mantis                | MANTIS (dependentes não encontrados), aba "DEPENDENTES" carregada | 10497 linha(s) | 1315 matrícula(s) única(s)
+2026-11-27 15:06:38 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede credenciada): utilizacao_MANTIS-rede_credenciada.xlsx
+2026-11-27 15:07:31 | INFO    | -                         | mantis                | MANTIS, aba "TITULARES" carregada | 542357 linha(s) | 4864 matrícula(s) única(s)
+2026-11-27 15:08:04 | INFO    | -                         | mantis                | MANTIS, aba "DEPENDENTES" carregada | 318264 linha(s) | 4308 matrícula(s) única(s)
+2026-11-27 15:08:04 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede credenciada) dos dependentes não encontrados na base APIS: utilizacao_MANTIS-rede_credenciada-dependentes_nao_encontrados.xlsx
+2026-11-27 15:08:36 | INFO    | -                         | mantis                | MANTIS (dependentes não encontrados), aba "DEPENDENTES" carregada | 322450 linha(s) | 5923 matrícula(s) única(s)
+2026-11-27 15:08:36 | INFO    | -                         | sessao_sei            | Iniciando navegador e login no SEI
+2026-11-27 15:08:36 | INFO    | -                         | sei_automacao.navegador | Iniciando Google Chrome...
+2026-11-27 15:08:38 | INFO    | -                         | sei_automacao.navegador | Navegador iniciado. Downloads em: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\utilizacoes\antigas\xlsx
+2026-11-27 15:08:46 | INFO    | -                         | sessao_sei            | Login no SEI efetuado
+2026-11-27 15:08:46 | INFO    | -                         | sessao_sei            | Trocando para a unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:08:46 | INFO    | -                         | sessao_sei            | Unidade do SEI: IPSEMG/GEACS - Utilização
+2026-11-27 15:08:46 | INFO    | 2010.01.0083647/2024-58   | __main__              | INÍCIO [1/8]
+2026-11-27 15:08:49 | INFO    | 2010.01.0083647/2024-58   | __main__              | Árvore: 20 documento(s) | GEACS: 5 documento(s), 2 memorando(s)
+2026-11-27 15:08:49 | INFO    | 2010.01.0083647/2024-58   | __main__              | Marcadores: nenhum
+2026-11-27 15:08:49 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Lendo documento Memorando 104 (SEI 107384437)
+2026-11-27 15:08:51 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Documento 107384437 lido (1612 caracteres)
+2026-11-27 15:08:51 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Lendo documento Memorando 2148 (SEI 153224225)
+2026-11-27 15:09:02 | DEBUG   | 2010.01.0083647/2024-58   | sei_automacao._internal.telas.arvore | iFrame "ifrConteudoVisualizacao" não recarregou no prazo
+2026-11-27 15:09:02 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Documento 153224225 lido (1612 caracteres)
+2026-11-27 15:09:02 | INFO    | 2010.01.0083647/2024-58   | __main__              | Classificação: processo sem o marcador NOVO - fluxo do início
+2026-11-27 15:09:06 | INFO    | 2010.01.0083647/2024-58   | tags                  | Marcador adicionado: "v2: 01 - Tratado pelo Script"
+2026-11-27 15:09:06 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Lendo documento Memorando 2476 (SEI 151432432)
+2026-11-27 15:09:07 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Documento 151432432 lido (2778 caracteres)
+2026-11-27 15:09:07 | INFO    | 2010.01.0083647/2024-58   | docs_processo         | 1 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2476 (SEI 151432432)']
+2026-11-27 15:09:07 | INFO    | 2010.01.0083647/2024-58   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3999733-2 | Período titular: 01/07/2019 a 12/06/2024. | Dependentes: - | Período variável p/ dependentes: não
+2026-11-27 15:09:07 | INFO    | 2010.01.0083647/2024-58   | rede_propria          | Uso da rede própria (base DISA) | Titular 39997332: NÃO USOU | Dependentes que usaram: - | Dependentes que não usaram: -
+2026-11-27 15:09:11 | INFO    | 2010.01.0083647/2024-58   | marcadores_disponiveis | Marcadores cadastrados na unidade: 33
+2026-11-27 15:09:15 | INFO    | 2010.01.0083647/2024-58   | tags                  | Marcador adicionado: "v2: 01.06 - Avaliado Uso Rede Própria DISA"
+2026-11-27 15:09:15 | INFO    | 2010.01.0083647/2024-58   | mantis                | MANTIS rede própria | Titular 39997332: USOU (R$ 50.00) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 15:09:15 | INFO    | 2010.01.0083647/2024-58   | mantis                | MANTIS rede credenciada | Titular 39997332: NÃO USOU (R$ 0.00) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 15:09:15 | INFO    | 2010.01.0083647/2024-58   | processar_novo        | Base DISA x MANTIS: DISA não, MANTIS RP sim, MANTIS RC não | RP no MANTIS e fora da base DISA: ['39997332 (titular)']
+2026-11-27 15:09:19 | INFO    | 2010.01.0083647/2024-58   | tags                  | Marcador adicionado: "v2: 01.08 - Avaliado Uso Rede Própria MANTIS"
+2026-11-27 15:09:22 | INFO    | 2010.01.0083647/2024-58   | tags                  | Marcador removido: "v2: 01.06 - Avaliado Uso Rede Própria DISA"
+2026-11-27 15:09:22 | WARNING | 2010.01.0083647/2024-58   | relatorios_mantis     | Retomada: relatório Rede Própria (Titular) já está na árvore (153224175); não será anexado de novo
+2026-11-27 15:09:22 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Procurando memo DEPROC em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:09:22 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Lendo documento Memorando 2148 (SEI 153224225)
+2026-11-27 15:09:33 | DEBUG   | 2010.01.0083647/2024-58   | sei_automacao._internal.telas.arvore | iFrame "ifrConteudoVisualizacao" não recarregou no prazo
+2026-11-27 15:09:33 | DEBUG   | 2010.01.0083647/2024-58   | docs_processo         | Documento 153224225 lido (279 caracteres)
+2026-11-27 15:09:33 | INFO    | 2010.01.0083647/2024-58   | docs_processo         | Memo DEPROC não encontrado na árvore
+2026-11-27 15:09:50 | INFO    | 2010.01.0083647/2024-58   | memos_sei             | Memo DEPROC criado
+2026-11-27 15:09:53 | INFO    | 2010.01.0083647/2024-58   | memos_sei             | Memo DEPROC inserido no bloco 7697744
+2026-11-27 15:09:57 | INFO    | 2010.01.0083647/2024-58   | tags                  | Marcador adicionado: "v2: 01.10.B - No Bloco DEPROC: Coparticipação"
+2026-11-27 15:10:01 | INFO    | 2010.01.0083647/2024-58   | tags                  | Marcador removido: "v2: 01.08 - Avaliado Uso Rede Própria MANTIS"
+2026-11-27 15:10:04 | INFO    | 2010.01.0083647/2024-58   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 3151 (SEI 154731736)']
+2026-11-27 15:10:04 | INFO    | 2010.01.0083647/2024-58   | planilha_controle     | Backup da planilha de controle: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\backup\controle_geral_de_processos_2026-11-27_15-06-34.xlsx
+2026-11-27 15:10:08 | DEBUG   | 2010.01.0083647/2024-58   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (1 passagem(ns) nesta execução)
+2026-11-27 15:10:08 | INFO    | 2010.01.0083647/2024-58   | __main__              | FIM (0h01m22s) | Próxima ação: Assinar memo DEPROC e encaminhar
+2026-11-27 15:10:08 | INFO    | 2010.01.0051891/2025-84   | __main__              | INÍCIO [2/8]
+2026-11-27 15:10:11 | INFO    | 2010.01.0051891/2025-84   | __main__              | Árvore: 14 documento(s) | GEACS: 3 documento(s), 1 memorando(s)
+2026-11-27 15:10:11 | INFO    | 2010.01.0051891/2025-84   | __main__              | Marcadores: nenhum
+2026-11-27 15:10:11 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Lendo documento Memorando 373 (SEI 123079783)
+2026-11-27 15:10:12 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Documento 123079783 lido (2321 caracteres)
+2026-11-27 15:10:12 | INFO    | 2010.01.0051891/2025-84   | __main__              | Classificação: processo sem o marcador NOVO - fluxo do início
+2026-11-27 15:10:16 | INFO    | 2010.01.0051891/2025-84   | tags                  | Marcador adicionado: "v2: 01 - Tratado pelo Script"
+2026-11-27 15:10:16 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Lendo documento Memorando 113 (SEI 115060168)
+2026-11-27 15:10:17 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Documento 115060168 lido (1707 caracteres)
+2026-11-27 15:10:17 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 113 (SEI 115060168)
+2026-11-27 15:10:17 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Lendo documento Memorando 2694 (SEI 152566887)
+2026-11-27 15:10:19 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Documento 152566887 lido (2540 caracteres)
+2026-11-27 15:10:19 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 2694 (SEI 152566887)
+2026-11-27 15:10:19 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Lendo documento Memorando 3226 (SEI 153850615)
+2026-11-27 15:10:20 | DEBUG   | 2010.01.0051891/2025-84   | docs_processo         | Documento 153850615 lido (3010 caracteres)
+2026-11-27 15:10:20 | INFO    | 2010.01.0051891/2025-84   | docs_processo         | 3 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 3226 (SEI 153850615)']
+2026-11-27 15:10:20 | INFO    | 2010.01.0051891/2025-84   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3765995 / 2 | Período titular: 01/04/2019 a 30/06/2019; 01/08/2019 a 12/06/2024 | Dependentes: 3903304 | Período variável p/ dependentes: não
+2026-11-27 15:10:20 | INFO    | 2010.01.0051891/2025-84   | rede_propria          | Uso da rede própria (base DISA) | Titular 37659952: NÃO USOU | Dependentes que usaram: - | Dependentes que não usaram: ['3903304']
+2026-11-27 15:10:24 | INFO    | 2010.01.0051891/2025-84   | tags                  | Marcador adicionado: "v2: 01.06 - Avaliado Uso Rede Própria DISA"
+2026-11-27 15:10:24 | INFO    | 2010.01.0051891/2025-84   | mantis                | MANTIS rede própria | Titular 37659952: NÃO USOU (R$ 0.00) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 15:10:24 | INFO    | 2010.01.0051891/2025-84   | mantis                | MANTIS rede credenciada | Titular 37659952: USOU (R$ 2745.51) | Dependentes que usaram: ['3903304'] (R$ 360.86)
+2026-11-27 15:10:24 | INFO    | 2010.01.0051891/2025-84   | processar_novo        | Base DISA x MANTIS: DISA não, MANTIS RP não, MANTIS RC sim | RP no MANTIS e fora da base DISA: -
+2026-11-27 15:10:28 | INFO    | 2010.01.0051891/2025-84   | tags                  | Marcador adicionado: "v2: 01.08 - Avaliado Uso Rede Própria MANTIS"
+2026-11-27 15:10:32 | INFO    | 2010.01.0051891/2025-84   | tags                  | Marcador removido: "v2: 01.06 - Avaliado Uso Rede Própria DISA"
+2026-11-27 15:10:48 | INFO    | 2010.01.0051891/2025-84   | relatorios_mantis     | Relatório Rede Credenciada (Titular) anexado ao processo: Utilização Tit. RC - 37659952 - 20261127_151032 (154731943)
+2026-11-27 15:11:03 | INFO    | 2010.01.0051891/2025-84   | relatorios_mantis     | Relatório Rede Credenciada (Dependente(s)) anexado ao processo: Utilização Dep. RC - 37659952 - 20261127_151048 (154731989)
+2026-11-27 15:11:16 | INFO    | 2010.01.0051891/2025-84   | memos_sei             | Memo DEPROC criado
+2026-11-27 15:11:19 | INFO    | 2010.01.0051891/2025-84   | memos_sei             | Memo DEPROC inserido no bloco 7697744
+2026-11-27 15:11:24 | INFO    | 2010.01.0051891/2025-84   | tags                  | Marcador adicionado: "v2: 01.10.B - No Bloco DEPROC: Coparticipação"
+2026-11-27 15:11:26 | INFO    | 2010.01.0051891/2025-84   | tags                  | Marcador removido: "v2: 01.08 - Avaliado Uso Rede Própria MANTIS"
+2026-11-27 15:11:29 | INFO    | 2010.01.0051891/2025-84   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 3152 (SEI 154732002)']
+2026-11-27 15:11:33 | DEBUG   | 2010.01.0051891/2025-84   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (2 passagem(ns) nesta execução)
+2026-11-27 15:11:33 | INFO    | 2010.01.0051891/2025-84   | __main__              | FIM (0h01m24s) | Próxima ação: Assinar memo DEPROC e encaminhar
+2026-11-27 15:11:33 | INFO    | 2010.01.0052663/2025-95   | __main__              | INÍCIO [3/8]
+2026-11-27 15:11:49 | WARNING | 2010.01.0052663/2025-95   | __main__              | Processo fechado no setor (sem "Incluir Documento")
+2026-11-27 15:11:50 | INFO    | 2010.01.0052663/2025-95   | __main__              | Árvore: 17 documento(s) | GEACS: 3 documento(s), 1 memorando(s)
+2026-11-27 15:11:50 | INFO    | 2010.01.0052663/2025-95   | __main__              | Marcadores: nenhum
+2026-11-27 15:11:50 | DEBUG   | 2010.01.0052663/2025-95   | docs_processo         | Lendo documento Memorando 588 (SEI 123325334)
+2026-11-27 15:11:51 | DEBUG   | 2010.01.0052663/2025-95   | docs_processo         | Documento 123325334 lido (2085 caracteres)
+2026-11-27 15:11:51 | DEBUG   | 2010.01.0052663/2025-95   | docs_processo         | Lendo documento Memorando 141 (SEI 115171270)
+2026-11-27 15:11:52 | DEBUG   | 2010.01.0052663/2025-95   | docs_processo         | Documento 115171270 lido (1562 caracteres)
+2026-11-27 15:11:52 | DEBUG   | 2010.01.0052663/2025-95   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 141 (SEI 115171270)
+2026-11-27 15:11:52 | DEBUG   | 2010.01.0052663/2025-95   | docs_processo         | Lendo documento Memorando 2719 (SEI 152727979)
+2026-11-27 15:11:54 | DEBUG   | 2010.01.0052663/2025-95   | docs_processo         | Documento 152727979 lido (2508 caracteres)
+2026-11-27 15:11:54 | DEBUG   | 2010.01.0052663/2025-95   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 2719 (SEI 152727979)
+2026-11-27 15:11:54 | DEBUG   | 2010.01.0052663/2025-95   | docs_processo         | Lendo documento Memorando 3227 (SEI 153854748)
+2026-11-27 15:12:04 | DEBUG   | 2010.01.0052663/2025-95   | sei_automacao._internal.telas.arvore | iFrame "ifrConteudoVisualizacao" não recarregou no prazo
+2026-11-27 15:12:05 | DEBUG   | 2010.01.0052663/2025-95   | docs_processo         | Documento 153854748 lido (2508 caracteres)
+2026-11-27 15:12:05 | DEBUG   | 2010.01.0052663/2025-95   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 3227 (SEI 153854748)
+2026-11-27 15:12:05 | INFO    | 2010.01.0052663/2025-95   | docs_processo         | 3 memorando(s) da APIS na árvore; destinado(s) à GEACS: nenhum
+2026-11-27 15:12:08 | DEBUG   | 2010.01.0052663/2025-95   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (3 passagem(ns) nesta execução)
+2026-11-27 15:12:08 | WARNING | 2010.01.0052663/2025-95   | __main__              | FIM COM ERRO (35.6s) | ProcessoFechadoNoSetor: Processo fechado no setor sem memorando da APIS para a GEACS: não reaberto
+2026-11-27 15:12:08 | INFO    | 2010.01.0053728/2025-52   | __main__              | INÍCIO [4/8]
+2026-11-27 15:12:14 | INFO    | 2010.01.0053728/2025-52   | __main__              | Árvore: 28 documento(s) | GEACS: 5 documento(s), 1 memorando(s)
+2026-11-27 15:12:14 | INFO    | 2010.01.0053728/2025-52   | __main__              | Marcadores: nenhum
+2026-11-27 15:12:14 | DEBUG   | 2010.01.0053728/2025-52   | docs_processo         | Lendo documento Memorando 2249 (SEI 125072830)
+2026-11-27 15:12:15 | DEBUG   | 2010.01.0053728/2025-52   | docs_processo         | Documento 125072830 lido (2120 caracteres)
+2026-11-27 15:12:15 | INFO    | 2010.01.0053728/2025-52   | __main__              | Classificação: processo sem o marcador NOVO - fluxo do início
+2026-11-27 15:12:18 | INFO    | 2010.01.0053728/2025-52   | tags                  | Marcador adicionado: "v2: 01 - Tratado pelo Script"
+2026-11-27 15:12:18 | DEBUG   | 2010.01.0053728/2025-52   | docs_processo         | Lendo documento Memorando 217 (SEI 115340469)
+2026-11-27 15:12:19 | WARNING | 2010.01.0053728/2025-52   | docs_processo         | Documento Memorando 217 (SEI 115340469) não selecionado na árvore (DocumentoNaoEncontrado): relendo a árvore e tentando de novo
+2026-11-27 15:12:23 | DEBUG   | 2010.01.0053728/2025-52   | docs_processo         | Documento 115340469 lido (1664 caracteres)
+2026-11-27 15:12:23 | DEBUG   | 2010.01.0053728/2025-52   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 217 (SEI 115340469)
+2026-11-27 15:12:23 | DEBUG   | 2010.01.0053728/2025-52   | docs_processo         | Lendo documento Memorando 2733 (SEI 152740403)
+2026-11-27 15:12:25 | DEBUG   | 2010.01.0053728/2025-52   | docs_processo         | Documento 152740403 lido (2609 caracteres)
+2026-11-27 15:12:25 | DEBUG   | 2010.01.0053728/2025-52   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 2733 (SEI 152740403)
+2026-11-27 15:12:25 | INFO    | 2010.01.0053728/2025-52   | docs_processo         | 2 memorando(s) da APIS na árvore; destinado(s) à GEACS: nenhum
+2026-11-27 15:12:25 | WARNING | 2010.01.0053728/2025-52   | processar_novo        | Nenhum memorando da APIS destinado à GEACS: memo à APIS (sem memorando)
+2026-11-27 15:12:25 | DEBUG   | 2010.01.0053728/2025-52   | docs_processo         | Procurando memo à APIS (sem memorando) em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:12:25 | DEBUG   | 2010.01.0053728/2025-52   | docs_processo         | Lendo documento Memorando 2249 (SEI 125072830)
+2026-11-27 15:12:26 | DEBUG   | 2010.01.0053728/2025-52   | docs_processo         | Documento 125072830 lido (2120 caracteres)
+2026-11-27 15:12:26 | INFO    | 2010.01.0053728/2025-52   | docs_processo         | Memo à APIS (sem memorando) não encontrado na árvore
+2026-11-27 15:12:38 | INFO    | 2010.01.0053728/2025-52   | memos_sei             | Memo à APIS (sem memorando) criado
+2026-11-27 15:12:41 | INFO    | 2010.01.0053728/2025-52   | memos_sei             | Memo à APIS (sem memorando) inserido no bloco 7730344
+2026-11-27 15:12:45 | INFO    | 2010.01.0053728/2025-52   | tags                  | Marcador adicionado: "v2: 01.05.B - No Bloco APIS: Sem Memo p/ GEACS"
+2026-11-27 15:12:49 | INFO    | 2010.01.0053728/2025-52   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 3153 (SEI 154732265)']
+2026-11-27 15:12:53 | DEBUG   | 2010.01.0053728/2025-52   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (4 passagem(ns) nesta execução)
+2026-11-27 15:12:53 | INFO    | 2010.01.0053728/2025-52   | __main__              | FIM (44.5s) | Próxima ação: Assinar memo à APIS (sem memorando para a GEACS) e encaminhar
+2026-11-27 15:12:53 | INFO    | 2010.01.0058540/2025-11   | __main__              | INÍCIO [5/8]
+2026-11-27 15:12:57 | INFO    | 2010.01.0058540/2025-11   | __main__              | Árvore: 21 documento(s) | GEACS: 6 documento(s), 2 memorando(s)
+2026-11-27 15:12:57 | INFO    | 2010.01.0058540/2025-11   | __main__              | Marcadores: nenhum
+2026-11-27 15:12:57 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 690 (SEI 123365704)
+2026-11-27 15:12:58 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 123365704 lido (2086 caracteres)
+2026-11-27 15:12:58 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 2459 (SEI 153561283)
+2026-11-27 15:13:09 | DEBUG   | 2010.01.0058540/2025-11   | sei_automacao._internal.telas.arvore | iFrame "ifrConteudoVisualizacao" não recarregou no prazo
+2026-11-27 15:13:09 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 153561283 lido (2086 caracteres)
+2026-11-27 15:13:09 | INFO    | 2010.01.0058540/2025-11   | __main__              | Classificação: processo sem o marcador NOVO - fluxo do início
+2026-11-27 15:13:12 | INFO    | 2010.01.0058540/2025-11   | tags                  | Marcador adicionado: "v2: 01 - Tratado pelo Script"
+2026-11-27 15:13:12 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 307 (SEI 116236791)
+2026-11-27 15:13:13 | WARNING | 2010.01.0058540/2025-11   | docs_processo         | Documento Memorando 307 (SEI 116236791) não selecionado na árvore (DocumentoNaoEncontrado): relendo a árvore e tentando de novo
+2026-11-27 15:13:17 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 116236791 lido (1432 caracteres)
+2026-11-27 15:13:17 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 307 (SEI 116236791)
+2026-11-27 15:13:17 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 2057 (SEI 149357500)
+2026-11-27 15:13:18 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 149357500 lido (2735 caracteres)
+2026-11-27 15:13:18 | INFO    | 2010.01.0058540/2025-11   | docs_processo         | 2 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2057 (SEI 149357500)']
+2026-11-27 15:13:18 | INFO    | 2010.01.0058540/2025-11   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3692973-5 | Período titular: 01/02/2020 a 12/06/2024 | Dependentes: 4028459; 4028461; 4028465 | Período variável p/ dependentes: não
+2026-11-27 15:13:18 | WARNING | 2010.01.0058540/2025-11   | rede_propria          | Não encontrado(s) na base APIS | dependente(s) 4028459, 4028461, 4028465
+2026-11-27 15:13:18 | WARNING | 2010.01.0058540/2025-11   | processar_novo        | Dependente(s) fora da base APIS e do MANTIS dos dependentes não encontrados: 4028459, 4028461, 4028465. Ignorado(s) no restante do fluxo
+2026-11-27 15:13:22 | INFO    | 2010.01.0058540/2025-11   | tags                  | Marcador adicionado: "v2: 01.02.1 - Mat. N Encontradas Base APIS"
+2026-11-27 15:13:22 | INFO    | 2010.01.0058540/2025-11   | rede_propria          | Uso da rede própria (base DISA) | Titular 36929735: NÃO USOU | Dependentes que usaram: - | Dependentes que não usaram: -
+2026-11-27 15:13:26 | INFO    | 2010.01.0058540/2025-11   | tags                  | Marcador adicionado: "v2: 01.06 - Avaliado Uso Rede Própria DISA"
+2026-11-27 15:13:26 | INFO    | 2010.01.0058540/2025-11   | mantis                | MANTIS rede própria | Titular 36929735: USOU (R$ 50.00) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 15:13:26 | INFO    | 2010.01.0058540/2025-11   | mantis                | MANTIS rede credenciada | Titular 36929735: USOU (R$ 150.44) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 15:13:26 | INFO    | 2010.01.0058540/2025-11   | processar_novo        | Base DISA x MANTIS: DISA não, MANTIS RP sim, MANTIS RC sim | RP no MANTIS e fora da base DISA: ['36929735 (titular)']
+2026-11-27 15:13:30 | INFO    | 2010.01.0058540/2025-11   | tags                  | Marcador adicionado: "v2: 01.08 - Avaliado Uso Rede Própria MANTIS"
+2026-11-27 15:13:32 | INFO    | 2010.01.0058540/2025-11   | tags                  | Marcador removido: "v2: 01.06 - Avaliado Uso Rede Própria DISA"
+2026-11-27 15:13:32 | WARNING | 2010.01.0058540/2025-11   | relatorios_mantis     | Retomada: relatório Rede Própria (Titular) já está na árvore (153561263); não será anexado de novo
+2026-11-27 15:13:32 | WARNING | 2010.01.0058540/2025-11   | relatorios_mantis     | Retomada: relatório Rede Credenciada (Titular) já está na árvore (153561332); não será anexado de novo
+2026-11-27 15:13:32 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Procurando memo DEPROC em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:13:32 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 2459 (SEI 153561283)
+2026-11-27 15:13:43 | DEBUG   | 2010.01.0058540/2025-11   | sei_automacao._internal.telas.arvore | iFrame "ifrConteudoVisualizacao" não recarregou no prazo
+2026-11-27 15:13:44 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 153561283 lido (355 caracteres)
+2026-11-27 15:13:44 | INFO    | 2010.01.0058540/2025-11   | docs_processo         | Memo DEPROC não encontrado na árvore
+2026-11-27 15:13:55 | INFO    | 2010.01.0058540/2025-11   | memos_sei             | Memo DEPROC criado
+2026-11-27 15:13:59 | INFO    | 2010.01.0058540/2025-11   | memos_sei             | Memo DEPROC inserido no bloco 7697744
+2026-11-27 15:14:03 | INFO    | 2010.01.0058540/2025-11   | tags                  | Marcador adicionado: "v2: 01.10.B - No Bloco DEPROC: Coparticipação"
+2026-11-27 15:14:05 | INFO    | 2010.01.0058540/2025-11   | tags                  | Marcador removido: "v2: 01.08 - Avaliado Uso Rede Própria MANTIS"
+2026-11-27 15:14:08 | INFO    | 2010.01.0058540/2025-11   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 3154 (SEI 154732540)']
+2026-11-27 15:14:12 | DEBUG   | 2010.01.0058540/2025-11   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (5 passagem(ns) nesta execução)
+2026-11-27 15:14:12 | INFO    | 2010.01.0058540/2025-11   | __main__              | FIM (0h01m18s) | Próxima ação: Assinar memo DEPROC e encaminhar
+2026-11-27 15:14:12 | INFO    | 2010.01.0089518/2024-39   | __main__              | INÍCIO [6/8]
+2026-11-27 15:14:15 | INFO    | 2010.01.0089518/2024-39   | __main__              | Árvore: 19 documento(s) | GEACS: 3 documento(s), 1 memorando(s)
+2026-11-27 15:14:15 | INFO    | 2010.01.0089518/2024-39   | __main__              | Marcadores: nenhum
+2026-11-27 15:14:15 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Lendo documento Memorando 94 (SEI 107083010)
+2026-11-27 15:14:16 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Documento 107083010 lido (1786 caracteres)
+2026-11-27 15:14:16 | INFO    | 2010.01.0089518/2024-39   | __main__              | Classificação: processo sem o marcador NOVO - fluxo do início
+2026-11-27 15:14:20 | INFO    | 2010.01.0089518/2024-39   | tags                  | Marcador adicionado: "v2: 01 - Tratado pelo Script"
+2026-11-27 15:14:20 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Lendo documento Memorando 18 (SEI 100338169)
+2026-11-27 15:14:21 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Documento 100338169 lido (1553 caracteres)
+2026-11-27 15:14:21 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 18 (SEI 100338169)
+2026-11-27 15:14:21 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Lendo documento Memorando 428 (SEI 141171515)
+2026-11-27 15:14:22 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Documento 141171515 lido (1900 caracteres)
+2026-11-27 15:14:22 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 428 (SEI 141171515)
+2026-11-27 15:14:22 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Lendo documento Memorando 1199 (SEI 145555730)
+2026-11-27 15:14:24 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Documento 145555730 lido (2088 caracteres)
+2026-11-27 15:14:24 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Lendo documento Memorando 3010 (SEI 153336247)
+2026-11-27 15:14:25 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Documento 153336247 lido (2540 caracteres)
+2026-11-27 15:14:25 | DEBUG   | 2010.01.0089518/2024-39   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 3010 (SEI 153336247)
+2026-11-27 15:14:25 | INFO    | 2010.01.0089518/2024-39   | docs_processo         | 4 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 1199 (SEI 145555730)']
+2026-11-27 15:14:25 | WARNING | 2010.01.0089518/2024-39   | processar_novo        | Memorando da APIS em formato inválido: memo à APIS | O texto não corresponde ao modelo esperado: faltam os campos ['campo "Nome completo"', 'campo "Matrícula" (titular)', 'campo "Período titular"']
+2026-11-27 15:14:43 | INFO    | 2010.01.0089518/2024-39   | memos_sei             | Memo à APIS (formato inválido) criado
+2026-11-27 15:14:47 | INFO    | 2010.01.0089518/2024-39   | memos_sei             | Memo à APIS (formato inválido) inserido no bloco 7730341
+2026-11-27 15:14:51 | INFO    | 2010.01.0089518/2024-39   | tags                  | Marcador adicionado: "v2: 01.05.A - No Bloco APIS: Formato Inválido"
+2026-11-27 15:14:53 | INFO    | 2010.01.0089518/2024-39   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 3155 (SEI 154732647)']
+2026-11-27 15:14:57 | DEBUG   | 2010.01.0089518/2024-39   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (6 passagem(ns) nesta execução)
+2026-11-27 15:14:57 | INFO    | 2010.01.0089518/2024-39   | __main__              | FIM (45.2s) | Próxima ação: Assinar memo à APIS (formato do memorando inválido) e encaminhar
+2026-11-27 15:14:57 | INFO    | 2010.01.0072514/2024-46   | __main__              | INÍCIO [7/8]
+2026-11-27 15:15:00 | INFO    | 2010.01.0072514/2024-46   | __main__              | Árvore: 16 documento(s) | GEACS: 7 documento(s), 3 memorando(s)
+2026-11-27 15:15:00 | INFO    | 2010.01.0072514/2024-46   | __main__              | Marcadores: nenhum
+2026-11-27 15:15:00 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Lendo documento Memorando 2 (SEI 98033219)
+2026-11-27 15:15:05 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Documento 98033219 lido (48306 caracteres)
+2026-11-27 15:15:05 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Lendo documento Memorando 2245 (SEI 125071949)
+2026-11-27 15:15:06 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Documento 125071949 lido (2136 caracteres)
+2026-11-27 15:15:06 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Lendo documento Memorando 2085 (SEI 153209237)
+2026-11-27 15:15:17 | DEBUG   | 2010.01.0072514/2024-46   | sei_automacao._internal.telas.arvore | iFrame "ifrConteudoVisualizacao" não recarregou no prazo
+2026-11-27 15:15:17 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Documento 153209237 lido (2136 caracteres)
+2026-11-27 15:15:17 | INFO    | 2010.01.0072514/2024-46   | __main__              | Classificação: processo sem o marcador NOVO - fluxo do início
+2026-11-27 15:15:23 | INFO    | 2010.01.0072514/2024-46   | tags                  | Marcador adicionado: "v2: 01 - Tratado pelo Script"
+2026-11-27 15:15:23 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Lendo documento Memorando 35 (SEI 114731220)
+2026-11-27 15:15:25 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Documento 114731220 lido (1693 caracteres)
+2026-11-27 15:15:25 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 35 (SEI 114731220)
+2026-11-27 15:15:25 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Lendo documento Memorando 2526 (SEI 151841707)
+2026-11-27 15:15:26 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Documento 151841707 lido (2526 caracteres)
+2026-11-27 15:15:26 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 2526 (SEI 151841707)
+2026-11-27 15:15:26 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Lendo documento Memorando 2708 (SEI 152713691)
+2026-11-27 15:15:27 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Documento 152713691 lido (2975 caracteres)
+2026-11-27 15:15:27 | INFO    | 2010.01.0072514/2024-46   | docs_processo         | 3 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2708 (SEI 152713691)']
+2026-11-27 15:15:27 | INFO    | 2010.01.0072514/2024-46   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 2376163 / 6 | Período titular: 01/04/2019 a 07/10/2024 | Dependentes: - | Período variável p/ dependentes: não
+2026-11-27 15:15:27 | INFO    | 2010.01.0072514/2024-46   | rede_propria          | Uso da rede própria (base DISA) | Titular 23761636: NÃO USOU | Dependentes que usaram: - | Dependentes que não usaram: -
+2026-11-27 15:15:31 | INFO    | 2010.01.0072514/2024-46   | tags                  | Marcador adicionado: "v2: 01.06 - Avaliado Uso Rede Própria DISA"
+2026-11-27 15:15:31 | INFO    | 2010.01.0072514/2024-46   | mantis                | MANTIS rede própria | Titular 23761636: USOU (R$ 63.50) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 15:15:31 | INFO    | 2010.01.0072514/2024-46   | mantis                | MANTIS rede credenciada | Titular 23761636: USOU (R$ 754996.24) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 15:15:31 | INFO    | 2010.01.0072514/2024-46   | processar_novo        | Base DISA x MANTIS: DISA não, MANTIS RP sim, MANTIS RC sim | RP no MANTIS e fora da base DISA: ['23761636 (titular)']
+2026-11-27 15:15:36 | INFO    | 2010.01.0072514/2024-46   | tags                  | Marcador adicionado: "v2: 01.08 - Avaliado Uso Rede Própria MANTIS"
+2026-11-27 15:15:39 | INFO    | 2010.01.0072514/2024-46   | tags                  | Marcador removido: "v2: 01.06 - Avaliado Uso Rede Própria DISA"
+2026-11-27 15:15:39 | WARNING | 2010.01.0072514/2024-46   | relatorios_mantis     | Retomada: relatório Rede Própria (Titular) já está na árvore (153209165); não será anexado de novo
+2026-11-27 15:15:39 | WARNING | 2010.01.0072514/2024-46   | relatorios_mantis     | Retomada: relatório Rede Credenciada (Titular) já está na árvore (153209231); não será anexado de novo
+2026-11-27 15:15:39 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Procurando memo DEPROC em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:15:39 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Lendo documento Memorando 2085 (SEI 153209237)
+2026-11-27 15:15:50 | DEBUG   | 2010.01.0072514/2024-46   | sei_automacao._internal.telas.arvore | iFrame "ifrConteudoVisualizacao" não recarregou no prazo
+2026-11-27 15:15:50 | DEBUG   | 2010.01.0072514/2024-46   | docs_processo         | Documento 153209237 lido (279 caracteres)
+2026-11-27 15:15:50 | INFO    | 2010.01.0072514/2024-46   | docs_processo         | Memo DEPROC não encontrado na árvore
+2026-11-27 15:16:03 | INFO    | 2010.01.0072514/2024-46   | memos_sei             | Memo DEPROC criado
+2026-11-27 15:16:06 | INFO    | 2010.01.0072514/2024-46   | memos_sei             | Memo DEPROC inserido no bloco 7697744
+2026-11-27 15:16:10 | INFO    | 2010.01.0072514/2024-46   | tags                  | Marcador adicionado: "v2: 01.10.B - No Bloco DEPROC: Coparticipação"
+2026-11-27 15:16:13 | INFO    | 2010.01.0072514/2024-46   | tags                  | Marcador removido: "v2: 01.08 - Avaliado Uso Rede Própria MANTIS"
+2026-11-27 15:16:16 | INFO    | 2010.01.0072514/2024-46   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 3156 (SEI 154732989)']
+2026-11-27 15:16:19 | DEBUG   | 2010.01.0072514/2024-46   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (7 passagem(ns) nesta execução)
+2026-11-27 15:16:19 | INFO    | 2010.01.0072514/2024-46   | __main__              | FIM (0h01m22s) | Próxima ação: Assinar memo DEPROC e encaminhar
+2026-11-27 15:16:19 | INFO    | 2010.01.0049460/2025-52   | __main__              | INÍCIO [8/8]
+2026-11-27 15:16:22 | INFO    | 2010.01.0049460/2025-52   | __main__              | Árvore: 13 documento(s) | GEACS: 7 documento(s), 2 memorando(s)
+2026-11-27 15:16:22 | INFO    | 2010.01.0049460/2025-52   | __main__              | Marcadores: nenhum
+2026-11-27 15:16:22 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Lendo documento Memorando 789 (SEI 123396565)
+2026-11-27 15:16:23 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Documento 123396565 lido (2143 caracteres)
+2026-11-27 15:16:23 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Lendo documento Memorando 2110 (SEI 153215403)
+2026-11-27 15:16:34 | DEBUG   | 2010.01.0049460/2025-52   | sei_automacao._internal.telas.arvore | iFrame "ifrConteudoVisualizacao" não recarregou no prazo
+2026-11-27 15:16:34 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Documento 153215403 lido (2143 caracteres)
+2026-11-27 15:16:34 | INFO    | 2010.01.0049460/2025-52   | __main__              | Classificação: processo sem o marcador NOVO - fluxo do início
+2026-11-27 15:16:37 | INFO    | 2010.01.0049460/2025-52   | tags                  | Marcador adicionado: "v2: 01 - Tratado pelo Script"
+2026-11-27 15:16:37 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Lendo documento Memorando 17 (SEI 114670295)
+2026-11-27 15:16:39 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Documento 114670295 lido (1510 caracteres)
+2026-11-27 15:16:39 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 17 (SEI 114670295)
+2026-11-27 15:16:39 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Lendo documento Memorando 2529 (SEI 151843851)
+2026-11-27 15:16:40 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Documento 151843851 lido (2715 caracteres)
+2026-11-27 15:16:40 | INFO    | 2010.01.0049460/2025-52   | docs_processo         | 2 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2529 (SEI 151843851)']
+2026-11-27 15:16:40 | INFO    | 2010.01.0049460/2025-52   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3155795-3 | Período titular: 01/05/2019 a 12/06/2024 | Dependentes: 3155797; 3155799 | Período variável p/ dependentes: não
+2026-11-27 15:16:40 | INFO    | 2010.01.0049460/2025-52   | rede_propria          | Uso da rede própria (base DISA) | Titular 31557953: NÃO USOU | Dependentes que usaram: - | Dependentes que não usaram: ['3155797', '3155799']
+2026-11-27 15:16:44 | INFO    | 2010.01.0049460/2025-52   | tags                  | Marcador adicionado: "v2: 01.06 - Avaliado Uso Rede Própria DISA"
+2026-11-27 15:16:44 | INFO    | 2010.01.0049460/2025-52   | mantis                | MANTIS rede própria | Titular 31557953: USOU (R$ 100.00) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 15:16:44 | INFO    | 2010.01.0049460/2025-52   | mantis                | MANTIS rede credenciada | Titular 31557953: USOU (R$ 9921.07) | Dependentes que usaram: ['3155797', '3155799'] (R$ 2675.13)
+2026-11-27 15:16:44 | INFO    | 2010.01.0049460/2025-52   | processar_novo        | Base DISA x MANTIS: DISA não, MANTIS RP sim, MANTIS RC sim | RP no MANTIS e fora da base DISA: ['31557953 (titular)']
+2026-11-27 15:16:48 | INFO    | 2010.01.0049460/2025-52   | tags                  | Marcador adicionado: "v2: 01.08 - Avaliado Uso Rede Própria MANTIS"
+2026-11-27 15:16:51 | INFO    | 2010.01.0049460/2025-52   | tags                  | Marcador removido: "v2: 01.06 - Avaliado Uso Rede Própria DISA"
+2026-11-27 15:16:51 | WARNING | 2010.01.0049460/2025-52   | relatorios_mantis     | Retomada: relatório Rede Própria (Titular) já está na árvore (153215332); não será anexado de novo
+2026-11-27 15:16:51 | WARNING | 2010.01.0049460/2025-52   | relatorios_mantis     | Retomada: relatório Rede Credenciada (Titular) já está na árvore (153215379); não será anexado de novo
+2026-11-27 15:16:51 | WARNING | 2010.01.0049460/2025-52   | relatorios_mantis     | Retomada: relatório Rede Credenciada (Dependente(s)) já está na árvore (153215399); não será anexado de novo
+2026-11-27 15:16:51 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Procurando memo DEPROC em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:16:51 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Lendo documento Memorando 2110 (SEI 153215403)
+2026-11-27 15:17:02 | DEBUG   | 2010.01.0049460/2025-52   | sei_automacao._internal.telas.arvore | iFrame "ifrConteudoVisualizacao" não recarregou no prazo
+2026-11-27 15:17:02 | DEBUG   | 2010.01.0049460/2025-52   | docs_processo         | Documento 153215403 lido (279 caracteres)
+2026-11-27 15:17:02 | INFO    | 2010.01.0049460/2025-52   | docs_processo         | Memo DEPROC não encontrado na árvore
+2026-11-27 15:17:14 | INFO    | 2010.01.0049460/2025-52   | memos_sei             | Memo DEPROC criado
+2026-11-27 15:17:18 | INFO    | 2010.01.0049460/2025-52   | memos_sei             | Memo DEPROC inserido no bloco 7697744
+2026-11-27 15:17:22 | INFO    | 2010.01.0049460/2025-52   | tags                  | Marcador adicionado: "v2: 01.10.B - No Bloco DEPROC: Coparticipação"
+2026-11-27 15:17:25 | INFO    | 2010.01.0049460/2025-52   | tags                  | Marcador removido: "v2: 01.08 - Avaliado Uso Rede Própria MANTIS"
+2026-11-27 15:17:27 | INFO    | 2010.01.0049460/2025-52   | docs_processo         | Memo(s) criado(s) na árvore: ['Memorando 3157 (SEI 154733204)']
+2026-11-27 15:17:31 | DEBUG   | 2010.01.0049460/2025-52   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (8 passagem(ns) nesta execução)
+2026-11-27 15:17:31 | INFO    | 2010.01.0049460/2025-52   | __main__              | FIM (0h01m12s) | Próxima ação: Assinar memo DEPROC e encaminhar
+2026-11-27 15:17:34 | INFO    | -                         | __main__              | ------------------------ RESUMO ------------------------
+2026-11-27 15:17:34 | INFO    | -                         | __main__              | Processos: 8 | Sem erro: 7 | Com erro: 1
+2026-11-27 15:17:34 | INFO    | -                         | __main__              |     5 | Assinar memo DEPROC e encaminhar
+2026-11-27 15:17:34 | INFO    | -                         | __main__              |     1 | Assinar memo à APIS (sem memorando para a GEACS) e encaminhar
+2026-11-27 15:17:34 | INFO    | -                         | __main__              |     1 | Assinar memo à APIS (formato do memorando inválido) e encaminhar
+2026-11-27 15:17:34 | INFO    | -                         | __main__              | ERRO  | 2010.01.0052663/2025-95 | ProcessoFechadoNoSetor: Processo fechado no setor sem memorando da APIS para a GEACS: não reaberto
+2026-11-27 15:17:34 | INFO    | -                         | __main__              | Duração total da execução: 0h11m00s
+2026-11-27 15:17:34 | INFO    | -                         | __main__              | ================== FIM DA EXECUÇÃO ==================

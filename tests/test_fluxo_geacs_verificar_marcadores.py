@@ -123,7 +123,7 @@ def _passar(
     monkeypatch.setattr(fluxo, 'listar_marcadores', lambda driver: list(marcadores))
     monkeypatch.setattr(fluxo, 'restaurar_navegador', lambda driver: None)
     monkeypatch.setattr(conferencia_prox_acao, 'tem_incluir_documento', lambda driver: aberto)
-    monkeypatch.setattr(conferencia_prox_acao, 'listar_documentos_arvore', arvore)
+    monkeypatch.setattr(docs_processo, 'listar_arvore_sei', arvore)
     monkeypatch.setattr(conferencia_prox_acao, 'ler_texto_doc', texto)
     monkeypatch.setattr(docs_processo, 'ler_texto_doc', texto)
     monkeypatch.setattr(tags, 'remover_marcador', remover)

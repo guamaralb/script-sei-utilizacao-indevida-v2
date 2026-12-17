@@ -1,0 +1,297 @@
+2026-11-27 15:45:06 | INFO    | -                         | __main__              | ================= INÍCIO DA EXECUÇÃO (TODAS INFOS - RETORNO FINAL À APIS) =================
+2026-11-27 15:45:06 | INFO    | -                         | __main__              | Log: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\logs\2026-11-27_15-45-06_execucao_geacs_todas_infos.log
+2026-11-27 15:45:06 | INFO    | -                         | processos_a_processar | 4 processo(s) lido(s) de processos_a_processar.xlsx, aba geacs_todas_infos
+2026-11-27 15:45:06 | INFO    | -                         | rede_propria          | Carregando planilha de uso da rede própria: beneficiarios_atendidos_rede_propria-2026_09_23.xlsx
+2026-11-27 15:45:07 | INFO    | -                         | rede_propria          | Aba "UI 2025 EX-TITULARES" carregada | 4876 linha(s) | 4876 matrícula(s) única(s) | SIM: 1228 | NÃO: 3648 | resposta inválida: 0
+2026-11-27 15:45:07 | INFO    | -                         | rede_propria          | Aba "UI 2025 EX-DEPENDENTES" carregada | 4366 linha(s) | 4366 matrícula(s) única(s) | SIM: 1124 | NÃO: 3242 | resposta inválida: 0
+2026-11-27 15:45:07 | INFO    | -                         | rede_propria          | Carregando base APIS de beneficiários: planilha_da_galantini_com_listagem_de_todos_beneficiarios.xlsx
+2026-11-27 15:45:07 | INFO    | -                         | rede_propria          | Base APIS, aba "UI 2025 EX-TITULARES" carregada | 4876 linha(s) | 4876 matrícula(s) única(s)
+2026-11-27 15:45:07 | INFO    | -                         | rede_propria          | Base APIS, aba "UI 2025 EX-DEPENDENTES" carregada | 4366 linha(s) | 4366 matrícula(s) única(s)
+2026-11-27 15:45:07 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede própria): utilizacao_MANTIS-rede_propria.xlsx
+2026-11-27 15:45:09 | INFO    | -                         | mantis                | MANTIS, aba "TITULARES" carregada | 17354 linha(s) | 1372 matrícula(s) única(s)
+2026-11-27 15:45:10 | INFO    | -                         | mantis                | MANTIS, aba "DEPENDENTES" carregada | 11204 linha(s) | 1118 matrícula(s) única(s)
+2026-11-27 15:45:10 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede própria) dos dependentes não encontrados na base APIS: utilizacao_MANTIS-rede_propria-dependentes_nao_encontrados.xlsx
+2026-11-27 15:45:11 | INFO    | -                         | mantis                | MANTIS (dependentes não encontrados), aba "DEPENDENTES" carregada | 10497 linha(s) | 1315 matrícula(s) única(s)
+2026-11-27 15:45:11 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede credenciada): utilizacao_MANTIS-rede_credenciada.xlsx
+2026-11-27 15:46:00 | INFO    | -                         | mantis                | MANTIS, aba "TITULARES" carregada | 542357 linha(s) | 4864 matrícula(s) única(s)
+2026-11-27 15:46:33 | INFO    | -                         | mantis                | MANTIS, aba "DEPENDENTES" carregada | 318264 linha(s) | 4308 matrícula(s) única(s)
+2026-11-27 15:46:33 | INFO    | -                         | mantis                | Carregando base do MANTIS (rede credenciada) dos dependentes não encontrados na base APIS: utilizacao_MANTIS-rede_credenciada-dependentes_nao_encontrados.xlsx
+2026-11-27 15:47:04 | INFO    | -                         | mantis                | MANTIS (dependentes não encontrados), aba "DEPENDENTES" carregada | 322450 linha(s) | 5923 matrícula(s) única(s)
+2026-11-27 15:47:05 | INFO    | -                         | sessao_sei            | Iniciando navegador e login no SEI
+2026-11-27 15:47:05 | INFO    | -                         | sei_automacao.navegador | Iniciando Google Chrome...
+2026-11-27 15:47:06 | INFO    | -                         | sei_automacao.navegador | Navegador iniciado. Downloads em: C:\Users\guama\Downloads\SEI
+2026-11-27 15:47:15 | INFO    | -                         | sessao_sei            | Login no SEI efetuado
+2026-11-27 15:47:15 | INFO    | -                         | sessao_sei            | Trocando para a unidade IPSEMG/GEACS - Utilização
+2026-11-27 15:47:15 | INFO    | -                         | sessao_sei            | Unidade do SEI: IPSEMG/GEACS - Utilização
+2026-11-27 15:47:15 | INFO    | 2010.01.0051891/2025-84   | __main__              | INÍCIO [1/4]
+2026-11-27 15:47:17 | INFO    | 2010.01.0051891/2025-84   | __main__              | Marcadores: ['v2: 01 - Tratado pelo Script', 'v2: 01.12 - No Bloco APIS: Todas as Infos']
+2026-11-27 15:47:17 | INFO    | 2010.01.0051891/2025-84   | __main__              | Memo à APIS (todas as informações) no bloco: aguarda assinatura
+2026-11-27 15:47:17 | INFO    | 2010.01.0051891/2025-84   | planilha_controle     | Backup da planilha de controle: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\backup\controle_geral_de_processos_2026-11-27_15-45-06.xlsx
+2026-11-27 15:47:20 | DEBUG   | 2010.01.0051891/2025-84   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (1 passagem(ns) nesta execução)
+2026-11-27 15:47:20 | INFO    | 2010.01.0051891/2025-84   | __main__              | FIM (4.9s) | Próxima ação: Assinar memo à APIS (todas as informações) e encaminhar
+2026-11-27 15:47:20 | INFO    | 2010.01.0058540/2025-11   | __main__              | INÍCIO [2/4]
+2026-11-27 15:47:21 | INFO    | 2010.01.0058540/2025-11   | __main__              | Marcadores: ['v2: 01.02.1 - Mat. N Encontradas Base APIS', 'v2: 01 - Tratado pelo Script', 'v2: 01.10.B.1 - Aguarda DEPROC: Coparticipação']
+2026-11-27 15:47:50 | INFO    | 2010.01.0058540/2025-11   | coparticipacao_deproc | Base DEPROC carregada: 35658 linha(s), 380 processo(s) (copa-MANTIS11281-base_2020-16_11_2026.xlsx, aba Resultado)
+2026-11-27 15:47:50 | INFO    | 2010.01.0058540/2025-11   | __main__              | Base DEPROC: 2020 (gerada em 16/11/2026: copa-MANTIS11281-base_2020-16_11_2026.xlsx)
+2026-11-27 15:47:53 | INFO    | 2010.01.0058540/2025-11   | marcadores_disponiveis | Marcadores cadastrados na unidade: 33
+2026-11-27 15:47:57 | INFO    | 2010.01.0058540/2025-11   | __main__              | Árvore: 24 documento(s)
+2026-11-27 15:47:57 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 307 (SEI 116236791)
+2026-11-27 15:47:58 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 116236791 lido (1432 caracteres)
+2026-11-27 15:47:58 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 307 (SEI 116236791)
+2026-11-27 15:47:58 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 2057 (SEI 149357500)
+2026-11-27 15:47:59 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 149357500 lido (2735 caracteres)
+2026-11-27 15:47:59 | INFO    | 2010.01.0058540/2025-11   | docs_processo         | 2 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2057 (SEI 149357500)']
+2026-11-27 15:47:59 | INFO    | 2010.01.0058540/2025-11   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3692973-5 | Período titular: 01/02/2020 a 12/06/2024 | Dependentes: 4028459; 4028461; 4028465 | Período variável p/ dependentes: não
+2026-11-27 15:47:59 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Procurando memo de resultado da DEPROC em 1 memorando(s) da unidade IPSEMG/DEPROC-Utilização
+2026-11-27 15:47:59 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 508 (SEI 154735024)
+2026-11-27 15:48:00 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 154735024 lido (3050 caracteres)
+2026-11-27 15:48:00 | INFO    | 2010.01.0058540/2025-11   | docs_processo         | Memo de resultado da DEPROC encontrado: Memorando 508 (SEI 154735024)
+2026-11-27 15:48:00 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 3154 (SEI 154732540)
+2026-11-27 15:48:01 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 154732540 lido (2698 caracteres)
+2026-11-27 15:48:01 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Lendo documento Memorando 2459 (SEI 153561283)
+2026-11-27 15:48:12 | DEBUG   | 2010.01.0058540/2025-11   | sei_automacao._internal.telas.arvore | iFrame "ifrConteudoVisualizacao" não recarregou no prazo
+2026-11-27 15:48:12 | DEBUG   | 2010.01.0058540/2025-11   | docs_processo         | Documento 153561283 lido (2698 caracteres)
+2026-11-27 15:48:12 | INFO    | 2010.01.0058540/2025-11   | todas_infos           | Caminho: direto à DEPROC (nenhum memo da GEACS à DISA na rodada)
+2026-11-27 15:48:12 | INFO    | 2010.01.0058540/2025-11   | coparticipacao_deproc | Base DEPROC: 3 linha(s) do processo, 0 com VALOR_BASE_COPA 0 (ignoradas), 0 fora do período | 3 atendimento(s) | Coparticipação R$ 9.75 | Descontado R$ 0.00 | Em aberto R$ 9.75
+2026-11-27 15:48:12 | WARNING | 2010.01.0058540/2025-11   | rede_propria          | Não encontrado(s) na base APIS | dependente(s) 4028459, 4028461, 4028465
+2026-11-27 15:48:12 | WARNING | 2010.01.0058540/2025-11   | todas_infos           | Dependente(s) fora da base APIS e do MANTIS dos dependentes não encontrados: 4028459, 4028461, 4028465. Ignorado(s), como no geacs_inicial
+2026-11-27 15:48:12 | INFO    | 2010.01.0058540/2025-11   | mantis                | MANTIS rede própria | Titular 36929735: USOU (R$ 50.00) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 15:48:12 | INFO    | 2010.01.0058540/2025-11   | mantis                | MANTIS rede credenciada | Titular 36929735: USOU (R$ 150.44) | Dependentes que usaram: - (R$ 0.00)
+2026-11-27 15:48:12 | INFO    | 2010.01.0058540/2025-11   | rede_propria          | Uso da rede própria (base DISA) | Titular 36929735: NÃO USOU | Dependentes que usaram: - | Dependentes que não usaram: -
+2026-11-27 15:48:23 | DEBUG   | 2010.01.0058540/2025-11   | sei_automacao._internal.telas.arvore | iFrame "ifrConteudoVisualizacao" não recarregou no prazo
+2026-11-27 15:48:41 | ERROR   | 2010.01.0058540/2025-11   | __main__              | Erro inesperado durante o processamento
+Traceback (most recent call last):
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\todas_infos.py", line 316, in baixar_pdf
+    url = WebDriverWait(driver, TEMPO_VISUALIZACAO).until(_src_iframe('ifrArvoreHtml', _ultimo_anexo))
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 112, in until
+    value = method(self._driver)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\todas_infos.py", line 288, in src
+    iframes = driver.find_elements(By.ID, id_iframe)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\webdriver.py", line 941, in find_elements
+    return self.execute(Command.FIND_ELEMENTS, {"using": by, "value": value})["value"] or []
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\webdriver.py", line 503, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.WebDriverException: Message: target frame detached
+  (failed to check if window was closed: disconnected: unable to send message to renderer)
+  (Session info: chrome=158.0.8127.37)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff713190f05]
+	(No symbol) [0x7ff713091db0]
+	(No symbol) [0x7ff71346a211]
+	(No symbol) [0x7ff713468238]
+	(No symbol) [0x7ff712f07984]
+	(No symbol) [0x7ff712f19a4d]
+	(No symbol) [0x7ff712f41546]
+	(No symbol) [0x7ff712f4583f]
+	(No symbol) [0x7ff712f2bea1]
+	(No symbol) [0x7ff712f2d1d3]
+	(No symbol) [0x7ff713630f4f]
+	(No symbol) [0x7ff713657678]
+	(No symbol) [0x7ff71364af68]
+	(No symbol) [0x7ff7132ae62e]
+	(No symbol) [0x7ff7130a16f3]
+	(No symbol) [0x7ff71309c304]
+	(No symbol) [0x7ff71309c494]
+	(No symbol) [0x7ff71308509c]
+	(No symbol) [0x7ffa884fdda7]
+	(No symbol) [0x7ffa8a5d9c5c]
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\main_geacs_todas_infos.py", line 211, in _processar_linha
+    processar_todas_infos(driver, registro, bases, bases_mantis, bases_deproc, linha_controle)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\main_geacs_todas_infos.py", line 172, in processar_todas_infos
+    dados_memo, beneficiarios, doc_copart = apurar_todas_infos(driver, registro, dados_ui, texto_memo_copa, bases, bases_mantis, base_deproc)
+                                            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\todas_infos.py", line 453, in apurar_todas_infos
+    divergencias += conferir_pdfs(driver, registro, rc, avaliacao.rede_credenciada, REDE_CREDENCIADA)
+                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\todas_infos.py", line 360, in conferir_pdfs
+    lido = total_do_pdf(baixar_pdf(driver, doc))
+                        ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\todas_infos.py", line 320, in baixar_pdf
+    driver.switch_to.default_content()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\switch_to.py", line 66, in default_content
+    self._driver.execute(Command.SWITCH_TO_FRAME, {"id": None})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\webdriver.py", line 503, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.InvalidSessionIdException: Message: invalid session id: session deleted as the browser has closed the connection
+from disconnected: not connected to DevTools
+  (Session info: chrome=158.0.8127.37); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff713190f05]
+	(No symbol) [0x7ff713091db0]
+	(No symbol) [0x7ff712f13433]
+	(No symbol) [0x7ff712f07d7f]
+	(No symbol) [0x7ff712f19a4d]
+	(No symbol) [0x7ff712f41546]
+	(No symbol) [0x7ff712f4583f]
+	(No symbol) [0x7ff712f2bea1]
+	(No symbol) [0x7ff712f2d1d3]
+	(No symbol) [0x7ff713630f4f]
+	(No symbol) [0x7ff713657678]
+	(No symbol) [0x7ff71364af68]
+	(No symbol) [0x7ff7132ae62e]
+	(No symbol) [0x7ff7130a16f3]
+	(No symbol) [0x7ff71309c304]
+	(No symbol) [0x7ff71309c494]
+	(No symbol) [0x7ff71308509c]
+	(No symbol) [0x7ffa884fdda7]
+	(No symbol) [0x7ffa8a5d9c5c]
+
+2026-11-27 15:48:41 | WARNING | 2010.01.0058540/2025-11   | sessao_sei            | Não foi possível recarregar a página depois do erro
+Traceback (most recent call last):
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\todas_infos.py", line 316, in baixar_pdf
+    url = WebDriverWait(driver, TEMPO_VISUALIZACAO).until(_src_iframe('ifrArvoreHtml', _ultimo_anexo))
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\support\wait.py", line 112, in until
+    value = method(self._driver)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\todas_infos.py", line 288, in src
+    iframes = driver.find_elements(By.ID, id_iframe)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\webdriver.py", line 941, in find_elements
+    return self.execute(Command.FIND_ELEMENTS, {"using": by, "value": value})["value"] or []
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\webdriver.py", line 503, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.WebDriverException: Message: target frame detached
+  (failed to check if window was closed: disconnected: unable to send message to renderer)
+  (Session info: chrome=158.0.8127.37)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff713190f05]
+	(No symbol) [0x7ff713091db0]
+	(No symbol) [0x7ff71346a211]
+	(No symbol) [0x7ff713468238]
+	(No symbol) [0x7ff712f07984]
+	(No symbol) [0x7ff712f19a4d]
+	(No symbol) [0x7ff712f41546]
+	(No symbol) [0x7ff712f4583f]
+	(No symbol) [0x7ff712f2bea1]
+	(No symbol) [0x7ff712f2d1d3]
+	(No symbol) [0x7ff713630f4f]
+	(No symbol) [0x7ff713657678]
+	(No symbol) [0x7ff71364af68]
+	(No symbol) [0x7ff7132ae62e]
+	(No symbol) [0x7ff7130a16f3]
+	(No symbol) [0x7ff71309c304]
+	(No symbol) [0x7ff71309c494]
+	(No symbol) [0x7ff71308509c]
+	(No symbol) [0x7ffa884fdda7]
+	(No symbol) [0x7ffa8a5d9c5c]
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\main_geacs_todas_infos.py", line 211, in _processar_linha
+    processar_todas_infos(driver, registro, bases, bases_mantis, bases_deproc, linha_controle)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\main_geacs_todas_infos.py", line 172, in processar_todas_infos
+    dados_memo, beneficiarios, doc_copart = apurar_todas_infos(driver, registro, dados_ui, texto_memo_copa, bases, bases_mantis, base_deproc)
+                                            ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\todas_infos.py", line 453, in apurar_todas_infos
+    divergencias += conferir_pdfs(driver, registro, rc, avaliacao.rede_credenciada, REDE_CREDENCIADA)
+                    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\todas_infos.py", line 360, in conferir_pdfs
+    lido = total_do_pdf(baixar_pdf(driver, doc))
+                        ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\todas_infos.py", line 320, in baixar_pdf
+    driver.switch_to.default_content()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\switch_to.py", line 66, in default_content
+    self._driver.execute(Command.SWITCH_TO_FRAME, {"id": None})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\webdriver.py", line 503, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.InvalidSessionIdException: Message: invalid session id: session deleted as the browser has closed the connection
+from disconnected: not connected to DevTools
+  (Session info: chrome=158.0.8127.37); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff713190f05]
+	(No symbol) [0x7ff713091db0]
+	(No symbol) [0x7ff712f13433]
+	(No symbol) [0x7ff712f07d7f]
+	(No symbol) [0x7ff712f19a4d]
+	(No symbol) [0x7ff712f41546]
+	(No symbol) [0x7ff712f4583f]
+	(No symbol) [0x7ff712f2bea1]
+	(No symbol) [0x7ff712f2d1d3]
+	(No symbol) [0x7ff713630f4f]
+	(No symbol) [0x7ff713657678]
+	(No symbol) [0x7ff71364af68]
+	(No symbol) [0x7ff7132ae62e]
+	(No symbol) [0x7ff7130a16f3]
+	(No symbol) [0x7ff71309c304]
+	(No symbol) [0x7ff71309c494]
+	(No symbol) [0x7ff71308509c]
+	(No symbol) [0x7ffa884fdda7]
+	(No symbol) [0x7ffa8a5d9c5c]
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\sessao_sei.py", line 37, in restaurar_navegador
+    driver.switch_to.default_content()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\switch_to.py", line 66, in default_content
+    self._driver.execute(Command.SWITCH_TO_FRAME, {"id": None})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\webdriver.py", line 503, in execute
+    self.error_handler.check_response(response)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\selenium\webdriver\remote\errorhandler.py", line 232, in check_response
+    raise exception_class(message, screen, stacktrace)
+selenium.common.exceptions.InvalidSessionIdException: Message: invalid session id; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff713190f05]
+	(No symbol) [0x7ff713091db0]
+	(No symbol) [0x7ff71346a211]
+	(No symbol) [0x7ff712f2bc93]
+	(No symbol) [0x7ff712f3cda2]
+	(No symbol) [0x7ff71346d7b3]
+	(No symbol) [0x7ff712f3b8fc]
+	(No symbol) [0x7ff712efdd6b]
+	(No symbol) [0x7ff712efdf42]
+	(No symbol) [0x7ff712efe165]
+	(No symbol) [0x7ff713630f4f]
+	(No symbol) [0x7ff713657678]
+	(No symbol) [0x7ff71364af68]
+	(No symbol) [0x7ff7132ae62e]
+	(No symbol) [0x7ff7130a16f3]
+	(No symbol) [0x7ff713705073]
+	(No symbol) [0x7ff712efcdc4]
+	(No symbol) [0x7ff7136b16df]
+	(No symbol) [0x7ffa884fdda7]
+	(No symbol) [0x7ffa8a5d9c5c]
+
+2026-11-27 15:48:43 | DEBUG   | 2010.01.0058540/2025-11   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (2 passagem(ns) nesta execução)
+2026-11-27 15:48:43 | WARNING | 2010.01.0058540/2025-11   | __main__              | FIM COM ERRO (0h01m22s) | InvalidSessionIdException: invalid session id: session deleted as the browser has closed the connection
+2026-11-27 15:48:43 | WARNING | 2010.01.0058540/2025-11   | __main__              | Navegador fechado: execução interrompida em 2 de 4 processo(s)
+2026-11-27 15:48:45 | INFO    | -                         | __main__              | ------------------------ RESUMO ------------------------
+2026-11-27 15:48:45 | INFO    | -                         | __main__              | Processos: 2 | Sem erro: 1 | Com erro: 1
+2026-11-27 15:48:45 | INFO    | -                         | __main__              |     1 | Assinar memo à APIS (todas as informações) e encaminhar
+2026-11-27 15:48:45 | INFO    | -                         | __main__              | ERRO  | 2010.01.0058540/2025-11 | InvalidSessionIdException: invalid session id: session deleted as the browser has closed the connection
+2026-11-27 15:48:45 | INFO    | -                         | __main__              | Duração total da execução: 0h03m38s
+2026-11-27 15:48:45 | INFO    | -                         | __main__              | ================== FIM DA EXECUÇÃO ==================

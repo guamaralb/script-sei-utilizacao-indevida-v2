@@ -7,8 +7,9 @@ from datetime import date
 from constantes import DATA_CORTE_PROCESSO_VELHO, UNIDADE_APIS, UNIDADE_GEACS
 from rede_propria import ErroAvaliacao
 from sei_automacao.documento import obter_conteudo_doc
-from sei_automacao.exceptions import DocumentoNaoEncontrado, DocumentoSemConteudo
-from sei_automacao.processo import listar_documentos_arvore, selecionar_doc_arvore
+from sei_automacao.exceptions import DocumentoCancelado, DocumentoNaoEncontrado, DocumentoSemConteudo
+from sei_automacao.processo import listar_documentos_arvore as listar_arvore_sei
+from sei_automacao.processo import selecionar_doc_arvore
 from selenium import webdriver
 from selenium.common.exceptions import ElementClickInterceptedException, NoSuchElementException
 from selenium.webdriver.common.by import By
@@ -52,6 +53,17 @@ def _eh_memorando(doc: dict) -> bool:
 
 def _descrever(doc: dict) -> str:
     return f'{doc["nome_arvore"]} (SEI {doc["numero_sei"]})'
+
+
+def listar_documentos_arvore(driver: webdriver.Remote) -> list[dict]:
+    """Documentos da árvore (``listar_documentos_arvore`` da ``sei_automacao``),
+    **sem os cancelados** (chave ``cancelado``): em todos os fluxos, o
+    documento cancelado é tratado como se não existisse."""
+    docs = listar_arvore_sei(driver)
+    cancelados = [doc for doc in docs if doc.get('cancelado')]
+    if cancelados:
+        logger.info(f'Documento(s) cancelado(s) na árvore, desconsiderado(s): {[_descrever(doc) for doc in cancelados]}')
+    return [doc for doc in docs if not doc.get('cancelado')]
 
 
 def filtrar_docs_geacs(tds_docs: list[dict]) -> list[dict]:
@@ -107,11 +119,40 @@ def _rolar_ate_doc(driver: webdriver.Remote, numero_sei: str) -> None:
         driver.switch_to.default_content()
 
 
+class DocCancelado(DocumentoCancelado):
+    """O documento está cancelado na árvore: o link não é clicável
+    (``DocumentoCancelado`` da ``sei_automacao``, levantado antes do clique).
+    Em todos os fluxos, é tratado como se não existisse. Guarda o item da
+    árvore (``doc``), para o fluxo descartá-lo (``descartar_doc``)."""
+
+    def __init__(self, doc: dict, motivo: str | None = None) -> None:
+        self.doc = doc
+        super().__init__(_descrever(doc), motivo)
+
+
+def descartar_doc(registro, doc: dict) -> None:
+    """Tira o documento (cancelado) da árvore guardada no registro, como se
+    não existisse."""
+    for campo in ('tds_docs', 'docs_rodada', 'docs_geacs', 'memos_geacs'):
+        docs = getattr(registro, campo, None)
+        if docs is not None:
+            setattr(registro, campo, [d for d in docs if d['numero_sei'] != doc['numero_sei']])
+
+
 def selecionar_doc(driver: webdriver.Remote, doc: dict) -> None:
     """Depois de adicionar um marcador ou reabrir o processo, as pastas da
     árvore fecham e o documento some; no fim da árvore, o clique pode ser
     interceptado. Nos dois casos, relê a árvore (reabre as pastas), centraliza
-    o documento e tenta mais uma vez."""
+    o documento e tenta mais uma vez. Documento cancelado (não clicável):
+    ``DocCancelado``, sem nova tentativa."""
+    try:
+        _selecionar_com_nova_tentativa(driver, doc)
+    except DocumentoCancelado as e:
+        logger.info(f'Documento cancelado na árvore (não clicável): {_descrever(doc)}; tratado como inexistente')
+        raise DocCancelado(doc, e.motivo) from e
+
+
+def _selecionar_com_nova_tentativa(driver: webdriver.Remote, doc: dict) -> None:
     try:
         selecionar_doc_arvore(driver, numero_sei=doc['numero_sei'])
     except Exception as e:
@@ -124,11 +165,22 @@ def selecionar_doc(driver: webdriver.Remote, doc: dict) -> None:
 
 
 def ler_texto_doc(driver: webdriver.Remote, doc: dict) -> str:
-    """Texto do documento. Documento sem conteúdo para exibir (ex.: cancelado)
-    é lido como texto vazio."""
+    """Texto do documento. Documento cancelado (não clicável) ou sem conteúdo
+    para exibir é lido como texto vazio: não casa com nenhum assunto ou
+    trecho, como se não existisse."""
+    texto = ler_texto_se_existe(driver, doc)
+    return '' if texto is None else texto
+
+
+def ler_texto_se_existe(driver: webdriver.Remote, doc: dict) -> str | None:
+    """Texto do documento; None se ele está cancelado na árvore (não
+    clicável, tratado como inexistente). Sem conteúdo para exibir: texto
+    vazio."""
     logger.debug(f'Lendo documento {_descrever(doc)}')
     try:
         selecionar_doc(driver, doc)
+    except DocCancelado:
+        return None
     except DocumentoSemConteudo:
         logger.debug(f'Documento {doc["numero_sei"]} sem conteúdo (cancelado?): lido como vazio')
         return ''

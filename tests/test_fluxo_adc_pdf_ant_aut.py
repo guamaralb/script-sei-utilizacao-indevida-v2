@@ -16,6 +16,7 @@ from openpyxl import load_workbook
 from planilhas_adc_pdf_ant_aut import ANEXO, DEPENDENTES, TITULAR, encontrar_planilhas, ler_planilha, nome_pdf, tipo_da_planilha
 from rede_propria import ErroAvaliacao
 from Registro import ProxAcao, RegistroAdcPdfAnt, registrar_erro
+from sei_automacao.exceptions import DocumentoCancelado
 from selenium.common.exceptions import InvalidSessionIdException, StaleElementReferenceException, TimeoutException
 from tags import (
     TAG_AGUARDA_FLUXO_NORMAL,
@@ -56,8 +57,12 @@ class DownloadFalso:
         self.planilhas: dict[str, list[dict]] = {}
         self.abertas: list[str] = []
         self.pdfs: list[dict] = []
+        # Canceladas na árvore: o link não é clicável (nada é baixado)
+        self.canceladas: set[str] = set()
 
     def selecionar(self, driver, numero_sei):
+        if numero_sei in self.canceladas:
+            raise DocumentoCancelado(f'Planilha ({numero_sei})', 'motivo')
         self.abertas.append(numero_sei)
         gravar(self.pasta / 'Utilizacao_3542985 (1).xlsx', self.planilhas[numero_sei])
 
@@ -88,12 +93,10 @@ def alt(sei, monkeypatch, tmp_path):
     monkeypatch.setattr(planilhas_adc_pdf_ant_aut, 'TIMEOUT_DOWNLOAD', 0.1)
     monkeypatch.setattr(planilhas_adc_pdf_ant_aut, '_ESPERA_NOVA_TENTATIVA', 0)
     monkeypatch.setattr(processo_fechado, '_ESPERA_REABERTURA', 0)
-    monkeypatch.setattr(planilhas_adc_pdf_ant_aut, 'listar_documentos_arvore', lambda driver: [dict(doc) for doc in sei.docs])
     monkeypatch.setattr(planilhas_adc_pdf_ant_aut, 'selecionar_doc_arvore', falso.selecionar)
     monkeypatch.setattr(planilhas_adc_pdf_ant_aut, 'tem_incluir_documento', lambda driver: True)
     monkeypatch.setattr(planilhas_adc_pdf_ant_aut, 'transformar_xls_em_pdf', falso.transformar)
     monkeypatch.setattr(main_geacs_adc_pdf_ant_aut, 'acessar_processo', lambda driver, num: None)
-    monkeypatch.setattr(main_geacs_adc_pdf_ant_aut, 'listar_documentos_arvore', lambda driver: [dict(doc) for doc in sei.docs])
     monkeypatch.setattr(main_geacs_adc_pdf_ant_aut, 'listar_marcadores', lambda driver: list(sei.tags))
     monkeypatch.setattr(main_geacs_adc_pdf_ant_aut, 'garantir_marcadores_no_sei', lambda driver, lista: None)
     return falso
@@ -474,6 +477,37 @@ def test_processo_sem_planilha_nao_recebe_marcador(sei, alt):
     assert sei.tags == []
 
 
+@pytest.mark.parametrize('nome', [f'Planilha Utilização Titular - {MATRICULA}', 'Anexo RELAÇÃO ATENDIMENTO'])
+def test_planilha_cancelada_e_tratada_como_inexistente(sei, alt, nome):
+    # Cancelada na árvore (não clicável): sem esperar o download e sem PDF;
+    # as outras seguem
+    cancelada = planilha(sei, alt, nome, [BASE])
+    alt.canceladas.add(cancelada)
+    dep = planilha(sei, alt, f'Planilha Utilização Dependentes - {MATRICULA}', [{**BASE, **DEPENDENTE}])
+
+    registro = passar()
+
+    assert registro.erro is None
+    assert alt.abertas == [dep]
+    assert sei.nomes[-1] == f'PDF Utilização Dep. - {MATRICULA} - SEI {dep}'
+    assert [pdf['tipo'] for pdf in alt.pdfs] == ['Dependente(s)']
+    assert registro.planilhas_sei == [dep]
+    assert registro.prox_acao == ProxAcao.ADC_PDF_ANT_AUT_AGUARDA_FLUXO_NORMAL
+
+
+def test_so_planilhas_canceladas_como_processo_sem_planilha(sei, alt):
+    alt.canceladas.add(planilha(sei, alt, f'Planilha Utilização Titular - {MATRICULA}', [BASE]))
+    alt.canceladas.add(planilha(sei, alt, 'Anexo RELAÇÃO ATENDIMENTO', [BASE]))
+
+    registro = passar()
+
+    assert registro.erro is None
+    assert alt.pdfs == []
+    assert registro.planilhas_sei == []
+    assert registro.prox_acao == ProxAcao.ADC_PDF_ANT_AUT_SEM_PLANILHAS
+    assert sei.tags == []
+
+
 def test_download_que_nao_chega_e_erro(sei, alt, monkeypatch):
     planilha(sei, alt, 'Anexo RELAÇÃO ATENDIMENTO', [BASE])
     monkeypatch.setattr(planilhas_adc_pdf_ant_aut, 'selecionar_doc_arvore', lambda driver, numero_sei: None)
@@ -807,3 +841,26 @@ def test_planilha_invalida(tmp_path, linhas, mensagem):
 def test_formato_diferente_de_xlsx(tmp_path):
     with pytest.raises(ErroAvaliacao, match='xlsx'):
         ler_planilha(tmp_path / 'a.pdf', TITULAR)
+
+
+def test_planilha_cancelada_na_listagem_e_desconsiderada(sei, alt):
+    sei.cancelar(planilha(sei, alt, f'Planilha Utilização Titular - {MATRICULA}', [BASE]))
+
+    registro = passar()
+
+    assert registro.prox_acao == ProxAcao.ADC_PDF_ANT_AUT_SEM_PLANILHAS
+    assert alt.abertas == []
+    assert sei.tags == []
+
+
+def test_pdf_cancelado_na_listagem_nao_conta_como_ja_inserido(sei, alt):
+    tit = planilha(sei, alt, f'Planilha Utilização Titular - {MATRICULA}', [BASE])
+    passar()
+    sei.cancelar(sei.numero_sei('PDF Utilização Tit.'))
+
+    registro = passar()
+
+    assert registro.erro is None
+    assert alt.abertas == [tit, tit]
+    assert registro.pdfs_na_arvore == []
+    assert len(registro.pdfs_incluidos) == 1

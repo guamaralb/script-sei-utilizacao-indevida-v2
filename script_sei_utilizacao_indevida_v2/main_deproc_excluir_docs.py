@@ -23,7 +23,7 @@ import time
 from datetime import datetime
 
 from constantes import DIR_CONTROLE, DIR_INPUTS, DIR_LOG, UNIDADE_DEPROC
-from docs_processo import filtrar_memos_unidade, ler_texto_doc, selecionar_doc
+from docs_processo import DocCancelado, filtrar_memos_unidade, ler_texto_se_existe, listar_documentos_arvore, selecionar_doc
 from log_config import (
     configurar_logging,
     contexto_processo,
@@ -39,7 +39,7 @@ from Registro import RegistroDeprocExcluirDocs, registrar_erro, registrar_sem_ac
 from relatorios_mantis import TIPO_DOC
 from sei_automacao.documento import excluir_doc
 from sei_automacao.exceptions import UnidadeSemAcessoException
-from sei_automacao.processo import acessar_processo, listar_documentos_arvore, listar_marcadores
+from sei_automacao.processo import acessar_processo, listar_marcadores
 from selenium import webdriver
 from selenium.common.exceptions import InvalidSessionIdException, NoSuchWindowException
 from sessao_sei import abrir_sei, restaurar_navegador, sessao_encerrada
@@ -119,7 +119,7 @@ def _separar_docs_gerados(driver: webdriver.Remote, registro: RegistroDeprocExcl
             continue
         if doc['numero_sei'] in memos:
             try:
-                texto = ler_texto_doc(driver, doc)
+                texto = ler_texto_se_existe(driver, doc)
             except _SESSAO_ENCERRADA:
                 raise
             except Exception:
@@ -127,11 +127,25 @@ def _separar_docs_gerados(driver: webdriver.Remote, registro: RegistroDeprocExcl
                 registro.docs_nao_excluidos.append(doc['numero_sei'])
                 restaurar_navegador(driver)
                 continue
+            if texto is None:
+                _tratar_como_inexistente(registro, doc)
+                continue
             if eh_memo_gerado(texto):
                 gerados.append(doc)
                 continue
         registro.docs_mantidos.append(doc['numero_sei'])
     return gerados
+
+
+def _tratar_como_inexistente(registro: RegistroDeprocExcluirDocs, doc: dict) -> None:
+    """Documento cancelado na árvore (não clicável): como se não existisse,
+    nem excluído, nem mantido, nem não excluído."""
+    numero = doc['numero_sei']
+    registro.docs_cancelados.append(numero)
+    for lista in (registro.docs_deproc, registro.docs_gerados):
+        if numero in lista:
+            lista.remove(numero)
+    logger.info(f'Documento cancelado na árvore, tratado como inexistente: {_descrever(doc)}')
 
 
 def _docs_gerados_restantes(driver: webdriver.Remote, registro: RegistroDeprocExcluirDocs) -> list[str]:
@@ -184,6 +198,9 @@ def excluir_docs_deproc(driver: webdriver.Remote, registro: RegistroDeprocExclui
             excluir_doc(driver)
         except _SESSAO_ENCERRADA:
             raise
+        except DocCancelado:
+            _tratar_como_inexistente(registro, doc)
+            continue
         except Exception:
             logger.warning(f'Documento não excluído: {_descrever(doc)} (assinado, já enviado ou sem permissão?)', exc_info=True)
             registro.docs_nao_excluidos.append(doc['numero_sei'])
@@ -192,7 +209,7 @@ def excluir_docs_deproc(driver: webdriver.Remote, registro: RegistroDeprocExclui
         registro.docs_excluidos.append(doc['numero_sei'])
         logger.info(f'Documento excluído: {_descrever(doc)}')
 
-    if docs:
+    if registro.docs_gerados:
         for numero in _docs_gerados_restantes(driver, registro):
             if numero in registro.docs_excluidos:
                 # A exclusão não deu erro, mas o documento continua na árvore
