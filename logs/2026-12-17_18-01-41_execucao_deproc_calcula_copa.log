@@ -1,0 +1,182 @@
+2026-12-17 18:01:41 | INFO    | -                         | __main__              | ================= INÍCIO DA EXECUÇÃO (DEPROC - COPARTICIPAÇÃO) =================
+2026-12-17 18:01:41 | INFO    | -                         | __main__              | Log: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\logs\2026-12-17_18-01-41_execucao_deproc_calcula_copa.log
+2026-12-17 18:01:41 | INFO    | -                         | __main__              | Bases DEPROC na pasta: copa-MANTIS11281-base_2021-23_11_2026.xlsx, copa-MANTIS11281-base_2020-24_11_2026.xlsx, copa-MANTIS11281-base_2020-16_11_2026.xlsx, copa-MANTIS11281-base_2019-24_11_2026.xlsx, copa-MANTIS11281-base_2019-06_11_2026.xlsx
+2026-12-17 18:01:41 | INFO    | -                         | processos_a_processar | 8 processo(s) lido(s) de processos_a_processar.xlsx, aba deproc_calcula_copa
+2026-12-17 18:01:42 | INFO    | -                         | sessao_sei            | Iniciando navegador e login no SEI
+2026-12-17 18:01:42 | INFO    | -                         | sei_automacao.navegador | Iniciando Google Chrome...
+2026-12-17 18:01:43 | INFO    | -                         | sei_automacao.navegador | Navegador iniciado. Downloads em: C:\Users\guama\Downloads\SEI
+2026-12-17 18:01:50 | INFO    | -                         | sessao_sei            | Login no SEI efetuado
+2026-12-17 18:01:50 | INFO    | -                         | sessao_sei            | Trocando para a unidade IPSEMG/DEPROC-Utilização
+2026-12-17 18:01:50 | INFO    | -                         | sessao_sei            | Unidade do SEI: IPSEMG/DEPROC-Utilização
+2026-12-17 18:01:50 | INFO    | 2010.01.0063092/2025-06   | __main__              | INÍCIO [1/8]
+2026-12-17 18:01:52 | INFO    | 2010.01.0063092/2025-06   | coparticipacao_deproc | Base DEPROC carregada: 10231 linha(s), 142 processo(s) (copa-MANTIS11281-base_2021-23_11_2026.xlsx, aba Resultado)
+2026-12-17 18:01:53 | INFO    | 2010.01.0063092/2025-06   | coparticipacao_deproc | Base DEPROC carregada: 4395 linha(s), 28 processo(s) (copa-MANTIS11281-base_2020-24_11_2026.xlsx, aba Resultado)
+2026-12-17 18:02:05 | INFO    | 2010.01.0063092/2025-06   | coparticipacao_deproc | Base DEPROC carregada: 35658 linha(s), 380 processo(s) (copa-MANTIS11281-base_2020-16_11_2026.xlsx, aba Resultado)
+2026-12-17 18:02:05 | INFO    | 2010.01.0063092/2025-06   | coparticipacao_deproc | Base DEPROC carregada: 311 linha(s), 5 processo(s) (copa-MANTIS11281-base_2019-24_11_2026.xlsx, aba Resultado)
+2026-12-17 18:02:08 | INFO    | 2010.01.0063092/2025-06   | coparticipacao_deproc | Base DEPROC carregada: 20498 linha(s), 195 processo(s) (copa-MANTIS11281-base_2019-06_11_2026.xlsx, aba Resultado)
+2026-12-17 18:02:08 | INFO    | 2010.01.0063092/2025-06   | planilha_controle     | Backup da planilha de controle: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\backup\controle_geral_de_processos_2026-12-17_18-01-41.xlsx
+2026-12-17 18:02:10 | DEBUG   | 2010.01.0063092/2025-06   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (1 passagem(ns) nesta execução)
+2026-12-17 18:02:10 | WARNING | 2010.01.0063092/2025-06   | __main__              | FIM COM ERRO (19.9s) | BaseDeprocNaoEncontrada: Processo sem a base DEPROC na planilha de controle e fora de todas as bases DEPROC da pasta (coluna SEI): copa-MANTIS11281-base_2021-23_11_2026.xlsx, copa-MANTIS11281-base_2020-24_11_2026.xlsx, copa-MANTIS11281-base_2020-16_11_2026.xlsx, copa-MANTIS11281-base_2019-24_11_2026.xlsx, copa-MANTIS11281-base_2019-06_11_2026.xlsx
+2026-12-17 18:02:10 | INFO    | 2010.01.0059554/2025-84   | __main__              | INÍCIO [2/8]
+2026-12-17 18:02:10 | INFO    | 2010.01.0059554/2025-84   | __main__              | Base DEPROC encontrada pela pesquisa nas bases da pasta: 2020 (gerada em 16/11/2026: copa-MANTIS11281-base_2020-16_11_2026.xlsx)
+2026-12-17 18:02:11 | INFO    | 2010.01.0059554/2025-84   | __main__              | Marcadores: nenhum
+2026-12-17 18:02:13 | INFO    | 2010.01.0059554/2025-84   | marcadores_disponiveis | Marcadores cadastrados na unidade: 6
+2026-12-17 18:02:15 | INFO    | 2010.01.0059554/2025-84   | __main__              | Árvore: 22 documento(s)
+2026-12-17 18:02:15 | DEBUG   | 2010.01.0059554/2025-84   | docs_processo         | Lendo documento Memorando 358 (SEI 116433181)
+2026-12-17 18:02:16 | DEBUG   | 2010.01.0059554/2025-84   | docs_processo         | Documento 116433181 lido (1443 caracteres)
+2026-12-17 18:02:16 | DEBUG   | 2010.01.0059554/2025-84   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 358 (SEI 116433181)
+2026-12-17 18:02:16 | DEBUG   | 2010.01.0059554/2025-84   | docs_processo         | Lendo documento Memorando 1766 (SEI 147921435)
+2026-12-17 18:02:17 | DEBUG   | 2010.01.0059554/2025-84   | docs_processo         | Documento 147921435 lido (2754 caracteres)
+2026-12-17 18:02:17 | INFO    | 2010.01.0059554/2025-84   | docs_processo         | 2 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 1766 (SEI 147921435)']
+2026-12-17 18:02:17 | INFO    | 2010.01.0059554/2025-84   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 1387056-4 | Período titular: 01/02/2020 a 12/06/2024 | Dependentes: 3107324; 3107325; 3107326; 3120955 | Período variável p/ dependentes: não
+2026-12-17 18:02:17 | DEBUG   | 2010.01.0059554/2025-84   | docs_processo         | Procurando memo DEPROC (da GEACS) em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-12-17 18:02:17 | DEBUG   | 2010.01.0059554/2025-84   | docs_processo         | Lendo documento Memorando 2450 (SEI 153559036)
+2026-12-17 18:02:18 | DEBUG   | 2010.01.0059554/2025-84   | docs_processo         | Documento 153559036 lido (2563 caracteres)
+2026-12-17 18:02:18 | INFO    | 2010.01.0059554/2025-84   | docs_processo         | Memo DEPROC (da GEACS) encontrado: Memorando 2450 (SEI 153559036)
+2026-12-17 18:02:18 | INFO    | 2010.01.0059554/2025-84   | __main__              | Memo DEPROC da GEACS assinado: 153559036
+2026-12-17 18:02:18 | ERROR   | 2010.01.0059554/2025-84   | __main__              | Erro inesperado durante o processamento
+Traceback (most recent call last):
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'MATRICULA_BENEFICIARIO'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\main_deproc_calcula_copa.py", line 274, in _processar_linha
+    processar_deproc(driver, registro, base, base_deproc)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\main_deproc_calcula_copa.py", line 221, in processar_deproc
+    resultado = apurar_coparticipacao(base, registro.num_processo, dados)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\coparticipacao_deproc.py", line 333, in apurar_coparticipacao
+    atendimentos = montar_atendimentos(no_periodo)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\coparticipacao_deproc.py", line 231, in montar_atendimentos
+    COL_MATRICULA: linhas['MATRICULA_BENEFICIARIO'].to_numpy(),
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\pandas\core\frame.py", line 4113, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\pandas\core\indexes\base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: 'MATRICULA_BENEFICIARIO'
+2026-12-17 18:02:20 | DEBUG   | 2010.01.0059554/2025-84   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (2 passagem(ns) nesta execução)
+2026-12-17 18:02:20 | WARNING | 2010.01.0059554/2025-84   | __main__              | FIM COM ERRO (9.8s) | KeyError: 'MATRICULA_BENEFICIARIO'
+2026-12-17 18:02:20 | INFO    | 2010.01.0061193/2025-63   | __main__              | INÍCIO [3/8]
+2026-12-17 18:02:22 | DEBUG   | 2010.01.0061193/2025-63   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (3 passagem(ns) nesta execução)
+2026-12-17 18:02:22 | WARNING | 2010.01.0061193/2025-63   | __main__              | FIM COM ERRO (1.9s) | BaseDeprocNaoEncontrada: Processo sem a base DEPROC na planilha de controle e fora de todas as bases DEPROC da pasta (coluna SEI): copa-MANTIS11281-base_2021-23_11_2026.xlsx, copa-MANTIS11281-base_2020-24_11_2026.xlsx, copa-MANTIS11281-base_2020-16_11_2026.xlsx, copa-MANTIS11281-base_2019-24_11_2026.xlsx, copa-MANTIS11281-base_2019-06_11_2026.xlsx
+2026-12-17 18:02:22 | INFO    | 2010.01.0063125/2025-85   | __main__              | INÍCIO [4/8]
+2026-12-17 18:02:22 | INFO    | 2010.01.0063125/2025-85   | __main__              | Base DEPROC encontrada pela pesquisa nas bases da pasta: 2020 (gerada em 16/11/2026: copa-MANTIS11281-base_2020-16_11_2026.xlsx)
+2026-12-17 18:02:23 | INFO    | 2010.01.0063125/2025-85   | __main__              | Marcadores: nenhum
+2026-12-17 18:02:24 | INFO    | 2010.01.0063125/2025-85   | __main__              | Árvore: 16 documento(s)
+2026-12-17 18:02:24 | DEBUG   | 2010.01.0063125/2025-85   | docs_processo         | Lendo documento Memorando 538 (SEI 117109659)
+2026-12-17 18:02:25 | DEBUG   | 2010.01.0063125/2025-85   | docs_processo         | Documento 117109659 lido (1377 caracteres)
+2026-12-17 18:02:25 | DEBUG   | 2010.01.0063125/2025-85   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 538 (SEI 117109659)
+2026-12-17 18:02:25 | DEBUG   | 2010.01.0063125/2025-85   | docs_processo         | Lendo documento Memorando 2166 (SEI 149790801)
+2026-12-17 18:02:26 | DEBUG   | 2010.01.0063125/2025-85   | docs_processo         | Documento 149790801 lido (2597 caracteres)
+2026-12-17 18:02:26 | INFO    | 2010.01.0063125/2025-85   | docs_processo         | 2 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2166 (SEI 149790801)']
+2026-12-17 18:02:26 | INFO    | 2010.01.0063125/2025-85   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 3838661-5 | Período titular: 01/02/2020 a 12/06/2024 | Dependentes: - | Período variável p/ dependentes: não
+2026-12-17 18:02:26 | DEBUG   | 2010.01.0063125/2025-85   | docs_processo         | Procurando memo DEPROC (da GEACS) em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-12-17 18:02:26 | DEBUG   | 2010.01.0063125/2025-85   | docs_processo         | Lendo documento Memorando 2334 (SEI 153345624)
+2026-12-17 18:02:27 | DEBUG   | 2010.01.0063125/2025-85   | docs_processo         | Documento 153345624 lido (2446 caracteres)
+2026-12-17 18:02:27 | INFO    | 2010.01.0063125/2025-85   | docs_processo         | Memo DEPROC (da GEACS) encontrado: Memorando 2334 (SEI 153345624)
+2026-12-17 18:02:27 | INFO    | 2010.01.0063125/2025-85   | __main__              | Memo DEPROC da GEACS assinado: 153345624
+2026-12-17 18:02:27 | ERROR   | 2010.01.0063125/2025-85   | __main__              | Erro inesperado durante o processamento
+Traceback (most recent call last):
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'MATRICULA_BENEFICIARIO'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\main_deproc_calcula_copa.py", line 274, in _processar_linha
+    processar_deproc(driver, registro, base, base_deproc)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\main_deproc_calcula_copa.py", line 221, in processar_deproc
+    resultado = apurar_coparticipacao(base, registro.num_processo, dados)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\coparticipacao_deproc.py", line 333, in apurar_coparticipacao
+    atendimentos = montar_atendimentos(no_periodo)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\script_sei_utilizacao_indevida_v2\coparticipacao_deproc.py", line 231, in montar_atendimentos
+    COL_MATRICULA: linhas['MATRICULA_BENEFICIARIO'].to_numpy(),
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\pandas\core\frame.py", line 4113, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\.venv\Lib\site-packages\pandas\core\indexes\base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: 'MATRICULA_BENEFICIARIO'
+2026-12-17 18:02:29 | DEBUG   | 2010.01.0063125/2025-85   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (4 passagem(ns) nesta execução)
+2026-12-17 18:02:29 | WARNING | 2010.01.0063125/2025-85   | __main__              | FIM COM ERRO (7.4s) | KeyError: 'MATRICULA_BENEFICIARIO'
+2026-12-17 18:02:29 | INFO    | 2010.01.0065528/2025-97   | __main__              | INÍCIO [5/8]
+2026-12-17 18:02:29 | INFO    | 2010.01.0065528/2025-97   | __main__              | Base DEPROC encontrada pela pesquisa nas bases da pasta: 2020 (gerada em 16/11/2026: copa-MANTIS11281-base_2020-16_11_2026.xlsx)
+2026-12-17 18:02:30 | INFO    | 2010.01.0065528/2025-97   | __main__              | Marcadores: nenhum
+2026-12-17 18:02:32 | INFO    | 2010.01.0065528/2025-97   | __main__              | Árvore: 18 documento(s)
+2026-12-17 18:02:32 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Lendo documento Memorando 653 (SEI 117540462)
+2026-12-17 18:02:32 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Documento 117540462 lido (1456 caracteres)
+2026-12-17 18:02:32 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 653 (SEI 117540462)
+2026-12-17 18:02:32 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Lendo documento Memorando 789 (SEI 144003106)
+2026-12-17 18:02:33 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Documento 144003106 lido (3049 caracteres)
+2026-12-17 18:02:33 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Lendo documento Memorando 1233 (SEI 145583947)
+2026-12-17 18:02:34 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Documento 145583947 lido (2089 caracteres)
+2026-12-17 18:02:34 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Lendo documento Memorando 2261 (SEI 150021961)
+2026-12-17 18:02:34 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Documento 150021961 lido (2728 caracteres)
+2026-12-17 18:02:34 | INFO    | 2010.01.0065528/2025-97   | docs_processo         | 4 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 789 (SEI 144003106)', 'Memorando 1233 (SEI 145583947)', 'Memorando 2261 (SEI 150021961)']
+2026-12-17 18:02:34 | INFO    | 2010.01.0065528/2025-97   | processar_novo        | 3 memorandos da APIS destinados à GEACS: usado o último (150021961)
+2026-12-17 18:02:34 | INFO    | 2010.01.0065528/2025-97   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 2422718-8 | Período titular: 01/12/2020 a 12/06/2024 | Dependentes: - | Período variável p/ dependentes: não
+2026-12-17 18:02:34 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Procurando memo DEPROC (da GEACS) em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-12-17 18:02:34 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Lendo documento Memorando 2347 (SEI 153348585)
+2026-12-17 18:02:35 | DEBUG   | 2010.01.0065528/2025-97   | docs_processo         | Documento 153348585 lido (2448 caracteres)
+2026-12-17 18:02:35 | INFO    | 2010.01.0065528/2025-97   | docs_processo         | Memo DEPROC (da GEACS) encontrado: Memorando 2347 (SEI 153348585)
+2026-12-17 18:02:35 | INFO    | 2010.01.0065528/2025-97   | __main__              | Memo DEPROC da GEACS assinado: 153348585
+2026-12-17 18:02:37 | DEBUG   | 2010.01.0065528/2025-97   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (5 passagem(ns) nesta execução)
+2026-12-17 18:02:37 | WARNING | 2010.01.0065528/2025-97   | __main__              | FIM COM ERRO (7.6s) | MatriculasDivergentes: Matrícula(s) da base DEPROC fora do memo da APIS: 30821461 (dependente), 30821487 (dependente), 30821517 (dependente), 30821541 (dependente)
+2026-12-17 18:02:37 | INFO    | 2010.01.0051895/2025-73   | __main__              | INÍCIO [6/8]
+2026-12-17 18:02:39 | DEBUG   | 2010.01.0051895/2025-73   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (6 passagem(ns) nesta execução)
+2026-12-17 18:02:39 | WARNING | 2010.01.0051895/2025-73   | __main__              | FIM COM ERRO (2.0s) | BaseDeprocNaoEncontrada: Processo sem a base DEPROC na planilha de controle e fora de todas as bases DEPROC da pasta (coluna SEI): copa-MANTIS11281-base_2021-23_11_2026.xlsx, copa-MANTIS11281-base_2020-24_11_2026.xlsx, copa-MANTIS11281-base_2020-16_11_2026.xlsx, copa-MANTIS11281-base_2019-24_11_2026.xlsx, copa-MANTIS11281-base_2019-06_11_2026.xlsx
+2026-12-17 18:02:39 | INFO    | 2010.01.0051981/2025-79   | __main__              | INÍCIO [7/8]
+2026-12-17 18:02:41 | DEBUG   | 2010.01.0051981/2025-79   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (7 passagem(ns) nesta execução)
+2026-12-17 18:02:41 | WARNING | 2010.01.0051981/2025-79   | __main__              | FIM COM ERRO (1.9s) | BaseDeprocNaoEncontrada: Processo sem a base DEPROC na planilha de controle e fora de todas as bases DEPROC da pasta (coluna SEI): copa-MANTIS11281-base_2021-23_11_2026.xlsx, copa-MANTIS11281-base_2020-24_11_2026.xlsx, copa-MANTIS11281-base_2020-16_11_2026.xlsx, copa-MANTIS11281-base_2019-24_11_2026.xlsx, copa-MANTIS11281-base_2019-06_11_2026.xlsx
+2026-12-17 18:02:41 | INFO    | 2010.01.0103785/2024-17   | __main__              | INÍCIO [8/8]
+2026-12-17 18:02:41 | INFO    | 2010.01.0103785/2024-17   | __main__              | Base DEPROC da planilha de controle: 2020 (gerada em 24/11/2026: copa-MANTIS11281-base_2020-24_11_2026.xlsx)
+2026-12-17 18:02:42 | INFO    | 2010.01.0103785/2024-17   | __main__              | Marcadores: nenhum
+2026-12-17 18:02:43 | INFO    | 2010.01.0103785/2024-17   | __main__              | Árvore: 18 documento(s)
+2026-12-17 18:02:43 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Lendo documento Memorando 51 (SEI 104426440)
+2026-12-17 18:02:43 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Documento 104426440 lido (1363 caracteres)
+2026-12-17 18:02:43 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 51 (SEI 104426440)
+2026-12-17 18:02:43 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Lendo documento Memorando 2461 (SEI 125554965)
+2026-12-17 18:02:44 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Documento 125554965 lido (1647 caracteres)
+2026-12-17 18:02:44 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 2461 (SEI 125554965)
+2026-12-17 18:02:44 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Lendo documento Memorando 2630 (SEI 152036340)
+2026-12-17 18:02:45 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Documento 152036340 lido (2565 caracteres)
+2026-12-17 18:02:45 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Memorando da APIS não destinado à GEACS: Memorando 2630 (SEI 152036340)
+2026-12-17 18:02:45 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Lendo documento Memorando 2832 (SEI 152937801)
+2026-12-17 18:02:46 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Documento 152937801 lido (3050 caracteres)
+2026-12-17 18:02:46 | INFO    | 2010.01.0103785/2024-17   | docs_processo         | 4 memorando(s) da APIS na árvore; destinado(s) à GEACS: ['Memorando 2832 (SEI 152937801)']
+2026-12-17 18:02:46 | INFO    | 2010.01.0103785/2024-17   | processar_novo        | Instruções da APIS extraídas (modelo novo_novo) | Titular: 1292286 / 2 | Período titular: 01/10/2019 a 31/12/2019 e 01/02/2020 a 12/06/2024. | Dependentes: - | Período variável p/ dependentes: não
+2026-12-17 18:02:46 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Procurando memo DEPROC (da GEACS) em 1 memorando(s) da unidade IPSEMG/GEACS - Utilização
+2026-12-17 18:02:46 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Lendo documento Memorando 2559 (SEI 153801604)
+2026-12-17 18:02:46 | DEBUG   | 2010.01.0103785/2024-17   | docs_processo         | Documento 153801604 lido (2519 caracteres)
+2026-12-17 18:02:46 | INFO    | 2010.01.0103785/2024-17   | docs_processo         | Memo DEPROC (da GEACS) encontrado: Memorando 2559 (SEI 153801604)
+2026-12-17 18:02:46 | INFO    | 2010.01.0103785/2024-17   | __main__              | Memo DEPROC da GEACS assinado: 153801604
+2026-12-17 18:02:48 | DEBUG   | 2010.01.0103785/2024-17   | planilha_controle     | Planilha de controle geral salva: C:\Users\guama\REPOSITORIOS\GEACS\script-sei-utilizacao-indevida-v2\dados\controle\controle_geral_de_processos.xlsx (8 passagem(ns) nesta execução)
+2026-12-17 18:02:48 | WARNING | 2010.01.0103785/2024-17   | __main__              | FIM COM ERRO (7.4s) | MatriculasDivergentes: Matrícula(s) da base DEPROC fora do memo da APIS: 22278702 (dependente), 25715577 (dependente)
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | ------------------------ RESUMO ------------------------
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | Processos: 8 | Sem erro: 0 | Com erro: 8
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | ERRO  | 2010.01.0063092/2025-06 | BaseDeprocNaoEncontrada: Processo sem a base DEPROC na planilha de controle e fora de todas as bases DEPROC da pasta (coluna SEI): copa-MANTIS11281-base_2021-23_11_2026.xlsx, copa-MANTIS11281-base_2020-24_11_2026.xlsx, copa-MANTIS11281-base_2020-16_11_2026.xlsx, copa-MANTIS11281-base_2019-24_11_2026.xlsx, copa-MANTIS11281-base_2019-06_11_2026.xlsx
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | ERRO  | 2010.01.0059554/2025-84 | KeyError: 'MATRICULA_BENEFICIARIO'
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | ERRO  | 2010.01.0061193/2025-63 | BaseDeprocNaoEncontrada: Processo sem a base DEPROC na planilha de controle e fora de todas as bases DEPROC da pasta (coluna SEI): copa-MANTIS11281-base_2021-23_11_2026.xlsx, copa-MANTIS11281-base_2020-24_11_2026.xlsx, copa-MANTIS11281-base_2020-16_11_2026.xlsx, copa-MANTIS11281-base_2019-24_11_2026.xlsx, copa-MANTIS11281-base_2019-06_11_2026.xlsx
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | ERRO  | 2010.01.0063125/2025-85 | KeyError: 'MATRICULA_BENEFICIARIO'
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | ERRO  | 2010.01.0065528/2025-97 | MatriculasDivergentes: Matrícula(s) da base DEPROC fora do memo da APIS: 30821461 (dependente), 30821487 (dependente), 30821517 (dependente), 30821541 (dependente)
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | ERRO  | 2010.01.0051895/2025-73 | BaseDeprocNaoEncontrada: Processo sem a base DEPROC na planilha de controle e fora de todas as bases DEPROC da pasta (coluna SEI): copa-MANTIS11281-base_2021-23_11_2026.xlsx, copa-MANTIS11281-base_2020-24_11_2026.xlsx, copa-MANTIS11281-base_2020-16_11_2026.xlsx, copa-MANTIS11281-base_2019-24_11_2026.xlsx, copa-MANTIS11281-base_2019-06_11_2026.xlsx
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | ERRO  | 2010.01.0051981/2025-79 | BaseDeprocNaoEncontrada: Processo sem a base DEPROC na planilha de controle e fora de todas as bases DEPROC da pasta (coluna SEI): copa-MANTIS11281-base_2021-23_11_2026.xlsx, copa-MANTIS11281-base_2020-24_11_2026.xlsx, copa-MANTIS11281-base_2020-16_11_2026.xlsx, copa-MANTIS11281-base_2019-24_11_2026.xlsx, copa-MANTIS11281-base_2019-06_11_2026.xlsx
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | ERRO  | 2010.01.0103785/2024-17 | MatriculasDivergentes: Matrícula(s) da base DEPROC fora do memo da APIS: 22278702 (dependente), 25715577 (dependente)
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | Duração total da execução: 0h01m09s
+2026-12-17 18:02:50 | INFO    | -                         | __main__              | ================== FIM DA EXECUÇÃO ==================
