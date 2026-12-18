@@ -14,6 +14,19 @@ ASSUNTO_MEMO_APIS_PERIODO_DEPENDENTES = 'Individualização do período de apura
 # O script procura o memo por este padrão antes de criar (retomada)
 PADRAO_ASSUNTO_MEMO_APIS_PERIODO_DEPENDENTES = re.compile(re.escape(ASSUNTO_MEMO_APIS_PERIODO_DEPENDENTES), flags=re.IGNORECASE)
 
+# Campos do modelo com período por dependente, com dados fictícios: um
+# parágrafo por linha, pois cada campo precisa estar na sua linha. O extrator
+# precisa aceitá-los (há teste): ao mudar o modelo, ajuste o exemplo
+EXEMPLO_CAMPOS = (
+    'Nome completo: NOME DO TITULAR',
+    'Matrícula: 1111111-1',
+    'Período de apuração do titular: 01/05/2019 a 12/06/2024.',
+    'Matrícula do dependente: 2222222-2',
+    'Período de apuração do dependente: 01/01/2024 a 30/06/2024.',
+    'Matrícula do dependente: 3333333-3',
+    'Período de apuração do dependente: (01/05/2019 a 31/12/2019) e (01/02/2020 a 12/06/2024).',
+)
+
 
 def _matriculas(dependentes: tuple[str, ...]) -> list[str]:
     if not dependentes:
@@ -42,6 +55,9 @@ class MemoApisPeriodoDependentes(Memorando):
                 f'Retornamos o processo porque o <strong>{identificar_doc(memo_apis)}</strong> indica período de apuração específico para dependente, distinto do período informado para o titular, referente a:',
                 *_matriculas(dependentes),
                 'Assim, solicita-se a <strong>emissão de novo memorando de solicitação no modelo padronizado, com o período de apuração de cada dependente apresentado em campo individualizado por matrícula</strong>, com datas de início e término.',
+                'Segue exemplo de preenchimento, com dados fictícios:',
+                *EXEMPLO_CAMPOS,
+                'As linhas de matrícula e de período devem ser repetidas, nesta ordem, para <strong>todos os dependentes</strong>, inclusive aqueles com o mesmo período do titular.',
                 'A adequação deverá contemplar a demanda completa e atualizada, em substituição à solicitação anterior. Para não comprometer a rotina de automatização, não será suficiente responder pontualmente a este memorando ou informar apenas os dados faltantes.',
                 'Após o ajuste, solicita-se o reencaminhamento do processo à unidade <strong>IPSEMG/GEACS-Utilização</strong> para realização do levantamento.',
                 '',

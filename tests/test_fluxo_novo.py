@@ -527,6 +527,15 @@ def test_dependente_sem_periodo_no_modelo_por_dependente_para_com_memo_a_apis(se
     assert 'fora de dupla' in registro.motivo_formato_invalido
 
 
+def test_dependente_no_resumo_sem_a_dupla_para_com_memo_a_apis(sei):
+    sei.novo_doc('E-mail', 'IPSEMG/APIS-Utilização', 'e-mail')
+    sei.memo_apis(MEMO_APIS_PERIODO_POR_DEPENDENTE, extra='Matrículas dos dependentes: 555; 777')
+    registro = sei.passar(bases())
+
+    assert sei.tags_curtas == [NOVO, '01.05.A - No Bloco APIS: Formato Inválido']
+    assert registro.motivo_formato_invalido.endswith('sem a dupla matrícula + período: 777')
+
+
 # --- Marcadores -----------------------------------------------------------------
 
 

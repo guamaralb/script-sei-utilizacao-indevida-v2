@@ -257,19 +257,24 @@ a API dela.
 
   É procurado **antes** do novo_novo: o memo é deste modelo se tiver alguma
   linha `Período de apuração do dependente:`. Um resumo (`Matrículas dos
-  dependentes: 555; 666`) é ignorado: os dependentes são os das duplas. O
+  dependentes: 555; 666`) é opcional e só conferido com as duplas (DV
+  opcional): os dependentes são os das duplas. O
   pedido de "atualização do levantamento" não é exigido. São formato
   inválido: faltar campo do titular; linha de matrícula ou de período fora
-  de dupla; mais de uma matrícula na linha; período sem número par de datas
+  de dupla; dependente no resumo sem a dupla (o que está só na dupla é
+  aceito); mais de uma matrícula na linha; período sem número par de datas
   `DD/MM/AAAA` (não vazio) ou que `interpretar_periodo` recuse; e dependente
   com dois períodos. Vários intervalos são aceitos na mesma linha. Os
   períodos ficam em `DadosUI.periodos_por_dependente` (matrícula normalizada →
   período), os dependentes vão para as bases APIS, DISA e MANTIS como nos
   outros modelos, e o MANTIS usa o período de cada um. O fluxo **não** para
   pelo período variável (sem `01.01` e `01.07`). É por este modelo que passa o
-  memorando corrigido pedido no `MemoApisPeriodoDependentes`.
+  memorando corrigido pedido no `MemoApisPeriodoDependentes`, que traz um
+  exemplo dos campos (`EXEMPLO_CAMPOS`; há teste de que o extrator o aceita).
 - Nas matrículas do memo, titular e dependentes, o DV é opcional: junto ou
-  separado (`1289612 / 8`, `1289612-8`) são aceitos.
+  separado (`1289612 / 8`, `1289612-8`) são aceitos. Também são aceitos os pontos de
+  milhar (`1.289.612-8`): na lista dos dependentes, ponto sem espaço seguido de
+  exatamente três dígitos é de milhar; senão, separa matrículas.
 - O último memo da APIS destinado à GEACS fica em `registro.memo_apis`
   (`DocArvore`: `numero_sei`, `nome_arvore` e `unidade`, como na árvore) e
   é passado a **todos** os memorandos (`memo_apis=`), exceto o

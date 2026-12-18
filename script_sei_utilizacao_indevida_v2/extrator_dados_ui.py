@@ -47,8 +47,9 @@ _CAMPOS_MODELO_NOVO: dict[str, re.Pattern] = {
 #   Matrícula do dependente: 555
 #   Período de apuração do dependente: 01/01/2024 a 30/06/2024.
 # A linha do período identifica o modelo. Ela é lida até o fim: período
-# vazio é formato inválido, não a linha seguinte. Um resumo ("Matrículas dos
-# dependentes: 555; 666") é ignorado.
+# vazio é formato inválido, não a linha seguinte. Se houver um resumo
+# ("Matrículas dos dependentes: 555; 666"), todos os dependentes dele precisam
+# ter a dupla.
 _TRECHO_MATRICULA_DEPENDENTE = r'Matr[íi]cula do dependente:'
 _TRECHO_PERIODO_DEPENDENTE = r'Per[íi]odo de apura[çc][ãa]o do dependente\s*:'
 _PADRAO_LINHA_MATRICULA_DEPENDENTE = re.compile(_TRECHO_MATRICULA_DEPENDENTE, flags=re.IGNORECASE)
@@ -76,8 +77,9 @@ _MARCADORES_MODELO_VELHO: dict[str, re.Pattern] = {
 
 _PADROES_DATA = re.compile(r'\b\d{2}/\d{2}/\d{4}\b')
 # A matrícula pode vir sem DV, com ele junto ou separado ("1234567 / 8",
-# "1234567-8")
-_TRECHO_MATRICULA = r'\d{3,10}(?:[^\S\n]*[-/][^\S\n]*\d(?!\d))?'
+# "1234567-8"), e com pontos de milhar ("1.234.567-8"). Ponto sem espaço
+# seguido de exatamente três dígitos é de milhar, não separador da lista
+_TRECHO_MATRICULA = r'(?:\d{1,3}(?:\.\d{3})+(?!\d)|\d{3,10})(?:(?:[^\S\n]*[-/][^\S\n]*|\.)\d(?!\d))?'
 _PADRAO_MATRICULA = re.compile(_TRECHO_MATRICULA)
 _PADRAO_MATRICULAS_DEPENDENTES_NOVO = re.compile(
     r'Matr[íi]culas? d(?:o|os) dependentes?:\s*'
@@ -126,12 +128,17 @@ def _extrair_campo(padrao: re.Pattern, doc_text: str, nome_campo: str, *, opcion
     raise FormatoMemorandoInvalido(f'Não foi possível extrair o campo "{nome_campo}" do texto.')
 
 
+def _matriculas_da_lista(texto: str) -> list[str]:
+    """Matrículas de uma lista, sem os pontos (o DV fica como no memo)."""
+    return [matricula.replace('.', '') for matricula in _PADRAO_MATRICULA.findall(texto)]
+
+
 def _extrair_matriculas_dependentes(doc_text: str) -> str | None:
     valor_bruto = _extrair_campo(_PADRAO_MATRICULAS_DEPENDENTES_NOVO, doc_text, 'Matrícula dos dependentes', opcional=True)
     if not valor_bruto:
         return None
 
-    return '; '.join(_PADRAO_MATRICULA.findall(valor_bruto))
+    return '; '.join(_matriculas_da_lista(valor_bruto))
 
 
 def _detectar_periodo_dependentes(doc_text: str) -> bool:
@@ -172,12 +179,34 @@ def _extrair_periodos_por_dependente(doc_text: str) -> dict[str, str]:
         matricula_memo, periodo = match.group(1).strip(), match.group(2).strip().rstrip('.; ')
         if not _PADRAO_MATRICULA_UNICA.fullmatch(matricula_memo):
             raise FormatoMemorandoInvalido(f'A linha "Matrícula do dependente" deve ter uma única matrícula: "{matricula_memo}"')
-        matricula = normalizar_matricula(matricula_memo)
+        matricula = normalizar_matricula(matricula_memo.replace('.', ''))
         _validar_periodo_dependente(matricula, periodo)
         if matricula in periodos and periodos[matricula] != periodo:
             raise FormatoMemorandoInvalido(f'O dependente {matricula} aparece com dois períodos de apuração diferentes')
         periodos[matricula] = periodo
     return periodos
+
+
+def _mesma_matricula(matricula: str, outra: str) -> bool:
+    """O DV (último dígito) é opcional: pode estar em só uma das duas."""
+    return matricula == outra or matricula[:-1] == outra or matricula == outra[:-1]
+
+
+def _conferir_resumo_dependentes(doc_text: str, periodos: dict[str, str]) -> None:
+    """Dependente que está no resumo ("Matrículas dos dependentes: ...") e não
+    tem a dupla ficaria fora da apuração: é formato inválido. O resumo é
+    opcional, e o dependente só na dupla é aceito."""
+    sem_dupla = []
+    for match in _PADRAO_MATRICULAS_DEPENDENTES_NOVO.finditer(doc_text):
+        # As linhas das duplas já foram conferidas
+        if _PADRAO_LINHA_MATRICULA_DEPENDENTE.match(match.group(0)):
+            continue
+        for matricula_memo in _matriculas_da_lista(match.group(1)):
+            matricula = normalizar_matricula(matricula_memo)
+            if matricula and matricula not in sem_dupla and not any(_mesma_matricula(matricula, com_dupla) for com_dupla in periodos):
+                sem_dupla.append(matricula)
+    if sem_dupla:
+        raise FormatoMemorandoInvalido(f'Dependente(s) no resumo sem a dupla matrícula + período: {"; ".join(sem_dupla)}')
 
 
 def _validar_periodo_dependente(matricula: str, periodo: str) -> None:
@@ -209,6 +238,7 @@ def _extrair_dados_ui_periodo_por_dependente(doc_text: str) -> DadosUI:
     pelo período variável (periodo_dependentes = False) e o MANTIS usa o
     período de cada um."""
     periodos = _extrair_periodos_por_dependente(doc_text)
+    _conferir_resumo_dependentes(doc_text, periodos)
     return DadosUI(
         nome_titular=_extrair_campo(_PADRAO_NOME_TITULAR_NOVO, doc_text, 'Nome completo'),
         matricula_titular=_extrair_campo(_PADRAO_MATRICULA_TITULAR_NOVO, doc_text, 'Matrícula'),

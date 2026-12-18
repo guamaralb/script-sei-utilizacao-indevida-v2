@@ -36,12 +36,49 @@ def test_dependente_com_varios_intervalos():
     assert dados.periodos_por_dependente['666'] == '(01/03/2024 a 30/04/2024) e (01/06/2024 a 30/06/2024)'
 
 
-def test_resumo_das_matriculas_e_ignorado_quando_ha_duplas():
-    # O 777 só está no resumo: valem as duplas
-    texto = MEMO_POR_DEPENDENTE.replace('Nome completo: FULANO', 'Nome completo: FULANO\nMatrículas dos dependentes: 555; 666; 777')
-    dados = extrair_dados_ui(texto)
+def _com_resumo(texto: str, resumo: str) -> str:
+    return texto.replace('Nome completo: FULANO', f'Nome completo: FULANO\nMatrículas dos dependentes: {resumo}')
+
+
+def test_dependente_no_resumo_sem_a_dupla_e_formato_invalido():
+    with pytest.raises(FormatoMemorandoInvalido, match='sem a dupla matrícula \\+ período: 777; 888$'):
+        extrair_dados_ui(_com_resumo(MEMO_POR_DEPENDENTE, '555; 666; 777; 888'))
+
+
+@pytest.mark.parametrize(
+    'resumo',
+    [
+        '555; 666',
+        # DV só no resumo
+        '555-1 e 666 / 2',
+        # O 666 só está na dupla
+        '555',
+        '',
+    ],
+)
+def test_resumo_com_todos_os_dependentes_nas_duplas(resumo):
+    dados = extrair_dados_ui(_com_resumo(MEMO_POR_DEPENDENTE, resumo))
 
     assert dados.matriculas_dependentes == '555; 666'
+
+
+@pytest.mark.parametrize('matricula', ['1.234.567-8', '123.456-7', '123.000'])
+def test_resumo_com_pontos(matricula):
+    extra = f'Matrícula do dependente: {matricula}\nPeríodo de apuração do dependente: 01/03/2024 a 30/04/2024.'
+    texto = MEMO_APIS_PERIODO_POR_DEPENDENTE.format(extra=extra)
+
+    assert len(extrair_dados_ui(_com_resumo(texto, f'555; {matricula}.')).periodos_por_dependente) == 2
+    with pytest.raises(FormatoMemorandoInvalido, match='período: 7654321$'):
+        extrair_dados_ui(_com_resumo(texto, f'555; {matricula}; 765.432-1'))
+
+
+@pytest.mark.parametrize('matricula', ['1234567-8', '123.456-7'])
+def test_resumo_sem_dv_e_dupla_com_dv(matricula):
+    extra = f'Matrícula do dependente: {matricula}\nPeríodo de apuração do dependente: 01/03/2024 a 30/04/2024.'
+    sem_dv = matricula.replace('.', '')[:-2]
+    texto = _com_resumo(MEMO_APIS_PERIODO_POR_DEPENDENTE.format(extra=extra), f'555; {sem_dv}')
+
+    assert extrair_dados_ui(texto).matriculas_dependentes == f'555; {matricula.replace(".", "").replace("-", "")}'
 
 
 @pytest.mark.parametrize(
@@ -50,6 +87,14 @@ def test_resumo_das_matriculas_e_ignorado_quando_ha_duplas():
         ('1234567-8; 7654321-0', '1234567-8; 7654321-0'),
         ('1234567 / 8, 7654321/0', '1234567 / 8; 7654321/0'),
         ('1234567 e 76543210', '1234567; 76543210'),
+        # Pontos de milhar
+        ('1.234.567-8; 765.432 / 1', '1234567-8; 765432 / 1'),
+        ('1.234.567, 12.345.678 e 123.000.', '1234567; 12345678; 123000'),
+        ('1.234.567.8; 555', '12345678; 555'),
+        # Ponto como separador da lista
+        ('1234567.7654321', '1234567; 7654321'),
+        ('1234567. 7654321', '1234567; 7654321'),
+        ('555. 666', '555; 666'),
     ],
 )
 def test_matriculas_dos_dependentes_com_ou_sem_dv(campo, esperado):

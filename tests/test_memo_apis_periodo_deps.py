@@ -1,7 +1,8 @@
 import pytest
+from extrator_dados_ui import extrair_dados_ui
 
 from script_sei_utilizacao_indevida_v2.memorandos import MemoApisPeriodoDependentes
-from script_sei_utilizacao_indevida_v2.memorandos.MemoApisPeriodoDependentes import PADRAO_ASSUNTO_MEMO_APIS_PERIODO_DEPENDENTES
+from script_sei_utilizacao_indevida_v2.memorandos.MemoApisPeriodoDependentes import EXEMPLO_CAMPOS, PADRAO_ASSUNTO_MEMO_APIS_PERIODO_DEPENDENTES
 from script_sei_utilizacao_indevida_v2.memorandos.TextoPendente import TextoMemoPendente
 
 MEMO_APIS = {'numero_sei': '150644870', 'nome_arvore': 'Memorando 2627', 'unidade': 'IPSEMG/APIS-Utilização'}
@@ -40,7 +41,20 @@ def test_cita_o_memo_da_apis_e_os_dependentes(dependentes, esperado):
 
 @pytest.mark.usefixtures('texto_liberado')
 def test_sem_matricula_de_dependente():
-    assert 'Matrícula' not in _texto(())
+    assert '<strong>Matrícula' not in _texto(())
+
+
+@pytest.mark.usefixtures('texto_liberado')
+def test_exemplo_e_aceito_pelo_extrator():
+    paragrafos = MemoApisPeriodoDependentes.MemoApisPeriodoDependentes(dependentes=('555',), **ARGS).paragrafos
+    assert all(linha in paragrafos for linha in EXEMPLO_CAMPOS)
+
+    dados = extrair_dados_ui('\n'.join(['Memorando IPSEMG/APIS-UTILIZAÇÃO nº 1/2026', *EXEMPLO_CAMPOS]))
+    assert dados.matricula_titular == '1111111-1'
+    assert dados.periodos_por_dependente == {
+        '22222222': '01/01/2024 a 30/06/2024',
+        '33333333': '(01/05/2019 a 31/12/2019) e (01/02/2020 a 12/06/2024)',
+    }
 
 
 @pytest.mark.usefixtures('texto_liberado')
